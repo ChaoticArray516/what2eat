@@ -130,7 +130,7 @@ Page({
    * path 一律指首页 —— 记录页和我的页是个人数据页，别人点开全是空的。
    */
   onShareAppMessage() {
-    return { title: '今天吃什么 · 帮我决定这一顿', path: '/pages/index/index' }
+    return { title: '偏食记 · 帮我决定这一顿', path: '/pages/index/index' }
   },
   onShow() {
     // 先把本地缓存画出来，切 tab 不再等云端往返

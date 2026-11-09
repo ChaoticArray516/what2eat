@@ -24,6 +24,8 @@ WhatToEat/
 │   ├── reminders/             提醒列表
 │   ├── reminder-form/         新建 / 编辑提醒
 │   ├── report/                月度饮食报告
+│   ├── places/                常去的店（按店名聚合次数与均分）
+│   ├── feedback/              意见反馈
 │   └── profile/               个人资料与统计
 ├── cloudfunctions/
 │   └── reminderPush/
@@ -58,7 +60,7 @@ WhatToEat/
 | 集合             | 用途                                        |
 | ---------------- | ------------------------------------------- |
 | `dishes`         | 菜品                                        |
-| `meal_records`   | 饮食记录（`date` + 具体时间 `time`，`HH:mm`） |
+| `meal_records`   | 饮食记录（`date` + 具体时间 `time`，`HH:mm`；地点字段可选，见下） |
 | `user_settings`  | 偏好设置、昵称、头像地址、推送额度          |
 | `reminders`      | 日期提醒                                    |
 | `daily_checkins` | 每日心情与随笔（`diet` 为旧版兼容字段，不再写入、也不再展示） |
@@ -66,6 +68,37 @@ WhatToEat/
 | `feedbacks`      | 意见反馈（只由云函数 `feedbackSubmit` 写入，客户端不直接写） |
 
 每条数据由云开发自动附加 `_openid`，权限一律「仅创建者可读写」。
+
+### 饮食记录的地点（可选）
+
+`meal_records` 多四个可选字段，手填店名和地图选点共用同一套，切换时不用迁数据：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `placeName` | string | 店名 / 地点名，手填或地图选点回填 |
+| `placeAddr` | string | 详细地址，只有地图选点才有值 |
+| `placeLat` / `placeLng` | number | gcj02 坐标，`0` 表示没有坐标（纯手填） |
+
+两个坐标只要有一个是 `0`，记录页和菜品详情页就不渲染「导航 ›」，只显示店名。
+
+点导航走 `wx.openLocation`（微信内置地图），它**不在**那 8 个需要声明 / 申请的地理位置接口里：不需要 `requiredPrivateInfos`，不占授权 scope，也不需要后台开通。
+
+坐标只能靠 `wx.chooseLocation` 拿，它有两道门槛，缺一调用就 fail：
+
+1. `app.json` 声明 `requiredPrivateInfos: ["chooseLocation"]`；
+2. 小程序后台「开发 - 开发管理 - 接口设置」申请开通（**未开通时提审会被拦截**，所以先申请再声明）。
+
+两道都已具备（2026-11-09 接口审核通过），`PLACE_PICK = true`，选点与导航正式启用。以后要下线这个能力，三处必须一起撤：`PLACE_PICK` 改回 `false`、删掉 `app.json` 的 `requiredPrivateInfos` 和 `permission`、后台隐私保护指引去掉「位置信息」——只撤一半会卡在提审环节。
+
+### 按店聚合（常去的店）
+
+`store.placeStatsFromRecords(records)` 是 `pages/places` 的唯一数据源，口径固定：
+
+- 只算 `placeName` 非空的记录 —— 没填店名的不属于任何一家店；
+- 比对前去掉所有空白并转小写（「老街 牛肉面」=「老街牛肉面」），展示沿用首次出现的写法；
+- 均分只算 `score > 0` 的记录，和菜品均分同一口径（0 分是早先的脏数据）；
+- 排序：次数降序 → 均分降序 → 最近日期降序；
+- 坐标和地址取「最近一次」那条的值；最新那条若是手填（没坐标），旧坐标保留不清空。
 
 ## 建议手动建的索引
 

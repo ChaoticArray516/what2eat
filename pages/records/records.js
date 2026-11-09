@@ -77,7 +77,7 @@ Page({
     tabbar.go(e)
   },
   // 见首页同一处注释：不定义它，「转发」和「复制链接」都是灰的
-  onShareAppMessage() { return { title: '今天吃什么 · 帮我决定这一顿', path: '/pages/index/index' } },
+  onShareAppMessage() { return { title: '偏食记 · 帮我决定这一顿', path: '/pages/index/index' } },
   onLoad() {
     const now = new Date()
     this.year = now.getFullYear()
@@ -218,7 +218,11 @@ Page({
             dishName: item.dishName,
             emoji: dish.emoji || '🍽',
             score: item.score,
-            noteText: item.remark ? `${item.status} · ${item.remark}` : item.status
+            noteText: item.remark ? `${item.status} · ${item.remark}` : item.status,
+            // 地点跟着每餐走：placeLat/Lng 为 0 说明只有手填的店名，卡片上不出现导航
+            placeName: item.placeName || '',
+            placeLat: Number(item.placeLat) || 0,
+            placeLng: Number(item.placeLng) || 0
           }
         })
         // 有具体时间之后，一天里按时间先后排更像时间线；没有时间的排最后
@@ -487,6 +491,10 @@ Page({
       url: `/pages/record-form/record-form?date=${checkinLib.today()}`
     })
   },
+  /** 常去的店：按店名聚合次数与均分，页面自己算，这里只管跳 */
+  openPlaces() {
+    wx.navigateTo({ url: '/pages/places/places' })
+  },
   /** 点空态卡：去那天的签到页。选中某天就跳那天，没选中就是今天 */
   openHintCheckin(e) {
     const date = (e && e.currentTarget && e.currentTarget.dataset.date) || checkinLib.today()
@@ -501,6 +509,18 @@ Page({
     const id = e.currentTarget.dataset.id
     if (!id) return
     wx.navigateTo({ url: `/pages/record-form/record-form?id=${id}` })
+  },
+  /**
+   * 点地点跳微信内置地图。openLocation 不在那 8 个需要声明 / 申请的地理位置接口里，
+   * 也不占用授权 scope —— 这里只是把记录里存好的坐标交给地图看一眼、导个航。
+   */
+  openPlace(e) {
+    const { name, lat, lng } = e.currentTarget.dataset
+    const latitude = Number(lat)
+    const longitude = Number(lng)
+    // 只有手填店名、没存坐标的记录点不动：给一句能照着做的提示，别静默
+    if (!latitude || !longitude) return wx.showToast({ title: '这条没存定位，改记录时可以补一个', icon: 'none' })
+    wx.openLocation({ latitude, longitude, name: name || '', scale: 18 })
   },
   removeRecord(e) {
     wx.showModal({

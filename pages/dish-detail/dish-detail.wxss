@@ -107,10 +107,36 @@ page {
 }
 .history-row {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   padding: 24rpx 0;
   border-bottom: 1rpx solid #eee9e0;
   font-size: 25rpx;
+}
+/* 左侧要能被地点行撑高，同时给评分让出右侧固定位置 */
+.history-main {
+  flex: 1;
+  min-width: 0;
+}
+.history-place {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+  color: #8a857c;
+  font-size: 22rpx;
+}
+.history-place-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.history-place-go {
+  flex: none;
+  margin-left: 12rpx;
+  color: #c2563a;
+  font-size: 21rpx;
+  font-weight: 600;
 }
 .meal {
   margin-left: 18rpx;

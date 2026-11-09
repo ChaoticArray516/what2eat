@@ -8,6 +8,16 @@ function nowClock() { const d = new Date(); return `${`${d.getHours()}`.padStart
 /** 选择面板一次最多平铺几道菜，再多就让用户搜，避免把表单顶到屏幕外 */
 const SHEET_PAGE_SIZE = 8
 
+/**
+ * 地图选点开关。wx.chooseLocation 属于地理位置接口，两道门槛缺一不可：
+ * ① 小程序后台「开发 - 开发管理 - 接口设置」里申请开通；
+ * ② app.json 的 requiredPrivateInfos 声明 chooseLocation。
+ * 两道都已具备（2026-11-09 接口审核通过），保持 true。
+ * 以后若要下线这个能力，三处必须一起撤：这里改回 false、删掉 app.json 的两段声明、
+ * 后台隐私保护指引去掉「位置信息」——只撤一半会在提审环节被直接拦截。
+ */
+const PLACE_PICK = true
+
 /** 补一行副标题（分类 · 首个标签），wxml 里不写复杂表达式 */
 function withMeta(dish) {
   const tag = (dish.tags || [])[0] || ''
@@ -42,7 +52,13 @@ Page({
     score: 4,
     statuses: [{ name: '吃得很好', emoji: '😋' }, { name: '还不错', emoji: '🙂' }, { name: '一般般', emoji: '😐' }, { name: '不太行', emoji: '😣' }],
     status: '还不错',
-    remark: ''
+    remark: '',
+    // 地点：placeLat/placeLng 为 0 表示这条只有手填的店名、没有坐标，导航不出现
+    placeName: '',
+    placeAddr: '',
+    placeLat: 0,
+    placeLng: 0,
+    placePick: PLACE_PICK
   },
   onLoad(options) {
     const query = options || {}
@@ -77,7 +93,12 @@ Page({
       time: store.recordClock(editing) || nowClock(),
       score: Number.isFinite(editScore) && editScore > 0 ? editScore : 4,
       status: (editing && editing.status) || '还不错',
-      remark: (editing && editing.remark) || ''
+      remark: (editing && editing.remark) || '',
+      // 老记录没有这几个字段，读出来是 undefined，落回空值即可
+      placeName: (editing && editing.placeName) || '',
+      placeAddr: (editing && editing.placeAddr) || '',
+      placeLat: Number(editing && editing.placeLat) || 0,
+      placeLng: Number(editing && editing.placeLng) || 0
     })
     this.loaded = true
     // 表单用本地缓存先立起来，云端同步放后台——列表页已经同步过一轮了
@@ -141,6 +162,47 @@ Page({
   scoreChange(e) { this.setData({ score: e.detail.value }) },
   chooseStatus(e) { this.setData({ status: e.currentTarget.dataset.value }) },
   remarkChange(e) { this.setData({ remark: e.detail.value }) },
+  /**
+   * 手填店名。故意不动 placeLat/placeLng：用户常常是选完点再补一句「二楼靠窗」，
+   * 一改字就把坐标清了，等于白选一次。名字和坐标对不上是用户自己负责的边界。
+   */
+  placeChange(e) { this.setData({ placeName: e.detail.value }) },
+  clearPlace() { this.setData({ placeName: '', placeAddr: '', placeLat: 0, placeLng: 0 }) },
+  /** 地图选点：这是唯一能拿到经纬度的路径，导航按钮全靠它 */
+  choosePlace() {
+    const options = {
+      success: res => {
+        this.setData({
+          // 有些点位只有地址没有名字，退回 address，别让输入框空着
+          placeName: res.name || res.address || '',
+          placeAddr: res.address || '',
+          placeLat: res.latitude,
+          placeLng: res.longitude
+        })
+      },
+      fail: error => {
+        const msg = String((error && error.errMsg) || '')
+        // fail 有两种来源，救法完全不同，文案不能混：
+        // 用户拒过权限 → 还能引导去设置页；接口没开通 → 只能等后台审核
+        if (msg.indexOf('auth deny') >= 0 || msg.indexOf('authorize') >= 0) {
+          wx.showModal({
+            title: '需要位置权限',
+            content: '开启后才能在地图上选点。也可以直接手填店名，不影响记录。',
+            confirmText: '去开启',
+            success: res => { if (res.confirm) wx.openSetting() }
+          })
+        } else {
+          wx.showToast({ title: '地图选点暂不可用，先手填吧', icon: 'none' })
+        }
+      }
+    }
+    // 编辑已有地点时把地图居中到那个点，省得用户从头找
+    if (this.data.placeLat && this.data.placeLng) {
+      options.latitude = this.data.placeLat
+      options.longitude = this.data.placeLng
+    }
+    wx.chooseLocation(options)
+  },
   async save() {
     if (!this.data.dishId) return wx.showToast({ title: '请先选择或新建一道菜品', icon: 'none' })
     if (this.data.date > this.data.today) return wx.showToast({ title: '不能记录未来日期', icon: 'none' })
@@ -150,7 +212,7 @@ Page({
     wx.showLoading({ title: '保存中' })
     let saved = false
     try {
-      const payload = { dishId: this.data.dishId, dishName: this.data.dishName, date: this.data.date, time: this.data.time, mealType: this.data.mealType, score: this.data.score, status: this.data.status, remark: this.data.remark.trim() }
+      const payload = { dishId: this.data.dishId, dishName: this.data.dishName, date: this.data.date, time: this.data.time, mealType: this.data.mealType, score: this.data.score, status: this.data.status, remark: this.data.remark.trim(), placeName: this.data.placeName.trim(), placeAddr: this.data.placeAddr, placeLat: this.data.placeLat, placeLng: this.data.placeLng }
       if (this.data.id) payload.id = this.data.id
       await store.saveRecord(payload)
       saved = true

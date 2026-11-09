@@ -42,7 +42,7 @@ Page({
   },
   onTabTap(e) { tabbar.go(e) },
   // 见首页同一处注释：不定义它，「转发」和「复制链接」都是灰的
-  onShareAppMessage() { return { title: '今天吃什么 · 帮我决定这一顿', path: '/pages/index/index' } },
+  onShareAppMessage() { return { title: '偏食记 · 帮我决定这一顿', path: '/pages/index/index' } },
   onShow() {
     this.refresh()
     store.syncThen(() => this.refresh())

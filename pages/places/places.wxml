@@ -1,0 +1,28 @@
+<navigation-bar title="常去的店" back="{{true}}" color="#292824" background="#F7F4ED"></navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list"><view class="page-pad">
+  <view class="intro"><view class="eyebrow">PLACES</view><view class="page-title">在哪吃得多</view><view wx:if="{{summary}}" class="muted summary">{{summary}}</view></view>
+
+  <view wx:if="{{places.length}}" class="place-list">
+    <view wx:for="{{places}}" wx:key="key" class="place-card card">
+      <view class="place-head">
+        <text class="place-rank">{{index + 1}}</text>
+        <view class="place-main">
+          <text class="place-name">{{item.name}}</text>
+          <text wx:if="{{item.addr}}" class="place-addr">{{item.addr}}</text>
+        </view>
+        <view wx:if="{{item.canNav}}" class="place-nav" hover-class="place-nav-hover" data-name="{{item.name}}" data-lat="{{item.lat}}" data-lng="{{item.lng}}" aria-role="button" aria-label="导航到 {{item.name}}" catchtap="openPlace">导航 ›</view>
+      </view>
+      <view class="place-stats">
+        <view class="stat"><text class="stat-num">{{item.count}}</text><text class="stat-label">次</text></view>
+        <view class="stat"><text class="stat-num">{{item.scoreText}}</text><text class="stat-label">平均分</text></view>
+        <view class="stat"><text class="stat-num">{{item.lastText}}</text><text class="stat-label">最近一次</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty card">
+    <view class="empty-emoji">📍</view>
+    <view class="empty-title">还没有记过地点</view>
+    <view class="empty-desc">记录一餐时填个店名，这里就会统计你在哪吃得多、合不合胃口。</view>
+  </view>
+</view></scroll-view>

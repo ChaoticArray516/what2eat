@@ -10,6 +10,7 @@
   </view>
 
   <block wx:if="{{!searching}}">
+  <view class="place-entry" aria-role="button" aria-label="常去的店，看看在哪吃得多、平均几分" bindtap="openPlaces"><text class="place-entry-icon">📍</text><text class="place-entry-text">常去的店</text><text class="place-entry-hint">在哪吃得多</text><text class="place-entry-arrow">›</text></view>
   <view class="calendar card" bindtouchstart="onCalendarTouchStart" bindtouchend="onCalendarTouchEnd">
     <view class="month-head"><text class="month-arrow {{canPrev ? '' : 'disabled'}}" aria-role="button" aria-label="{{canPrev ? '上个月' : '上个月，已经是最早的月份'}}" bindtap="prevMonth">‹</text><view class="month-center"><text class="month-title">{{monthTitle}}</text><text wx:if="{{showBackToMonth}}" class="month-back" aria-role="button" aria-label="回到本月" bindtap="backToMonth">今</text><text wx:if="{{selectedDate}}" class="month-back" aria-role="button" aria-label="取消选中日期，显示整月" bindtap="clearDate">月</text></view><text class="month-arrow {{canNext ? '' : 'disabled'}}" aria-role="button" aria-label="{{canNext ? '下个月' : '下个月，已经是最新的月份'}}" bindtap="nextMonth">›</text></view>
     <view class="week-row"><text wx:for="{{weeks}}" wx:key="*this">{{item}}</text></view>
@@ -49,12 +50,13 @@
       </view>
       <view wx:if="{{item.note}}" class="day-note" data-date="{{item.date}}" aria-role="button" aria-label="随笔：{{item.note}}" bindtap="openCheckin">{{item.note}}</view>
       <view wx:if="{{item.meals.length}}" class="meal-list">
-        <view wx:for="{{item.meals}}" wx:for-item="meal" wx:key="id" class="meal" data-id="{{meal.id}}" aria-role="button" aria-label="{{meal.mealType}}{{meal.timeText ? ' ' + meal.timeText : ''}}，{{meal.dishName}}，{{meal.score}} 分，轻点编辑，长按删除" bindtap="editRecord" bindlongpress="removeRecord">
+        <view wx:for="{{item.meals}}" wx:for-item="meal" wx:key="id" class="meal" data-id="{{meal.id}}" aria-role="button" aria-label="{{meal.mealType}}{{meal.timeText ? ' ' + meal.timeText : ''}}，{{meal.dishName}}，{{meal.score}} 分{{meal.placeName ? '，在 ' + meal.placeName : ''}}，轻点编辑，长按删除" bindtap="editRecord" bindlongpress="removeRecord">
           <text class="meal-emoji">{{meal.emoji}}</text>
           <text class="meal-type">{{meal.mealType}}</text>
           <text wx:if="{{meal.timeText}}" class="meal-time">{{meal.timeText}}</text>
           <text class="meal-name">{{meal.dishName}}</text>
           <text class="meal-score">★ {{meal.score}}</text>
+          <view wx:if="{{meal.placeName}}" class="meal-place" data-name="{{meal.placeName}}" data-lat="{{meal.placeLat}}" data-lng="{{meal.placeLng}}" aria-label="{{meal.placeName}}{{meal.placeLat ? '，点一下看地图导航' : '，没存定位'}}" catchtap="openPlace"><text class="meal-place-emoji">📍</text><text class="meal-place-name">{{meal.placeName}}</text><text wx:if="{{meal.placeLat}}" class="meal-place-go">导航 ›</text></view>
         </view>
       </view>
       <view wx:else class="meal-empty">这一天还没有记录餐食</view>

@@ -47,7 +47,7 @@
     <view class="setting-row" aria-role="button" aria-label="清空全部数据，本机与云端一起删，不可恢复" bindtap="clearData"><view><text class="setting-name danger-text">清空全部数据</text><text class="setting-desc">本机与云端一起删，不可恢复</text></view><text class="setting-value danger-text">›</text></view>
   </view>
   <view class="reward-wrap"><reward theme="transparent" width="100" /></view>
-  <view class="version-bar">WhatToEat · {{appVersion}}</view>
+  <view class="version-bar">偏食记 · {{appVersion}}</view>
   </view>
 </scroll-view>
 <template is="app-tabbar" data="{{...tabbar}}" />

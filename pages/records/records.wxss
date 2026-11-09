@@ -454,6 +454,8 @@ page {
 }
 .meal {
   display: flex;
+  /* 地点行靠 wrap 另起一行：不改上面那排的宽度分配，店名再长也挤不到菜名 */
+  flex-wrap: wrap;
   align-items: center;
   padding: 18rpx 0;
   border-bottom: 1rpx solid #eee9e0;
@@ -500,6 +502,35 @@ page {
   font-size: 23rpx;
   font-weight: 700;
 }
+/* 地点：换行到第二排，缩进和餐次标签对齐，读起来是这一餐的从属信息 */
+.meal-place {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 8rpx;
+  padding-left: 44rpx;
+  box-sizing: border-box;
+  color: #8a857c;
+  font-size: 22rpx;
+}
+.meal-place-emoji {
+  flex: none;
+  margin-right: 6rpx;
+  font-size: 20rpx;
+}
+.meal-place-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.meal-place-go {
+  flex: none;
+  margin-left: 12rpx;
+  color: #c2563a;
+  font-size: 21rpx;
+  font-weight: 600;
+}
 .meal-empty {
   padding: 16rpx 0 20rpx;
   color: #b4b0a7;
@@ -544,6 +575,32 @@ page {
   flex: none;
   padding-left: 10rpx;
   color: #e85d3f;
+  font-size: 24rpx;
+}
+/* 「常去的店」入口：一行轻链，不抢日历的主视觉 */
+.place-entry {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 0 10rpx;
+}
+.place-entry-icon {
+  margin-right: 10rpx;
+  font-size: 24rpx;
+}
+.place-entry-text {
+  color: #4e4c46;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+.place-entry-hint {
+  flex: 1;
+  margin-left: 12rpx;
+  color: #b0aca3;
+  font-size: 21rpx;
+}
+.place-entry-arrow {
+  color: #b0aca3;
   font-size: 24rpx;
 }
 .search-summary {

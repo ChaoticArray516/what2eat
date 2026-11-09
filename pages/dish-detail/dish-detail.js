@@ -25,6 +25,14 @@ Page({
   onDeleteTap() { this.setData({ sheetOpen: false }, () => this.remove()) },
   edit() { wx.navigateTo({ url: `/pages/dish-form/dish-form?id=${this.data.id}` }) },
   eat() { wx.navigateTo({ url: `/pages/record-form/record-form?dishId=${this.data.id}` }) },
+  /** 和记录页同一个动作：有坐标就跳微信内置地图，没坐标只提示不报错 */
+  openPlace(e) {
+    const { name, lat, lng } = e.currentTarget.dataset
+    const latitude = Number(lat)
+    const longitude = Number(lng)
+    if (!latitude || !longitude) return wx.showToast({ title: '这条没存定位，改记录时可以补一个', icon: 'none' })
+    wx.openLocation({ latitude, longitude, name: name || '', scale: 18 })
+  },
   remove() {
     wx.showModal({ title: '删除这道菜？', content: '历史饮食记录仍会保留。', confirmColor: '#C84832', success: async res => { if (!res.confirm) return; try { await store.deleteDish(this.data.id); wx.showToast({ title: '已删除' }) } catch (error) { console.error(error); wx.showToast({ title: '删除失败，请重试', icon: 'none' }) } setTimeout(() => wx.navigateBack(), 500) } })
   }

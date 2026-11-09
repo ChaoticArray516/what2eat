@@ -557,6 +557,50 @@ function dishStatsFromRecords(list) {
     lastEatDate: dates.length ? dates[dates.length - 1] : ''
   }
 }
+/**
+ * 按店名聚合：同一家店吃过几次、平均几分、最近一次是哪天。
+ * 只统计填了地点的记录 —— 没填店名的记录不属于任何一家店。
+ * 比对前去掉所有空白并转小写（「老街 牛肉面」和「老街牛肉面」算一家），
+ * 展示沿用第一次出现时的原始写法，不让归一化污染用户看到的名字。
+ */
+function placeStatsFromRecords(list) {
+  const items = Array.isArray(list) ? list : []
+  const groups = new Map()
+  for (const item of items) {
+    const name = String((item && item.placeName) || '').trim()
+    if (!name) continue
+    const key = name.replace(/\s+/g, '').toLowerCase()
+    const group = groups.get(key) || { name, key, count: 0, scores: [], lastDate: '', lat: 0, lng: 0, addr: '' }
+    group.count += 1
+    // 0 分是早先的脏数据，不参与平均，和菜品均分同一个口径
+    const score = Number(item.score)
+    if (Number.isFinite(score) && score > 0) group.scores.push(score)
+    // 坐标和地址跟着「最近一次」走：店搬了就以新的为准。
+    // 但最新那条若是手填（没坐标），旧坐标不清空 —— 有总比没有好找
+    const date = String(item.date || '')
+    if (date && date > group.lastDate) {
+      group.lastDate = date
+      const lat = Number(item.placeLat) || 0
+      const lng = Number(item.placeLng) || 0
+      if (lat && lng) { group.lat = lat; group.lng = lng }
+      group.addr = String(item.placeAddr || '') || group.addr
+    }
+    groups.set(key, group)
+  }
+  return [...groups.values()]
+    .map(group => ({
+      name: group.name,
+      key: group.key,
+      count: group.count,
+      score: group.scores.length ? Number((group.scores.reduce((sum, value) => sum + value, 0) / group.scores.length).toFixed(1)) : 0,
+      lastDate: group.lastDate,
+      lat: group.lat,
+      lng: group.lng,
+      addr: group.addr
+    }))
+    // 去得多的排前面；次数相同看谁更合胃口，再同就看谁最近去过
+    .sort((a, b) => b.count - a.count || b.score - a.score || b.lastDate.localeCompare(a.lastDate))
+}
 /** 重算并写回本地某道菜的聚合字段；菜品已删除时返回 null */
 function recomputeDish(dishId) {
   if (!dishId) return null
@@ -725,7 +769,7 @@ const MAX_IMPORT_ITEMS = 20000
 function writeSnapshotFile(snapshot) {
   const now = new Date()
   const stamp = `${now.getFullYear()}${two(now.getMonth() + 1)}${two(now.getDate())}`
-  const fileName = `今天吃什么-备份-${stamp}.json`
+  const fileName = `偏食记-备份-${stamp}.json`
   const filePath = `${wx.env.USER_DATA_PATH}/what-to-eat-${stamp}.json`
   const fs = wx.getFileSystemManager()
   // 先清掉之前导出的备份。用户目录是有配额的，攒十几个就写不进去了——
@@ -753,7 +797,7 @@ function readSnapshotFile(filePath) {
 /** 校验备份文件的结构与版本 */
 function validateSnapshot(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, message: '文件内容不是备份格式' }
-  if (raw.app !== 'what-to-eat') return { ok: false, message: '这不是「今天吃什么」导出的备份文件' }
+  if (raw.app !== 'what-to-eat') return { ok: false, message: '这不是「偏食记」导出的备份文件' }
   const schema = Number(raw.schema) || 0
   if (schema > SNAPSHOT_SCHEMA) return { ok: false, message: `备份文件来自更新的版本（v${schema}），请先升级小程序再导入` }
   const data = raw.data
@@ -1027,6 +1071,15 @@ async function saveRecord(input) {
     mealType: data.mealType || (previous && previous.mealType) || '午餐',
     status: data.status || (previous && previous.status) || '',
     remark: data.remark === undefined ? ((previous && previous.remark) || '') : String(data.remark),
+    // 地点是可选项，两条来源共用这套字段：手填只填 placeName，地图选点额外带坐标。
+    // 传 undefined 视为「这次没动过」保留旧值 —— 和 remark 同一条规矩，
+    // 否则别的入口只提交核心字段时，会把用户填过的店名抹成空。
+    placeName: data.placeName === undefined ? ((previous && previous.placeName) || '') : String(data.placeName).trim(),
+    placeAddr: data.placeAddr === undefined ? ((previous && previous.placeAddr) || '') : String(data.placeAddr).trim(),
+    // 0 当「没有坐标」的哨兵：手填店名拿不到坐标，导航按钮就不该出现。
+    // 中国境内不存在合法的 0 纬度，这个值和真实坐标不会撞。
+    placeLat: data.placeLat === undefined ? Number(previous && previous.placeLat) || 0 : Number(data.placeLat) || 0,
+    placeLng: data.placeLng === undefined ? Number(previous && previous.placeLng) || 0 : Number(data.placeLng) || 0,
     // 记一餐的具体时间：新数据用表单选的，老记录退回 createdAt，保证列表里都有时间可看
     time: normalizeClock(data.time) || (previous && normalizeClock(previous.time)) || recordClock(previous) || clockFromStamp(now),
     createdAt: previous ? (previous.createdAt || now) : now,
@@ -2021,4 +2074,4 @@ function syncThen(callback) {
     .catch(error => console.error('云同步失败，使用本地数据', error))
 }
 
-module.exports = { SUBSCRIBE_STATE_KEY, CATEGORIES, TAGS, MEALS, EAT_TYPES, PRICES, PRICE_RANGES, bootstrap, syncFromCloud, syncThen, getDishes, getDish, dishCategories, saveDish, deleteDish, saveFromRecipe, ownedRecipeNames, getHomePick, saveHomePick, getRecords, getRecord, saveRecord, deleteRecord, normalizeClock, clockFromStamp, recordClock, exportSnapshot, writeSnapshotFile, readSnapshotFile, previewSnapshot, applySnapshot, clearAllData, storageReport, storageUsage, getRecordYears, pruneTombstones, pruneErrorLogs, computeNextTriggerDate, backfillNextTriggerDate, NEXT_TRIGGER_NONE, getCheckins, getCheckinByDate, saveCheckin, deleteCheckin, getReminders, getReminder, saveReminder, deleteReminder, toggleReminder, addPushQuota, countTodayReminders, describeCloudError, checkCloudReady, getSettings, saveSettings, onCloudError, flushCloudQueue, logError, resetReadCache }
+module.exports = { SUBSCRIBE_STATE_KEY, CATEGORIES, TAGS, MEALS, EAT_TYPES, PRICES, PRICE_RANGES, bootstrap, syncFromCloud, syncThen, getDishes, getDish, dishCategories, saveDish, deleteDish, saveFromRecipe, ownedRecipeNames, getHomePick, saveHomePick, getRecords, getRecord, saveRecord, deleteRecord, placeStatsFromRecords, normalizeClock, clockFromStamp, recordClock, exportSnapshot, writeSnapshotFile, readSnapshotFile, previewSnapshot, applySnapshot, clearAllData, storageReport, storageUsage, getRecordYears, pruneTombstones, pruneErrorLogs, computeNextTriggerDate, backfillNextTriggerDate, NEXT_TRIGGER_NONE, getCheckins, getCheckinByDate, saveCheckin, deleteCheckin, getReminders, getReminder, saveReminder, deleteReminder, toggleReminder, addPushQuota, countTodayReminders, describeCloudError, checkCloudReady, getSettings, saveSettings, onCloudError, flushCloudQueue, logError, resetReadCache }

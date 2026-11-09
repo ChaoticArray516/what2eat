@@ -29,6 +29,68 @@ page {
   font-size: 26rpx;
   font-weight: 650;
 }
+.label-tip {
+  margin-left: 10rpx;
+  color: #b0aca3;
+  font-size: 21rpx;
+  font-weight: 500;
+}
+.place-row {
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  padding: 0 22rpx;
+  background: #f6f2ea;
+  border-radius: 16rpx;
+}
+.place-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+}
+.place-ph {
+  color: #b0aca3;
+  font-size: 25rpx;
+}
+.place-clear {
+  flex: none;
+  padding-left: 16rpx;
+  color: #a8a49b;
+  font-size: 32rpx;
+  line-height: 1;
+}
+/* 地图选点入口：开通前整块不渲染（PLACE_PICK 控制），所以这里的样式不参与当前布局 */
+.place-pick {
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  margin-top: 12rpx;
+  padding: 0 22rpx;
+  background: #fff0e9;
+  border: 2rpx dashed #f0c4b4;
+  border-radius: 16rpx;
+  color: #b94d35;
+  font-size: 25rpx;
+}
+.place-pick-icon {
+  margin-right: 10rpx;
+  font-size: 26rpx;
+}
+.place-pick-text {
+  flex: 1;
+  min-width: 0;
+}
+.place-pick-arrow {
+  color: #c2563a;
+  font-size: 28rpx;
+}
+.place-addr {
+  margin-top: 10rpx;
+  padding: 0 4rpx;
+  color: #a09c93;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
 .picker-value {
   display: flex;
   align-items: center;

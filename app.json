@@ -12,11 +12,20 @@
     "pages/checkins/checkins",
     "pages/checkin-form/checkin-form",
     "pages/report/report",
+    "pages/places/places",
     "pages/feedback/feedback"
   ],
   "window": {
     "navigationBarTextStyle": "black",
     "navigationStyle": "custom"
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于记录这顿饭在哪家店吃的，方便下次找到这家店"
+    }
   },
   "style": "v2",
   "renderer": "skyline",

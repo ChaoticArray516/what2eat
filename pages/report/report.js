@@ -88,11 +88,11 @@ Page({
   /**
    * 分享月度报告：这个页面本来就是「本月吃了多少、最常吃什么」的天然素材，
    * 以前全项目零分享入口，等于把唯一的传播路径关着。
-   * 标题尽量具体（带上月份与顿数），落到聊天里比一句「今天吃什么」有用得多。
+   * 标题尽量具体（带上月份与顿数），落到聊天里比一句泛泛的标题有用得多。
    */
   shareText() {
     const report = this.data.report
-    if (!report || !report.hasData) return '今天吃什么 · 好好吃饭，随手记一记'
+    if (!report || !report.hasData) return '偏食记 · 好好吃饭，随手记一记'
     const top = report.topDishes && report.topDishes.length ? `，最常吃「${report.topDishes[0].name}」` : ''
     return `${report.monthLabel} 吃了 ${report.mealCount} 餐${top}`
   },
