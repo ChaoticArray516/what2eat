@@ -1,11 +1,11 @@
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
-}
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
 }
 .form-card {
   padding: 4rpx 28rpx;
@@ -16,13 +16,13 @@ page {
   font-weight: 650;
 }
 .label text {
-  color: #e85d3f;
+  color: var(--c-brand);
 }
 .field input {
   height: 72rpx;
   line-height: 72rpx;
   padding: 0 20rpx;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 16rpx;
   font-size: 27rpx;
 }
@@ -31,7 +31,7 @@ page {
   height: 160rpx;
   padding: 20rpx;
   box-sizing: border-box;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 16rpx;
   font-size: 27rpx;
 }
@@ -45,13 +45,13 @@ page {
   height: 70rpx;
   line-height: 70rpx;
   text-align: center;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border: 3rpx solid transparent;
   border-radius: 16rpx;
   font-size: 38rpx;
 }
 .emoji-option.active {
-  border-color: #e85d3f;
+  border-color: var(--c-brand);
   background: #fff1ea;
 }
 .emoji-more {
@@ -73,26 +73,26 @@ page {
   flex: none;
   height: 78rpx;
   margin-bottom: 14rpx;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border: 3rpx solid transparent;
   border-radius: 16rpx;
   box-sizing: border-box;
 }
 .price-option.active {
-  border-color: #e85d3f;
+  border-color: var(--c-brand);
   background: #fff1ea;
 }
 .price-name {
   font-size: 26rpx;
   font-weight: 600;
-  color: #4e4c46;
+  color: var(--c-text-2);
 }
 .price-range {
   font-size: 20rpx;
   color: #a8a49b;
 }
 .price-option.active .price-name {
-  color: #b94d35;
+  color: var(--c-brand-dark);
 }
 .price-option.active .price-range {
   color: #ce9b89;
@@ -115,8 +115,8 @@ page {
   font-size: 25rpx;
 }
 .choice.active {
-  background: #292824;
-  color: #fff;
+  background: var(--c-text);
+  color: var(--c-white);
 }
 .switch-row {
   display: flex;

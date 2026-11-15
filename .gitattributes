@@ -1,0 +1,15 @@
+# 仓库统一用 LF。
+#
+# `.editorconfig` 的 end_of_line=lf 和 `.prettierrc` 的 endOfLine=lf 都写了，
+# 但 Windows 上 core.autocrlf=true 会在 checkout 时把工作区转成 CRLF ——
+# 结果就是「prettier --check 刚跑绿，重新拉一遍又全红」，等于格式统一白做。
+# 把规则钉在仓库里，不再依赖每个人本机的 git 配置。
+* text=auto eol=lf
+
+# 二进制资源不问换行符
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary

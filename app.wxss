@@ -1,7 +1,30 @@
 page {
+  /* ── 主题色板 ─────────────────────────────────────────
+     高频色集中在这里，改主题只改这一块。17 个变量覆盖了全部硬编码的 65%。
+     低频色（渐变端点、阴影、一次性状态色）仍写在各自页面的 wxss 里：
+     强行合并近似色（比如 #9b978e / #9a968d）会改变视觉，而它们本来也不该跟着主题走。
+     Skyline 从微信 8.0.35(安卓) / 8.0.38(iOS) 起支持 CSS 变量，低于此版本会降级
+     WebView 渲染，那边是标准浏览器内核，同样支持。 */
+  --c-bg: #f7f4ed;
+  --c-surface: #fffdf8;
+  --c-white: #fff;
+  --c-text: #292824;
+  --c-text-2: #4e4c46;
+  --c-text-3: #6c6961;
+  --c-text-4: #8b8982;
+  --c-text-5: #a09c93;
+  --c-text-6: #b0aca3;
+  --c-brand: #e85d3f;
+  --c-brand-dark: #b94d35;
+  --c-brand-soft: #fff0e9;
+  --c-fill: #f2eee5;
+  --c-fill-2: #f6f2ea;
+  --c-line: #eee9e0;
+  --c-star: #d99a20;
+  --c-danger: #c84832;
   min-height: 100%;
-  background: #f7f4ed;
-  color: #292824;
+  background: var(--c-bg);
+  color: var(--c-text);
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
@@ -17,7 +40,7 @@ button::after {
   box-sizing: border-box;
 }
 .card {
-  background: #fffdf8;
+  background: var(--c-surface);
   border-radius: 28rpx;
   box-shadow: 0 10rpx 34rpx rgba(67, 49, 34, 0.07);
 }
@@ -26,23 +49,23 @@ button::after {
   font-weight: 700;
 }
 .muted {
-  color: #8b8982;
+  color: var(--c-text-4);
 }
 .primary-btn {
-  background: #e85d3f;
-  color: #fff;
+  background: var(--c-brand);
+  color: var(--c-white);
   border-radius: 999rpx;
   font-size: 30rpx;
   font-weight: 600;
 }
 .ghost-btn {
-  background: #f2eee5;
-  color: #4e4c46;
+  background: var(--c-fill);
+  color: var(--c-text-2);
   border-radius: 999rpx;
   font-size: 28rpx;
 }
 .danger-text {
-  color: #c84832;
+  color: var(--c-danger);
 }
 .pill {
   display: inline-flex;
@@ -50,8 +73,8 @@ button::after {
   padding: 9rpx 18rpx;
   margin: 0 12rpx 12rpx 0;
   border-radius: 999rpx;
-  background: #f2eee5;
-  color: #6c6961;
+  background: var(--c-fill);
+  color: var(--c-text-3);
   font-size: 24rpx;
 }
 .empty {
@@ -67,5 +90,5 @@ button::after {
 }
 .field {
   padding: 28rpx 0;
-  border-bottom: 1rpx solid #eee9e0;
+  border-bottom: 1rpx solid var(--c-line);
 }

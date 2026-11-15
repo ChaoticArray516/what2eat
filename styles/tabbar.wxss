@@ -3,6 +3,9 @@
   position: fixed;
   left: 24rpx;
   right: 24rpx;
+  /* 不带 env() 的兜底写在前：WebView 下 env() 取不到会让整条 calc 失效，
+     bottom 变成 auto，悬浮条会直接跑出屏幕底部。 */
+  bottom: 20rpx;
   bottom: calc(20rpx + env(safe-area-inset-bottom));
   z-index: 100;
   display: flex;
@@ -10,12 +13,16 @@
   height: 122rpx;
   padding: 0 10rpx;
   box-sizing: border-box;
-  background: rgba(255, 253, 248, 0.42);
+  /* 0.42 太透：WebView 下磨砂一旦失效，背后的内容会直接透上来，
+     文字和背景糊成一片。提到 0.72，磨砂生效时仍是玻璃感，失效时也不透。 */
+  background: rgba(255, 253, 248, 0.72);
   border: 1rpx solid rgba(255, 255, 255, 0.5);
   border-radius: 999rpx;
   box-shadow:
     0 18rpx 46rpx rgba(67, 49, 34, 0.14),
     0 2rpx 8rpx rgba(67, 49, 34, 0.05);
+  /* iOS 的 WebView 只认带 -webkit- 前缀的那条，缺了它磨砂直接不生效 */
+  -webkit-backdrop-filter: blur(40rpx) saturate(170%);
   backdrop-filter: blur(40rpx) saturate(170%);
 }
 
@@ -45,9 +52,13 @@
 .app-tab-text {
   margin-top: 4rpx;
   color: #8b8b86;
-  font-size: 19rpx;
+  /* 20rpx 在 375 宽屏上正好 10px；19rpx 是 9.5px —— 半像素字号在 WebView 里
+     会被亚像素抗锯齿糊掉（profile 页就是 WebView），Skyline 原生渲染则扛得住。 */
+  font-size: 20rpx;
 }
 .app-tab.on .app-tab-text {
+  /* 写死品牌色，不走 var(--c-brand)：这份样式是被 @import 进各页的，多一层导入链，
+     变量解析一旦拿不到就是静默降级。悬浮条每个 tab 页都依赖，不值得为它省一个色值。 */
   color: #e85d3f;
   font-weight: 600;
 }

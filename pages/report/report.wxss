@@ -1,13 +1,12 @@
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
 }
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
-}
-
 .month-head {
   display: flex;
   align-items: center;
@@ -38,7 +37,7 @@ page {
 .month-arrow {
   padding: 10rpx 26rpx;
   font-size: 40rpx;
-  color: #292824;
+  color: var(--c-text);
 }
 .month-arrow.disabled {
   color: #d8d3c8;
@@ -80,7 +79,7 @@ page {
 }
 .block-note {
   margin-top: 12rpx;
-  color: #b0aca3;
+  color: var(--c-text-6);
   font-size: 20rpx;
   line-height: 1.5;
 }
@@ -90,7 +89,7 @@ page {
   align-items: center;
   gap: 14rpx;
   padding: 14rpx 0;
-  border-bottom: 1rpx solid #f2eee5;
+  border-bottom: 1rpx solid var(--c-fill);
 }
 .top-row:last-child {
   border-bottom: 0;
@@ -152,14 +151,14 @@ page {
   background: #efa37f;
 }
 .bar.good {
-  background: #e85d3f;
+  background: var(--c-brand);
 }
 .chart-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-top: 12rpx;
-  color: #b0aca3;
+  color: var(--c-text-6);
   font-size: 20rpx;
 }
 .chart-foot .best {
@@ -184,14 +183,14 @@ page {
 .dist-track {
   flex: 1;
   height: 16rpx;
-  background: #f2eee5;
+  background: var(--c-fill);
   border-radius: 999rpx;
   overflow: hidden;
 }
 .dist-fill {
   height: 100%;
   border-radius: 999rpx;
-  background: #e85d3f;
+  background: var(--c-brand);
   min-width: 6rpx;
 }
 .dist-fill.taste {
@@ -212,7 +211,7 @@ page {
 .empty-sub {
   display: block;
   margin-top: 14rpx;
-  color: #b0aca3;
+  color: var(--c-text-6);
   font-size: 22rpx;
   line-height: 1.6;
 }

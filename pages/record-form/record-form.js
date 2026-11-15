@@ -1,9 +1,16 @@
 const store = require('../../utils/store')
 const subscribe = require('../../utils/subscribe')
 
-function today() { const d = new Date(); const pad = n => `${n}`.padStart(2, '0'); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` }
+function today() {
+  const d = new Date()
+  const pad = n => `${n}`.padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
 /** 新增时的默认时间：就是现在 */
-function nowClock() { const d = new Date(); return `${`${d.getHours()}`.padStart(2, '0')}:${`${d.getMinutes()}`.padStart(2, '0')}` }
+function nowClock() {
+  const d = new Date()
+  return `${`${d.getHours()}`.padStart(2, '0')}:${`${d.getMinutes()}`.padStart(2, '0')}`
+}
 
 /** 选择面板一次最多平铺几道菜，再多就让用户搜，避免把表单顶到屏幕外 */
 const SHEET_PAGE_SIZE = 8
@@ -26,9 +33,15 @@ function withMeta(dish) {
 
 /** 菜名 / 标签 / 分类都能命中 */
 function matchDishes(dishes, keyword) {
-  const kw = String(keyword || '').trim().toLowerCase()
+  const kw = String(keyword || '')
+    .trim()
+    .toLowerCase()
   if (!kw) return dishes
-  return dishes.filter(item => `${item.name || ''} ${(item.tags || []).join(' ')} ${store.dishCategories(item).join(' ')}`.toLowerCase().includes(kw))
+  return dishes.filter(item =>
+    `${item.name || ''} ${(item.tags || []).join(' ')} ${store.dishCategories(item).join(' ')}`
+      .toLowerCase()
+      .includes(kw)
+  )
 }
 
 Page({
@@ -49,8 +62,17 @@ Page({
     time: nowClock(),
     mealType: '午餐',
     meals: store.MEALS,
-    score: 4,
-    statuses: [{ name: '吃得很好', emoji: '😋' }, { name: '还不错', emoji: '🙂' }, { name: '一般般', emoji: '😐' }, { name: '不太行', emoji: '😣' }],
+    // 0 = 还没打分。以前默认 4，用户不碰滑块保存就是 4 分，
+    // 而报告页 / 我的页拿 score > 0 当「打过分」的判据 ——
+    // 「没评」和「真给了 4 分」在数据里分不开，平均分被默认值抬高。
+    // 现在保持 0，滑块拖过才是评分，统计口径天然把未评分排除在外。
+    score: 0,
+    statuses: [
+      { name: '吃得很好', emoji: '😋' },
+      { name: '还不错', emoji: '🙂' },
+      { name: '一般般', emoji: '😐' },
+      { name: '不太行', emoji: '😣' }
+    ],
     status: '还不错',
     remark: '',
     // 地点：placeLat/placeLng 为 0 表示这条只有手填的店名、没有坐标，导航不出现
@@ -71,7 +93,7 @@ Page({
     const todayText = today()
     const wantedDate = (editing && editing.date) || query.date || ''
     const date = /^\d{4}-\d{2}-\d{2}$/.test(wantedDate) && wantedDate <= todayText ? wantedDate : todayText
-    // 历史记录里可能有 0 分（早先的脏数据），落到滑块上要回默认值
+    // 存量记录的 0 分保持 0（未评分），不要回填成某个具体分数 —— 那等于替用户打分
     const editScore = editing ? Number(editing.score) : NaN
     this.setData({
       id: editing ? editing.id : '',
@@ -83,15 +105,15 @@ Page({
       dishes,
       // 菜品后来被删掉时仍保留记录里的快照，不逼用户重新选一道菜
       dishId: wantedDishId || '',
-      dishName: chosen ? chosen.name : ((editing && editing.dishName) || ''),
-      dishEmoji: chosen ? (chosen.emoji || '🍽️') : ((editing && editing.dishEmoji) || '🍽️'),
+      dishName: chosen ? chosen.name : (editing && editing.dishName) || '',
+      dishEmoji: chosen ? chosen.emoji || '🍽️' : (editing && editing.dishEmoji) || '🍽️',
       visibleDishes: dishes.slice(0, SHEET_PAGE_SIZE).map(withMeta),
       dishMatchTotal: dishes.length,
       mealType: (editing && editing.mealType) || query.meal || store.getSettings().defaultMeal || '午餐',
       date,
       // 编辑老记录时按它原本的时间回填，没有 time 字段就从 createdAt 推
       time: store.recordClock(editing) || nowClock(),
-      score: Number.isFinite(editScore) && editScore > 0 ? editScore : 4,
+      score: Number.isFinite(editScore) && editScore > 0 ? editScore : 0,
       status: (editing && editing.status) || '还不错',
       remark: (editing && editing.remark) || '',
       // 老记录没有这几个字段，读出来是 undefined，落回空值即可
@@ -111,7 +133,10 @@ Page({
     const app = getApp()
     const pendingId = app.globalData ? app.globalData.pendingDishId : ''
     if (app.globalData) app.globalData.pendingDishId = ''
-    const chosen = (pendingId && dishes.find(item => item.id === pendingId)) || dishes.find(item => item.id === this.data.dishId) || null
+    const chosen =
+      (pendingId && dishes.find(item => item.id === pendingId)) ||
+      dishes.find(item => item.id === this.data.dishId) ||
+      null
     const patch = {
       dishes,
       dishId: chosen ? chosen.id : this.data.dishId,
@@ -135,14 +160,25 @@ Page({
   },
   toggleDishSheet() {
     if (this.data.dishSheetOpen) return this.setData({ dishSheetOpen: false })
-    this.setData({ dishSheetOpen: true, dishKeyword: '', visibleDishes: this.data.dishes.slice(0, SHEET_PAGE_SIZE).map(withMeta), dishMatchTotal: this.data.dishes.length })
+    this.setData({
+      dishSheetOpen: true,
+      dishKeyword: '',
+      visibleDishes: this.data.dishes.slice(0, SHEET_PAGE_SIZE).map(withMeta),
+      dishMatchTotal: this.data.dishes.length
+    })
   },
   dishSearch(e) {
     const keyword = e.detail.value
     const matched = matchDishes(this.data.dishes, keyword)
-    this.setData({ dishKeyword: keyword, visibleDishes: matched.slice(0, SHEET_PAGE_SIZE).map(withMeta), dishMatchTotal: matched.length })
+    this.setData({
+      dishKeyword: keyword,
+      visibleDishes: matched.slice(0, SHEET_PAGE_SIZE).map(withMeta),
+      dishMatchTotal: matched.length
+    })
   },
-  clearDishKeyword() { this.dishSearch({ detail: { value: '' } }) },
+  clearDishKeyword() {
+    this.dishSearch({ detail: { value: '' } })
+  },
   chooseDish(e) {
     const dish = this.data.dishes.find(item => item.id === e.currentTarget.dataset.id)
     if (!dish) return
@@ -156,18 +192,34 @@ Page({
     if (name) query.push(`name=${encodeURIComponent(name)}`)
     wx.navigateTo({ url: `/pages/dish-form/dish-form?${query.join('&')}` })
   },
-  dateChange(e) { this.setData({ date: e.detail.value > this.data.today ? this.data.today : e.detail.value }) },
-  timeChange(e) { this.setData({ time: store.normalizeClock(e.detail.value) || this.data.time }) },
-  chooseMeal(e) { this.setData({ mealType: e.currentTarget.dataset.value }) },
-  scoreChange(e) { this.setData({ score: e.detail.value }) },
-  chooseStatus(e) { this.setData({ status: e.currentTarget.dataset.value }) },
-  remarkChange(e) { this.setData({ remark: e.detail.value }) },
+  dateChange(e) {
+    this.setData({ date: e.detail.value > this.data.today ? this.data.today : e.detail.value })
+  },
+  timeChange(e) {
+    this.setData({ time: store.normalizeClock(e.detail.value) || this.data.time })
+  },
+  chooseMeal(e) {
+    this.setData({ mealType: e.currentTarget.dataset.value })
+  },
+  scoreChange(e) {
+    this.setData({ score: e.detail.value })
+  },
+  chooseStatus(e) {
+    this.setData({ status: e.currentTarget.dataset.value })
+  },
+  remarkChange(e) {
+    this.setData({ remark: e.detail.value })
+  },
   /**
    * 手填店名。故意不动 placeLat/placeLng：用户常常是选完点再补一句「二楼靠窗」，
    * 一改字就把坐标清了，等于白选一次。名字和坐标对不上是用户自己负责的边界。
    */
-  placeChange(e) { this.setData({ placeName: e.detail.value }) },
-  clearPlace() { this.setData({ placeName: '', placeAddr: '', placeLat: 0, placeLng: 0 }) },
+  placeChange(e) {
+    this.setData({ placeName: e.detail.value })
+  },
+  clearPlace() {
+    this.setData({ placeName: '', placeAddr: '', placeLat: 0, placeLng: 0 })
+  },
   /** 地图选点：这是唯一能拿到经纬度的路径，导航按钮全靠它 */
   choosePlace() {
     const options = {
@@ -180,18 +232,31 @@ Page({
           placeLng: res.longitude
         })
       },
+      // fail 的来源有四种，救法完全不同，文案不能混：
+      // 自己退出 → 静默；拒过权限 → 能引导去设置页；隐私没声明 / 接口没开通 → 只能等后台；其余按真故障兜底
       fail: error => {
         const msg = String((error && error.errMsg) || '')
-        // fail 有两种来源，救法完全不同，文案不能混：
-        // 用户拒过权限 → 还能引导去设置页；接口没开通 → 只能等后台审核
-        if (msg.indexOf('auth deny') >= 0 || msg.indexOf('authorize') >= 0) {
+        const errno = Number((error && error.errno) || 0)
+        // 用户点返回退出地图，微信照样回调 fail。这不是故障，弹提示等于骂人
+        if (/cancel/i.test(msg)) return
+        if (/auth\s*deny|authorize/i.test(msg)) {
           wx.showModal({
             title: '需要位置权限',
             content: '开启后才能在地图上选点。也可以直接手填店名，不影响记录。',
             confirmText: '去开启',
-            success: res => { if (res.confirm) wx.openSetting() }
+            success: res => {
+              if (res.confirm) wx.openSetting()
+            }
           })
+        } else if (errno === 112 || /privacy agreement|scope is not declared/i.test(msg)) {
+          // 后台「用户隐私保护指引」没勾「位置信息」。声明缺失，用户重试多少次都一样
+          wx.showToast({ title: '地图选点还没开通，先填店名吧', icon: 'none' })
+        } else if (/api not authorized/i.test(msg)) {
+          // 后台「开发管理 - 接口设置」里 wx.chooseLocation 没开通，或审核还没过
+          wx.showToast({ title: '地图选点还在审核，先填店名吧', icon: 'none' })
         } else {
+          // 真故障（无网络、系统定位关闭、requiredPrivateInfos 漏声明…），留原文给真机调试
+          console.warn('[chooseLocation]', errno, msg)
           wx.showToast({ title: '地图选点暂不可用，先手填吧', icon: 'none' })
         }
       }
@@ -212,7 +277,20 @@ Page({
     wx.showLoading({ title: '保存中' })
     let saved = false
     try {
-      const payload = { dishId: this.data.dishId, dishName: this.data.dishName, date: this.data.date, time: this.data.time, mealType: this.data.mealType, score: this.data.score, status: this.data.status, remark: this.data.remark.trim(), placeName: this.data.placeName.trim(), placeAddr: this.data.placeAddr, placeLat: this.data.placeLat, placeLng: this.data.placeLng }
+      const payload = {
+        dishId: this.data.dishId,
+        dishName: this.data.dishName,
+        date: this.data.date,
+        time: this.data.time,
+        mealType: this.data.mealType,
+        score: this.data.score,
+        status: this.data.status,
+        remark: this.data.remark.trim(),
+        placeName: this.data.placeName.trim(),
+        placeAddr: this.data.placeAddr,
+        placeLat: this.data.placeLat,
+        placeLng: this.data.placeLng
+      }
       if (this.data.id) payload.id = this.data.id
       await store.saveRecord(payload)
       saved = true

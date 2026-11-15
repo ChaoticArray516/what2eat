@@ -18,7 +18,7 @@ page {
   margin: 12rpx 0 30rpx;
 }
 .eyebrow {
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 21rpx;
   font-weight: 800;
   letter-spacing: 4rpx;
@@ -59,8 +59,8 @@ page {
   font-size: 22rpx;
 }
 .meal-chip.active {
-  background: #292824;
-  color: #fff;
+  background: var(--c-text);
+  color: var(--c-white);
 }
 .filter-entry {
   flex: none;
@@ -81,8 +81,8 @@ page {
   padding: 0 7rpx;
   box-sizing: border-box;
   text-align: center;
-  color: #fff;
-  background: #e85d3f;
+  color: var(--c-white);
+  background: var(--c-brand);
   border-radius: 999rpx;
   font-size: 19rpx;
 }
@@ -91,7 +91,7 @@ page {
   align-items: center;
   margin-bottom: 24rpx;
   padding: 22rpx 26rpx;
-  background: #fffdf8;
+  background: var(--c-surface);
   border-radius: 24rpx;
   box-shadow: 0 10rpx 28rpx rgba(67, 49, 34, 0.06);
 }
@@ -102,7 +102,7 @@ page {
   margin-right: 18rpx;
   line-height: 64rpx;
   text-align: center;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 20rpx;
   font-size: 34rpx;
 }
@@ -130,7 +130,7 @@ page {
 .checkin-bar-go {
   flex: none;
   margin-left: 16rpx;
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 23rpx;
 }
 .filter-card {
@@ -148,11 +148,11 @@ page {
   gap: 26rpx;
 }
 .clear {
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 25rpx;
 }
 .collapse {
-  color: #6c6961;
+  color: var(--c-text-3);
   font-size: 25rpx;
 }
 .filter-label {
@@ -173,8 +173,8 @@ page {
   font-size: 24rpx;
 }
 .choice.active {
-  background: #292824;
-  color: #fff;
+  background: var(--c-text);
+  color: var(--c-white);
 }
 .result-card {
   padding: 76rpx 32rpx 30rpx;
@@ -262,8 +262,8 @@ page {
   margin-top: 28rpx;
   line-height: 100rpx;
   border-radius: 28rpx;
-  background: #292824;
-  color: #fff;
+  background: var(--c-text);
+  color: var(--c-white);
   font-size: 32rpx;
   font-weight: 700;
   box-shadow: 0 14rpx 30rpx rgba(41, 40, 36, 0.18);
@@ -347,7 +347,7 @@ page {
 }
 .lottery-tip {
   margin-top: 18rpx;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 24rpx;
 }
 .dice-btn.disabled {
@@ -686,7 +686,7 @@ page {
   display: flex;
   align-items: center;
   padding: 12rpx 22rpx 12rpx 16rpx;
-  background: #fffdf8;
+  background: var(--c-surface);
   border: 1rpx solid #f0eae0;
   border-radius: 999rpx;
 }
@@ -708,7 +708,7 @@ page {
 .recent-name {
   font-size: 25rpx;
   font-weight: 600;
-  color: #292824;
+  color: var(--c-text);
 }
 .recent-ago {
   margin-top: 2rpx;

@@ -15,7 +15,7 @@ const KIND_TEXT = {
   intl: '国际',
   day: '节日',
   anniv: '纪念',
-  reminder: '提醒',
+  reminder: '提醒'
 }
 /** 同一天里的排序：节日在前，其次普通提醒，纪念日压尾 */
 const KIND_RANK = { trad: 0, intl: 0, day: 0, reminder: 1, anniv: 2 }
@@ -45,13 +45,13 @@ const SOLAR = [
   { m: 10, d: 31, name: '万圣节', kind: 'intl', emoji: '🎃', food: '南瓜派' },
   { m: 12, d: 24, name: '平安夜', kind: 'intl', emoji: '🍎', food: '平安果' },
   { m: 12, d: 25, name: '圣诞节', kind: 'intl', emoji: '🎄', line: '热红酒配烤鸡，随便挑' },
-  { m: 12, d: 31, name: '跨年夜', kind: 'intl', emoji: '🎆', line: '最后一顿，吃热闹点' },
+  { m: 12, d: 31, name: '跨年夜', kind: 'intl', emoji: '🎆', line: '最后一顿，吃热闹点' }
 ]
 /** 某月第 N 个星期几（weekday 与 Date.getDay() 一致，0 = 周日） */
 const FLOATING = [
   { m: 5, weekday: 0, nth: 2, name: '母亲节', kind: 'intl', emoji: '💐', food: '一顿家常菜' },
   { m: 6, weekday: 0, nth: 3, name: '父亲节', kind: 'intl', emoji: '👔', food: '一顿家常菜' },
-  { m: 11, weekday: 4, nth: 4, name: '感恩节', kind: 'intl', emoji: '🦃', food: '火鸡' },
+  { m: 11, weekday: 4, nth: 4, name: '感恩节', kind: 'intl', emoji: '🦃', food: '火鸡' }
 ]
 /**
  * 农历节日。day: -1 表示「当月最后一天」（除夕，腊月可能是廿九）。
@@ -69,7 +69,7 @@ const LUNAR = [
   { m: 7, d: 7, name: '七夕', kind: 'trad', emoji: '💕', food: '巧果' },
   { m: 7, d: 15, name: '中元', kind: 'trad', emoji: '🕯️', line: '早点回家，好好吃饭' },
   { m: 8, d: 15, name: '中秋', kind: 'trad', emoji: '🥮', food: '月饼' },
-  { m: 9, d: 9, name: '重阳', kind: 'trad', emoji: '🌼', food: '重阳糕' },
+  { m: 9, d: 9, name: '重阳', kind: 'trad', emoji: '🌼', food: '重阳糕' }
 ]
 /**
  * 节气节日：清明与冬至。
@@ -78,7 +78,7 @@ const LUNAR = [
  */
 const TERMS = [
   { name: '清明', m: 4, c: 4.81, kind: 'trad', emoji: '🍃', food: '青团' },
-  { name: '冬至', m: 12, c: 21.94, kind: 'trad', emoji: '🥟', food: '饺子 / 汤圆' },
+  { name: '冬至', m: 12, c: 21.94, kind: 'trad', emoji: '🥟', food: '饺子 / 汤圆' }
 ]
 /** 寿星公式算节气所在的公历日 */
 function termDay(year, c) {
@@ -124,7 +124,7 @@ function festivalsOf(dateText) {
   const parts = dateText.split('-').map(Number)
   const [year, month, day] = parts
   const out = []
-  const push = (item) =>
+  const push = item =>
     out.push({
       name: item.name,
       kind: item.kind,
@@ -132,12 +132,12 @@ function festivalsOf(dateText) {
       emoji: item.emoji || '📅',
       // 有 food 时页面只显示「吃点：XX」，line 是给没有吃食的节日垫一句的
       food: item.food || '',
-      line: item.line || '',
+      line: item.line || ''
     })
-  SOLAR.forEach((item) => {
+  SOLAR.forEach(item => {
     if (item.m === month && item.d === day) push(item)
   })
-  FLOATING.forEach((item) => {
+  FLOATING.forEach(item => {
     if (item.m !== month) return
     if (weekdayOf(dateText) !== item.weekday) return
     // 当月第几个这样的星期几：1 号所在的那周算第一周
@@ -146,16 +146,13 @@ function festivalsOf(dateText) {
   })
   const info = lunar.fromDateText(dateText)
   if (info && !info.isLeap) {
-    LUNAR.forEach((item) => {
-      const target =
-        item.d === -1
-          ? lunar.lunarMonthDayCount(info.year, item.m, false)
-          : item.d
+    LUNAR.forEach(item => {
+      const target = item.d === -1 ? lunar.lunarMonthDayCount(info.year, item.m, false) : item.d
       if (info.month === item.m && info.day === target) push(item)
     })
   }
 
-  TERMS.forEach((item) => {
+  TERMS.forEach(item => {
     if (item.m === month && day === termDay(year, item.c)) push(item)
   })
   return out
@@ -182,7 +179,7 @@ function decorate(item, date, offset, withLunar) {
     weekday: checkin.weekdayText(date),
     offset,
     whenText: whenText(offset),
-    ...item,
+    ...item
   }
 }
 
@@ -199,7 +196,7 @@ function weekFestivals(dateText, limit) {
     const date = checkin.addDays(start, i)
     const offset = checkin.diffDays(today, date)
     if (offset < 0) continue
-    festivalsOf(date).forEach((item) => out.push(decorate(item, date, offset, false)))
+    festivalsOf(date).forEach(item => out.push(decorate(item, date, offset, false)))
   }
   out.sort((a, b) => a.offset - b.offset || a.name.localeCompare(b.name, 'zh'))
   return out.slice(0, limit || 3)
@@ -209,13 +206,13 @@ function weekFestivals(dateText, limit) {
 function anniversariesOn(reminders, dateText) {
   if (!checkin.isDateText(dateText)) return []
   return (reminders || [])
-    .filter((item) => reminderLib.anniversaryHit(item, dateText))
-    .map((item) => ({
+    .filter(item => reminderLib.anniversaryHit(item, dateText))
+    .map(item => ({
       name: item.content || '纪念日',
       kind: 'anniv',
       kindText: KIND_TEXT.anniv,
       emoji: '🎉',
-      food: '',
+      food: ''
     }))
 }
 
@@ -227,7 +224,7 @@ function anniversariesOn(reminders, dateText) {
 function hasReminderOn(reminders, dateText) {
   if (!checkin.isDateText(dateText)) return false
   return (reminders || []).some(
-    (item) => item && !reminderLib.isAnniversary(item) && reminderLib.isTriggerOn(item, dateText),
+    item => item && !reminderLib.isAnniversary(item) && reminderLib.isTriggerOn(item, dateText)
   )
 }
 
@@ -238,18 +235,13 @@ function hasReminderOn(reminders, dateText) {
 function remindersOn(reminders, dateText) {
   if (!checkin.isDateText(dateText)) return []
   return (reminders || [])
-    .filter(
-      (item) =>
-        item &&
-        !reminderLib.isAnniversary(item) &&
-        reminderLib.isTriggerOn(item, dateText),
-    )
-    .map((item) => ({
+    .filter(item => item && !reminderLib.isAnniversary(item) && reminderLib.isTriggerOn(item, dateText))
+    .map(item => ({
       name: item.content || '提醒',
       kind: 'reminder',
       kindText: KIND_TEXT.reminder,
       emoji: '🔔',
-      food: '',
+      food: ''
     }))
 }
 
@@ -262,9 +254,7 @@ function weekAnniversaries(reminders, dateText) {
     const date = checkin.addDays(start, i)
     const offset = checkin.diffDays(today, date)
     if (offset < 0) continue
-    anniversariesOn(reminders, date).forEach((item) =>
-      out.push(decorate(item, date, offset, false)),
-    )
+    anniversariesOn(reminders, date).forEach(item => out.push(decorate(item, date, offset, false)))
   }
   out.sort((a, b) => a.offset - b.offset || a.name.localeCompare(b.name, 'zh'))
   return out
@@ -284,17 +274,9 @@ function daysToShow(reminders, todayText, options) {
     const offset = checkin.diffDays(todayText, opt.date)
     // 选中某天：节日、提醒、纪念日一律显示农历（日历上已经写了公历）
     const list = festivalsOf(opt.date)
-      .map((item) => decorate(item, opt.date, offset, true))
-      .concat(
-        remindersOn(reminders, opt.date).map((item) =>
-          decorate(item, opt.date, offset, true),
-        ),
-      )
-      .concat(
-        anniversariesOn(reminders, opt.date).map((item) =>
-          decorate(item, opt.date, offset, true),
-        ),
-      )
+      .map(item => decorate(item, opt.date, offset, true))
+      .concat(remindersOn(reminders, opt.date).map(item => decorate(item, opt.date, offset, true)))
+      .concat(anniversariesOn(reminders, opt.date).map(item => decorate(item, opt.date, offset, true)))
     return list.sort((a, b) => {
       const rank = (KIND_RANK[a.kind] || 0) - (KIND_RANK[b.kind] || 0)
       return rank || a.name.localeCompare(b.name, 'zh')
@@ -304,19 +286,14 @@ function daysToShow(reminders, todayText, options) {
     .concat(weekAnniversaries(reminders, todayText))
     .sort(
       (a, b) =>
-        a.offset - b.offset ||
-        (a.kind === b.kind
-          ? a.name.localeCompare(b.name, 'zh')
-          : a.kind === 'anniv'
-            ? 1
-            : -1),
+        a.offset - b.offset || (a.kind === b.kind ? a.name.localeCompare(b.name, 'zh') : a.kind === 'anniv' ? 1 : -1)
     )
     .slice(0, limit)
 }
 
 /** 列表里有没有纪念日，用来决定标题写「本周节日」还是「本周节日 · 纪念日」 */
 function hasAnniversary(list) {
-  return list.some((item) => item.kind === 'anniv')
+  return list.some(item => item.kind === 'anniv')
 }
 
 module.exports = {
@@ -335,5 +312,5 @@ module.exports = {
   weekFestivals,
   weekAnniversaries,
   daysToShow,
-  hasAnniversary,
+  hasAnniversary
 }

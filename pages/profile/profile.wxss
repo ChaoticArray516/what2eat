@@ -1,12 +1,12 @@
 @import '../../styles/tabbar.wxss';
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
-}
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
 }
 .profile-page {
   padding-bottom: 0;
@@ -34,8 +34,8 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #292824;
-  color: #fff;
+  background: var(--c-text);
+  color: var(--c-white);
   font-size: 52rpx;
 }
 .avatar-edit {
@@ -47,9 +47,9 @@ page {
   height: 38rpx;
   line-height: 38rpx;
   text-align: center;
-  background: #e85d3f;
-  color: #fff;
-  border: 4rpx solid #f7f4ed;
+  background: var(--c-brand);
+  color: var(--c-white);
+  border: 4rpx solid var(--c-bg);
   border-radius: 50%;
   font-size: 20rpx;
   box-sizing: content-box;
@@ -106,7 +106,7 @@ page {
   font-weight: 800;
 }
 .stat-value.accent {
-  color: #d99a20;
+  color: var(--c-star);
 }
 .stat-label {
   margin-top: 7rpx;
@@ -148,7 +148,7 @@ page {
   align-items: center;
   min-width: 0;
   padding: 22rpx 18rpx;
-  background: #fffdf8;
+  background: var(--c-surface);
   border-radius: 24rpx;
   box-shadow: 0 10rpx 34rpx rgba(67, 49, 34, 0.07);
 }
@@ -188,7 +188,7 @@ page {
   align-items: center;
   justify-content: space-between;
   min-height: 102rpx;
-  border-bottom: 1rpx solid #eee9e0;
+  border-bottom: 1rpx solid var(--c-line);
 }
 .setting-row:last-child {
   border: 0;
@@ -220,8 +220,8 @@ page {
   margin-right: 14rpx;
   padding: 0 10rpx;
   box-sizing: border-box;
-  background: #e85d3f;
-  color: #fff;
+  background: var(--c-brand);
+  color: var(--c-white);
   border-radius: 999rpx;
   font-size: 20rpx;
   line-height: 34rpx;
@@ -233,7 +233,7 @@ page {
   align-items: center;
   justify-content: space-between;
   margin: 10rpx 8rpx 0;
-  color: #c84832;
+  color: var(--c-danger);
   font-size: 21rpx;
   line-height: 1.4;
 }

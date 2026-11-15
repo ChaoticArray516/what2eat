@@ -57,25 +57,146 @@ const PRICE_RANGES = { 经济: '10元以下', 普通: '10-30元', 丰盛: '30-12
  * 连着抽到同一道的概率很低，常吃的那几道也不会被藏起来。
  * 注意：这里改的只是「新装 / 没存过设置」时的默认值，已有用户的设置不会被覆盖。
  */
-const DEFAULT_SETTINGS = { recentDays: 7, allowRepeat: true, defaultMeal: '午餐', nickname: '微信用户', avatarFileId: '', pushQuota: 0 }
+const DEFAULT_SETTINGS = {
+  recentDays: 7,
+  allowRepeat: true,
+  defaultMeal: '午餐',
+  nickname: '微信用户',
+  avatarFileId: '',
+  pushQuota: 0
+}
 
 // 预置菜库：只放菜品本身的信息，评分 / 吃过次数 / 最近一次 / 备注一律留空，
 // 免得新用户一进来就被"假数据"糊一脸（统计、最喜欢、近期过滤全会被污染）。
 const seedDishes = [
-  { id: 'd1', name: '番茄炒蛋', emoji: '🍅', category: '中餐', tags: ['家常菜', '简单', '下饭'], mealTypes: ['午餐', '晚餐'], eatTypes: ['自己做'], price: '经济', score: 0, eatCount: 0, lastEatDate: '', remark: '', enableRandom: true },
-  { id: 'd2', name: '牛肉面', emoji: '🍜', category: '面食', tags: ['高蛋白', '热乎'], mealTypes: ['午餐', '晚餐'], eatTypes: ['外卖', '堂食'], price: '普通', score: 0, eatCount: 0, lastEatDate: '', remark: '', enableRandom: true },
-  { id: 'd3', name: '黄焖鸡米饭', emoji: '🍛', category: '米饭', tags: ['下饭', '外卖'], mealTypes: ['午餐', '晚餐'], eatTypes: ['外卖', '堂食'], price: '普通', score: 0, eatCount: 0, lastEatDate: '', remark: '', enableRandom: true },
-  { id: 'd4', name: '寿司拼盘', emoji: '🍣', category: '日料', tags: ['清淡', '聚餐'], mealTypes: ['午餐', '晚餐'], eatTypes: ['堂食', '外卖'], price: '丰盛', score: 0, eatCount: 0, lastEatDate: '', remark: '', enableRandom: true },
-  { id: 'd5', name: '火锅', emoji: '🍲', category: '火锅', tags: ['辣', '聚餐'], mealTypes: ['晚餐', '夜宵'], eatTypes: ['堂食'], price: '丰盛', score: 0, eatCount: 0, lastEatDate: '', remark: '', enableRandom: true },
-  { id: 'd6', name: '鸡蛋三明治', emoji: '🥪', category: '西餐', tags: ['早餐', '简单'], mealTypes: ['早餐'], eatTypes: ['自己做'], price: '经济', score: 0, eatCount: 0, lastEatDate: '', remark: '', enableRandom: true },
-  { id: 'd7', name: '麻辣烫', emoji: '🥘', category: '小吃', tags: ['辣', '外卖'], mealTypes: ['午餐', '晚餐', '夜宵'], eatTypes: ['外卖', '堂食'], price: '普通', score: 0, eatCount: 0, lastEatDate: '', remark: '', enableRandom: true },
-  { id: 'd8', name: '酸奶水果碗', emoji: '🥣', category: '甜品', tags: ['早餐', '减脂', '清淡'], mealTypes: ['早餐'], eatTypes: ['自己做'], price: '经济', score: 0, eatCount: 0, lastEatDate: '', remark: '', enableRandom: true }
+  {
+    id: 'd1',
+    name: '番茄炒蛋',
+    emoji: '🍅',
+    category: '中餐',
+    tags: ['家常菜', '简单', '下饭'],
+    mealTypes: ['午餐', '晚餐'],
+    eatTypes: ['自己做'],
+    price: '经济',
+    score: 0,
+    eatCount: 0,
+    lastEatDate: '',
+    remark: '',
+    enableRandom: true
+  },
+  {
+    id: 'd2',
+    name: '牛肉面',
+    emoji: '🍜',
+    category: '面食',
+    tags: ['高蛋白', '热乎'],
+    mealTypes: ['午餐', '晚餐'],
+    eatTypes: ['外卖', '堂食'],
+    price: '普通',
+    score: 0,
+    eatCount: 0,
+    lastEatDate: '',
+    remark: '',
+    enableRandom: true
+  },
+  {
+    id: 'd3',
+    name: '黄焖鸡米饭',
+    emoji: '🍛',
+    category: '米饭',
+    tags: ['下饭', '外卖'],
+    mealTypes: ['午餐', '晚餐'],
+    eatTypes: ['外卖', '堂食'],
+    price: '普通',
+    score: 0,
+    eatCount: 0,
+    lastEatDate: '',
+    remark: '',
+    enableRandom: true
+  },
+  {
+    id: 'd4',
+    name: '寿司拼盘',
+    emoji: '🍣',
+    category: '日料',
+    tags: ['清淡', '聚餐'],
+    mealTypes: ['午餐', '晚餐'],
+    eatTypes: ['堂食', '外卖'],
+    price: '丰盛',
+    score: 0,
+    eatCount: 0,
+    lastEatDate: '',
+    remark: '',
+    enableRandom: true
+  },
+  {
+    id: 'd5',
+    name: '火锅',
+    emoji: '🍲',
+    category: '火锅',
+    tags: ['辣', '聚餐'],
+    mealTypes: ['晚餐', '夜宵'],
+    eatTypes: ['堂食'],
+    price: '丰盛',
+    score: 0,
+    eatCount: 0,
+    lastEatDate: '',
+    remark: '',
+    enableRandom: true
+  },
+  {
+    id: 'd6',
+    name: '鸡蛋三明治',
+    emoji: '🥪',
+    category: '西餐',
+    tags: ['早餐', '简单'],
+    mealTypes: ['早餐'],
+    eatTypes: ['自己做'],
+    price: '经济',
+    score: 0,
+    eatCount: 0,
+    lastEatDate: '',
+    remark: '',
+    enableRandom: true
+  },
+  {
+    id: 'd7',
+    name: '麻辣烫',
+    emoji: '🥘',
+    category: '小吃',
+    tags: ['辣', '外卖'],
+    mealTypes: ['午餐', '晚餐', '夜宵'],
+    eatTypes: ['外卖', '堂食'],
+    price: '普通',
+    score: 0,
+    eatCount: 0,
+    lastEatDate: '',
+    remark: '',
+    enableRandom: true
+  },
+  {
+    id: 'd8',
+    name: '酸奶水果碗',
+    emoji: '🥣',
+    category: '甜品',
+    tags: ['早餐', '减脂', '清淡'],
+    mealTypes: ['早餐'],
+    eatTypes: ['自己做'],
+    price: '经济',
+    score: 0,
+    eatCount: 0,
+    lastEatDate: '',
+    remark: '',
+    enableRandom: true
+  }
 ].map((dish, index) => ({ ...dish, createdAt: Date.now() - index * 1000 }))
 
 // 新用户首启不预置任何"吃过记录"，记录必须由用户自己攒
 const seedRecords = []
 
-function clone(value) { return JSON.parse(JSON.stringify(value)) }
+function clone(value) {
+  return JSON.parse(JSON.stringify(value))
+}
 /**
  * 读缓存：dishes / records 各留一份「已经反序列化好」的对象。
  *
@@ -106,14 +227,29 @@ function get(key, fallback) {
   const value = wx.getStorageSync(key)
   return value && Array.isArray(fallback) === Array.isArray(value) ? value : clone(fallback)
 }
-function set(key, value) { wx.setStorageSync(key, value); invalidateReadCache(key); return value }
+function set(key, value) {
+  wx.setStorageSync(key, value)
+  invalidateReadCache(key)
+  return value
+}
 /** 删一个 storage 键；测试环境的 wx 桩可能没有这个方法，缺了就静默跳过 */
 function removeKey(key) {
   if (typeof wx.removeStorageSync !== 'function') return false
-  try { wx.removeStorageSync(key); invalidateReadCache(key); return true } catch (error) { console.error(`清掉 ${key} 失败`, error); return false }
+  try {
+    wx.removeStorageSync(key)
+    invalidateReadCache(key)
+    return true
+  } catch (error) {
+    console.error(`清掉 ${key} 失败`, error)
+    return false
+  }
 }
-function uid(prefix) { return `${prefix}_${Date.now()}_${Math.floor(Math.random() * 10000)}` }
-function two(n) { return `${n}`.padStart(2, '0') }
+function uid(prefix) {
+  return `${prefix}_${Date.now()}_${Math.floor(Math.random() * 10000)}`
+}
+function two(n) {
+  return `${n}`.padStart(2, '0')
+}
 
 // ---------- 记录分片（按年） ----------
 /**
@@ -124,12 +260,19 @@ function two(n) { return `${n}`.padStart(2, '0') }
  * 代价是读一次要遍历几个键：一年一个，正常也就 2~4 个，可忽略。
  */
 /** 某一年的分片 key */
-function recordsKey(year) { return `${KEYS.recordsPrefix}${year}_v1` }
+function recordsKey(year) {
+  return `${KEYS.recordsPrefix}${year}_v1`
+}
 
 /** 本地有哪几年的分片（升序）；索引缺失时算作没有 */
 function getRecordYears() {
   const list = get(KEYS.recordsYears, [])
-  return Array.isArray(list) ? list.filter(year => /^\d{4}$/.test(String(year))).map(String).sort() : []
+  return Array.isArray(list)
+    ? list
+        .filter(year => /^\d{4}$/.test(String(year)))
+        .map(String)
+        .sort()
+    : []
 }
 
 /** 一条记录属于哪一年：优先按 date，缺 date 时退回时间戳 */
@@ -179,9 +322,10 @@ function writeRecordShards(list, options) {
   const storedYears = getRecordYears()
   // 年份集合变了（跨年 / 整年删空）就必须走全量：分片要新建或整片清掉
   const sameYears = years.length === storedYears.length && years.every((year, index) => year === storedYears[index])
-  const touched = options && Array.isArray(options.touchedYears)
-    ? [...new Set(options.touchedYears.map(String))].filter(year => buckets[year])
-    : []
+  const touched =
+    options && Array.isArray(options.touchedYears)
+      ? [...new Set(options.touchedYears.map(String))].filter(year => buckets[year])
+      : []
   const targets = touched.length && sameYears ? years.filter(year => touched.includes(year)) : years
 
   for (const year of targets) {
@@ -191,7 +335,9 @@ function writeRecordShards(list, options) {
       // 单年写不进去只剩一种可能：这一年记了太多条（2500+）。
       // 抛给调用方，让页面如实提示「去导出备份」，别让它以为重试就能好。
       console.error(`记录分片 ${year} 写入失败`, error)
-      const wrapped = new Error(`记录分片 ${year} 写入失败：${(error && (error.errMsg || error.message)) || 'storage 写入异常'}`)
+      const wrapped = new Error(
+        `记录分片 ${year} 写入失败：${(error && (error.errMsg || error.message)) || 'storage 写入异常'}`
+      )
       wrapped.storageFull = true
       wrapped.year = year
       throw wrapped
@@ -218,7 +364,9 @@ function migrateRecordShards() {
   }
   // 理论上只有第一次会进来；万一上次迁到一半（分片已写、旧键没删），按 updatedAt 取新的那份
   const merged = new Map()
-  readRecordShards().forEach(item => { if (item && item.id) merged.set(item.id, item) })
+  readRecordShards().forEach(item => {
+    if (item && item.id) merged.set(item.id, item)
+  })
   legacy.forEach(item => {
     if (!item || !item.id) return
     const exists = merged.get(item.id)
@@ -377,7 +525,10 @@ async function uploadInBatches(collection, ids) {
   for (let index = 0; index < ids.length; index += SYNC_BATCH_SIZE) {
     const part = ids.slice(index, index + SYNC_BATCH_SIZE)
     // 上一片已经证实通道不可用（云函数没部署），剩下的别再一片一片撞
-    if (batchUnavailable) { rest.push(...part); continue }
+    if (batchUnavailable) {
+      rest.push(...part)
+      continue
+    }
     try {
       if (!(await uploadBatch(collection, part))) rest.push(...part)
     } catch (error) {
@@ -406,12 +557,18 @@ async function flushDirtyUploads() {
       done += 1
       const localItem = findLocalItem(collection, id)
       // 本地已经删掉了：云端那条交给墓碑处理，清单可以划掉
-      if (!localItem) { clearDirty(collection, id); continue }
+      if (!localItem) {
+        clearDirty(collection, id)
+        continue
+      }
       try {
         const cloudItem = await readCloudItem(collection, localItem)
         const localStamp = Number(localItem.updatedAt || 0)
         const cloudStamp = cloudItem ? Number(cloudItem.updatedAt || 0) : 0
-        if (cloudItem && cloudStamp >= localStamp) { clearDirty(collection, id); continue }
+        if (cloudItem && cloudStamp >= localStamp) {
+          clearDirty(collection, id)
+          continue
+        }
         await upsertCloud(collection, localItem)
         clearDirty(collection, id)
       } catch (error) {
@@ -435,12 +592,18 @@ let cloudErrorHandler = null
 /** 注册云端写失败的回调（页面用它提示用户），返回取消注册函数 */
 function onCloudError(handler) {
   cloudErrorHandler = handler || null
-  return () => { if (cloudErrorHandler === handler) cloudErrorHandler = null }
+  return () => {
+    if (cloudErrorHandler === handler) cloudErrorHandler = null
+  }
 }
 function reportCloudError(error, context) {
   console.error(`云端写入失败：${context}`, error)
   if (!cloudErrorHandler) return
-  try { cloudErrorHandler(error, context) } catch (e) { console.error('云端错误回调本身出错', e) }
+  try {
+    cloudErrorHandler(error, context)
+  } catch (e) {
+    console.error('云端错误回调本身出错', e)
+  }
 }
 /** 把一次云端写排进队列；返回整条队列的 promise（测试 / 退到后台前用来排空） */
 function enqueueCloud(context, task) {
@@ -454,7 +617,9 @@ function enqueueCloud(context, task) {
   return cloudChain
 }
 /** 等队列里的写任务全部跑完 */
-function flushCloudQueue() { return cloudChain }
+function flushCloudQueue() {
+  return cloudChain
+}
 
 /** '9:5' / '09:05' → '09:05'；非法值返回空串 */
 function normalizeClock(text) {
@@ -526,7 +691,9 @@ function getDishes() {
   if (!readCache.dishes) readCache.dishes = get(KEYS.dishes, seedDishes)
   return readCache.dishes
 }
-function getDish(id) { return getDishes().find(item => item.id === id) }
+function getDish(id) {
+  return getDishes().find(item => item.id === id)
+}
 
 /**
  * 菜品的全部分类。
@@ -550,7 +717,10 @@ function dishCategories(dish) {
 function dishStatsFromRecords(list) {
   const items = Array.isArray(list) ? list : []
   const scored = items.map(item => Number(item && item.score)).filter(value => Number.isFinite(value) && value > 0)
-  const dates = items.map(item => item && item.date).filter(Boolean).sort()
+  const dates = items
+    .map(item => item && item.date)
+    .filter(Boolean)
+    .sort()
   return {
     eatCount: items.length,
     score: scored.length ? Number((scored.reduce((sum, value) => sum + value, 0) / scored.length).toFixed(1)) : 0,
@@ -558,9 +728,20 @@ function dishStatsFromRecords(list) {
   }
 }
 /**
+ * 名字归一化，只用于比较，不用于展示。
+ * 去掉所有空白并转小写：「老街 牛肉面」和「老街牛肉面」算同一家店，
+ * 「宫保鸡丁 」和「宫保鸡丁」算同一道菜。
+ *
+ * 判重与聚合必须共用这一个函数。以前店铺聚合和推荐菜判重各写一套，
+ * 于是「菜名多一个空格就被当成两道菜」这种问题只在一处被挡住。
+ */
+function nameKey(value) {
+  return String(value || '').replace(/\s+/g, '').toLowerCase()
+}
+
+/**
  * 按店名聚合：同一家店吃过几次、平均几分、最近一次是哪天。
  * 只统计填了地点的记录 —— 没填店名的记录不属于任何一家店。
- * 比对前去掉所有空白并转小写（「老街 牛肉面」和「老街牛肉面」算一家），
  * 展示沿用第一次出现时的原始写法，不让归一化污染用户看到的名字。
  */
 function placeStatsFromRecords(list) {
@@ -569,7 +750,7 @@ function placeStatsFromRecords(list) {
   for (const item of items) {
     const name = String((item && item.placeName) || '').trim()
     if (!name) continue
-    const key = name.replace(/\s+/g, '').toLowerCase()
+    const key = nameKey(name)
     const group = groups.get(key) || { name, key, count: 0, scores: [], lastDate: '', lat: 0, lng: 0, addr: '' }
     group.count += 1
     // 0 分是早先的脏数据，不参与平均，和菜品均分同一个口径
@@ -582,24 +763,31 @@ function placeStatsFromRecords(list) {
       group.lastDate = date
       const lat = Number(item.placeLat) || 0
       const lng = Number(item.placeLng) || 0
-      if (lat && lng) { group.lat = lat; group.lng = lng }
+      if (lat && lng) {
+        group.lat = lat
+        group.lng = lng
+      }
       group.addr = String(item.placeAddr || '') || group.addr
     }
     groups.set(key, group)
   }
-  return [...groups.values()]
-    .map(group => ({
-      name: group.name,
-      key: group.key,
-      count: group.count,
-      score: group.scores.length ? Number((group.scores.reduce((sum, value) => sum + value, 0) / group.scores.length).toFixed(1)) : 0,
-      lastDate: group.lastDate,
-      lat: group.lat,
-      lng: group.lng,
-      addr: group.addr
-    }))
-    // 去得多的排前面；次数相同看谁更合胃口，再同就看谁最近去过
-    .sort((a, b) => b.count - a.count || b.score - a.score || b.lastDate.localeCompare(a.lastDate))
+  return (
+    [...groups.values()]
+      .map(group => ({
+        name: group.name,
+        key: group.key,
+        count: group.count,
+        score: group.scores.length
+          ? Number((group.scores.reduce((sum, value) => sum + value, 0) / group.scores.length).toFixed(1))
+          : 0,
+        lastDate: group.lastDate,
+        lat: group.lat,
+        lng: group.lng,
+        addr: group.addr
+      }))
+      // 去得多的排前面；次数相同看谁更合胃口，再同就看谁最近去过
+      .sort((a, b) => b.count - a.count || b.score - a.score || b.lastDate.localeCompare(a.lastDate))
+  )
 }
 /** 重算并写回本地某道菜的聚合字段；菜品已删除时返回 null */
 function recomputeDish(dishId) {
@@ -609,10 +797,13 @@ function recomputeDish(dishId) {
   if (index < 0) return null
   const stats = dishStatsFromRecords(getRecords().filter(item => item.id && item.dishId === dishId))
   const current = dishes[index]
-  const changed = current.eatCount !== stats.eatCount || Number(current.score) !== stats.score || current.lastEatDate !== stats.lastEatDate
+  const changed =
+    current.eatCount !== stats.eatCount ||
+    Number(current.score) !== stats.score ||
+    current.lastEatDate !== stats.lastEatDate
   // updatedAt 跟着聚合一起走：聚合变了就说明这道菜该重新上云，
   // 增量同步才认得出它变了（recomputeAllDishStats 那条自愈路径刻意不动这个戳）
-  const dish = { ...current, ...stats, updatedAt: changed ? Date.now() : (current.updatedAt || Date.now()) }
+  const dish = { ...current, ...stats, updatedAt: changed ? Date.now() : current.updatedAt || Date.now() }
   dishes[index] = dish
   set(KEYS.dishes, dishes)
   if (changed) markDirty('dishes', dishId)
@@ -634,7 +825,17 @@ async function saveDish(input) {
       savedDish = dishes[index]
     }
   } else {
-    savedDish = { score: 0, eatCount: 0, lastEatDate: '', emoji: '🍽️', enableRandom: true, ...input, id: uid('dish'), createdAt: now, updatedAt: now }
+    savedDish = {
+      score: 0,
+      eatCount: 0,
+      lastEatDate: '',
+      emoji: '🍽️',
+      enableRandom: true,
+      ...input,
+      id: uid('dish'),
+      createdAt: now,
+      updatedAt: now
+    }
     dishes.unshift(savedDish)
   }
   set(KEYS.dishes, dishes)
@@ -652,15 +853,18 @@ async function saveDish(input) {
 }
 async function deleteDish(id) {
   const dish = getDish(id)
-  set(KEYS.dishes, getDishes().filter(item => item.id !== id))
+  set(
+    KEYS.dishes,
+    getDishes().filter(item => item.id !== id)
+  )
   if (dish) scheduleCloudDelete('dishes', dish, '删除菜品')
 }
 
 /**
  * 把一道推荐菜谱收进自己的菜品库。
  *
- * 判重按菜名：推荐库是版本内容，用户可能已经手打过同一道菜（预置菜里就有「番茄炒蛋」）。
- * 撞名时不造第二条，直接把已有的那道返回去，页面据此提示「已经在菜谱里了」并跳过去。
+ * 判重认两个键：fromRecipe 与归一化菜名，理由见 findOwnedDish 上面的注释。
+ * 撞上了不造第二条，直接把已有的那道返回去，页面据此提示「已经在菜谱里了」。
  *
  * remark 存推荐理由，收藏后用户能在详情里看见当初为什么推荐它，也可以随手改掉。
  * fromRecipe 只是来源标记，**不参与抽签权重**（抽签那边认的是临时字段 __recommend）。
@@ -668,7 +872,7 @@ async function deleteDish(id) {
 async function saveFromRecipe(recipeId) {
   const recipe = recipes.getRecipe(recipeId)
   if (!recipe) return { ok: false, reason: 'missing' }
-  const existed = getDishes().find(item => item.name === recipe.name)
+  const existed = findOwnedDish(recipe)
   if (existed) return { ok: false, reason: 'exists', dish: existed }
   const dish = await saveDish({
     name: recipe.name,
@@ -685,9 +889,41 @@ async function saveFromRecipe(recipeId) {
   return { ok: true, dish }
 }
 
-/** 推荐库里哪些菜名已经在自己的菜谱里了（菜谱页用来把按钮置灰），返回 Set 方便 O(1) 查 */
-function ownedRecipeNames() {
-  return new Set(getDishes().map(item => item.name))
+/**
+ * 判「这道推荐菜是不是已经在菜谱里」，键有两个：来源 id 与归一化菜名。
+ *
+ * 只按菜名判不够：推荐库是跟着版本走的内容，某天把「菠菜猪肝汤」写成「猪肝菠菜汤」，
+ * 用户手里那条还是旧名，按名字比就会让他再收一条重复的。fromRecipe 收藏那一刻就写进去了，
+ * 按 id 判不受内容改名影响。
+ *
+ * 只按 id 判也不够：用户可能早就手动打过同一道菜，那条没有 fromRecipe。
+ *
+ * 所以两个键任一命中就算已收藏。keys 由 ownedRecipeKeys() 预先算好传进来，
+ * 列表逐条判断时才不会每条都扫一遍菜谱（220 条 × 几百道菜就是 O(n²)）。
+ */
+function ownedRecipeKeys(list) {
+  const items = Array.isArray(list) ? list : getDishes()
+  const keys = new Set()
+  for (const item of items) {
+    if (!item) continue
+    if (item.fromRecipe) keys.add(`r:${item.fromRecipe}`)
+    keys.add(`n:${nameKey(item.name)}`)
+  }
+  return keys
+}
+
+function isRecipeOwned(recipe, keys) {
+  if (!recipe) return false
+  const owned = keys || ownedRecipeKeys()
+  if (recipe.id && owned.has(`r:${recipe.id}`)) return true
+  return owned.has(`n:${nameKey(recipe.name)}`)
+}
+
+/** 找出菜谱里与这道推荐菜对应的那条，找不到返回 undefined（收藏时要把已有的返回给页面） */
+function findOwnedDish(recipe) {
+  if (!recipe) return undefined
+  const target = nameKey(recipe.name)
+  return getDishes().find(item => (item.fromRecipe && item.fromRecipe === recipe.id) || nameKey(item.name) === target)
 }
 
 // ---------- 首页当前显示的那道菜 ----------
@@ -708,11 +944,15 @@ function saveHomePick(dishId) {
 /** 全部记录，按日期倒序（跨所有年份分片合并后排序） */
 function getRecords() {
   if (!readCache.records) {
-    readCache.records = readRecordShards().sort((a, b) => `${b.date}${b.createdAt}`.localeCompare(`${a.date}${a.createdAt}`))
+    readCache.records = readRecordShards().sort((a, b) =>
+      `${b.date}${b.createdAt}`.localeCompare(`${a.date}${a.createdAt}`)
+    )
   }
   return readCache.records
 }
-function getRecord(id) { return getRecords().find(item => item.id === id) || null }
+function getRecord(id) {
+  return getRecords().find(item => item.id === id) || null
+}
 
 // ---------- 数据导出 ----------
 /**
@@ -721,11 +961,12 @@ function getRecord(id) { return getRecords().find(item => item.id === id) || nul
  * 留着只是白占剪贴板长度。头像地址与推送额度同理——一个绑账号、一个绑模板，导过去只会误导。
  */
 function exportSnapshot() {
-  const strip = list => (list || []).map(item => {
-    const copy = clone(item)
-    delete copy.cloudId
-    return copy
-  })
+  const strip = list =>
+    (list || []).map(item => {
+      const copy = clone(item)
+      delete copy.cloudId
+      return copy
+    })
   const settings = clone(getSettings())
   delete settings.pushQuota
   delete settings.avatarFileId
@@ -777,9 +1018,15 @@ function writeSnapshotFile(snapshot) {
   // 只删自己命名的那批，别人的文件一律不碰。
   try {
     const names = fs.readdirSync(wx.env.USER_DATA_PATH) || []
-    names.filter(name => /^what-to-eat-\d{8}\.json$/.test(String(name))).forEach(name => {
-      try { fs.unlinkSync(`${wx.env.USER_DATA_PATH}/${name}`) } catch (error) { console.warn('删除旧备份失败', name, error) }
-    })
+    names
+      .filter(name => /^what-to-eat-\d{8}\.json$/.test(String(name)))
+      .forEach(name => {
+        try {
+          fs.unlinkSync(`${wx.env.USER_DATA_PATH}/${name}`)
+        } catch (error) {
+          console.warn('删除旧备份失败', name, error)
+        }
+      })
   } catch (error) {
     console.warn('清理旧备份失败，继续写新文件', error)
   }
@@ -799,7 +1046,8 @@ function validateSnapshot(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, message: '文件内容不是备份格式' }
   if (raw.app !== 'what-to-eat') return { ok: false, message: '这不是「偏食记」导出的备份文件' }
   const schema = Number(raw.schema) || 0
-  if (schema > SNAPSHOT_SCHEMA) return { ok: false, message: `备份文件来自更新的版本（v${schema}），请先升级小程序再导入` }
+  if (schema > SNAPSHOT_SCHEMA)
+    return { ok: false, message: `备份文件来自更新的版本（v${schema}），请先升级小程序再导入` }
   const data = raw.data
   if (!data || typeof data !== 'object') return { ok: false, message: '备份文件里没有数据' }
   return { ok: true, message: '', data }
@@ -831,10 +1079,16 @@ function mergeSnapshot(data, dryRun) {
     const byId = new Map(localList.map(item => [item.id, item]))
     ;(Array.isArray(rawList) ? rawList : []).slice(0, MAX_IMPORT_ITEMS).forEach(raw => {
       const item = cleanImported(raw)
-      if (!item || !isValid(item)) { skipped += 1; return }
+      if (!item || !isValid(item)) {
+        skipped += 1
+        return
+      }
       const exists = byId.get(item.id)
       // 本机更新（或一样新）就保留本机：导入是「补充」，不是「覆盖」
-      if (exists && Number(exists.updatedAt || 0) >= Number(item.updatedAt || 0)) { skipped += 1; return }
+      if (exists && Number(exists.updatedAt || 0) >= Number(item.updatedAt || 0)) {
+        skipped += 1
+        return
+      }
       byId.set(item.id, item)
       counts[name] += 1
       touched[name].push(item.id)
@@ -843,7 +1097,12 @@ function mergeSnapshot(data, dryRun) {
   }
 
   const nextDishes = mergeInto('dishes', getDishes(), data.dishes, item => Boolean(item.name))
-  const nextRecords = mergeInto('records', getRecords(), data.records, item => Boolean(item.date) && Boolean(item.dishId))
+  const nextRecords = mergeInto(
+    'records',
+    getRecords(),
+    data.records,
+    item => Boolean(item.date) && Boolean(item.dishId)
+  )
   const nextCheckins = mergeInto('checkins', getCheckins(), data.checkins, item => Boolean(item.date))
   const nextReminders = mergeInto('reminders', getReminders(), data.reminders, item => Boolean(item.content))
 
@@ -902,7 +1161,11 @@ async function wipeCollectionOneByOne(name) {
     const list = (page && page.data) || []
     if (!list.length) return
     for (const doc of list) {
-      await db.collection(name).doc(doc._id).remove().catch(() => {})
+      await db
+        .collection(name)
+        .doc(doc._id)
+        .remove()
+        .catch(() => {})
     }
   }
 }
@@ -1070,19 +1333,23 @@ async function saveRecord(input) {
     id: previous ? previous.id : uid('record'),
     mealType: data.mealType || (previous && previous.mealType) || '午餐',
     status: data.status || (previous && previous.status) || '',
-    remark: data.remark === undefined ? ((previous && previous.remark) || '') : String(data.remark),
+    remark: data.remark === undefined ? (previous && previous.remark) || '' : String(data.remark),
     // 地点是可选项，两条来源共用这套字段：手填只填 placeName，地图选点额外带坐标。
     // 传 undefined 视为「这次没动过」保留旧值 —— 和 remark 同一条规矩，
     // 否则别的入口只提交核心字段时，会把用户填过的店名抹成空。
-    placeName: data.placeName === undefined ? ((previous && previous.placeName) || '') : String(data.placeName).trim(),
-    placeAddr: data.placeAddr === undefined ? ((previous && previous.placeAddr) || '') : String(data.placeAddr).trim(),
+    placeName: data.placeName === undefined ? (previous && previous.placeName) || '' : String(data.placeName).trim(),
+    placeAddr: data.placeAddr === undefined ? (previous && previous.placeAddr) || '' : String(data.placeAddr).trim(),
     // 0 当「没有坐标」的哨兵：手填店名拿不到坐标，导航按钮就不该出现。
     // 中国境内不存在合法的 0 纬度，这个值和真实坐标不会撞。
     placeLat: data.placeLat === undefined ? Number(previous && previous.placeLat) || 0 : Number(data.placeLat) || 0,
     placeLng: data.placeLng === undefined ? Number(previous && previous.placeLng) || 0 : Number(data.placeLng) || 0,
     // 记一餐的具体时间：新数据用表单选的，老记录退回 createdAt，保证列表里都有时间可看
-    time: normalizeClock(data.time) || (previous && normalizeClock(previous.time)) || recordClock(previous) || clockFromStamp(now),
-    createdAt: previous ? (previous.createdAt || now) : now,
+    time:
+      normalizeClock(data.time) ||
+      (previous && normalizeClock(previous.time)) ||
+      recordClock(previous) ||
+      clockFromStamp(now),
+    createdAt: previous ? previous.createdAt || now : now,
     updatedAt: now,
     score: Number.isFinite(score) ? score : Number(previous && previous.score) || 0
   }
@@ -1113,7 +1380,10 @@ async function deleteRecord(id) {
   const records = getRecords()
   const record = records.find(item => item.id === id)
   if (!record) return
-  writeRecordShards(records.filter(item => item.id !== id), { touchedYears: [recordYear(record)] })
+  writeRecordShards(
+    records.filter(item => item.id !== id),
+    { touchedYears: [recordYear(record)] }
+  )
   // 本地先把聚合回滚，免得云同步失败时统计还挂着已删记录
   const dish = record.dishId ? recomputeDish(record.dishId) : null
   scheduleCloudDelete('meal_records', record, '删除记录')
@@ -1126,7 +1396,9 @@ async function deleteRecord(id) {
 const CHECKIN_COLLECTION = 'daily_checkins'
 
 function getCheckins() {
-  return get(KEYS.checkins, []).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (b.updatedAt || 0) - (a.updatedAt || 0))
+  return get(KEYS.checkins, []).sort(
+    (a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (b.updatedAt || 0) - (a.updatedAt || 0)
+  )
 }
 function getCheckinByDate(date) {
   if (!date) return null
@@ -1167,7 +1439,10 @@ async function saveCheckin(input) {
 }
 async function deleteCheckin(id) {
   const checkin = getCheckins().find(item => item.id === id)
-  set(KEYS.checkins, getCheckins().filter(item => item.id !== id))
+  set(
+    KEYS.checkins,
+    getCheckins().filter(item => item.id !== id)
+  )
   if (checkin) scheduleCloudDelete(CHECKIN_COLLECTION, checkin, '删除签到')
 }
 function getReminders() {
@@ -1176,7 +1451,9 @@ function getReminders() {
     return (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)
   })
 }
-function getReminder(id) { return getReminders().find(item => item.id === id) }
+function getReminder(id) {
+  return getReminders().find(item => item.id === id)
+}
 /**
  * 这条提醒「什么时候会响」的指纹：日期 / 农历月日 / 循环方式 / 时间 / 提前节点。
  * 云端的 lastPushed 是旧时刻留下的，指纹一变就得清掉 ——
@@ -1294,10 +1571,15 @@ async function saveReminder(input) {
 }
 async function deleteReminder(id) {
   const reminder = getReminder(id)
-  set(KEYS.reminders, getReminders().filter(item => item.id !== id))
+  set(
+    KEYS.reminders,
+    getReminders().filter(item => item.id !== id)
+  )
   if (reminder) scheduleCloudDelete('reminders', reminder, '删除提醒')
 }
-async function toggleReminder(id, enabled) { return saveReminder({ id, enabled }) }
+async function toggleReminder(id, enabled) {
+  return saveReminder({ id, enabled })
+}
 // ---------- 推送额度记账 ----------
 /** 攒着还没记到云端的额度增量（订阅授权成功的那一刻恰好离线） */
 function getQuotaPending() {
@@ -1315,9 +1597,14 @@ async function flushQuotaPending() {
   const command = db.command
   const { doc } = await readSettingsDoc()
   if (doc) {
-    await db.collection('user_settings').doc(doc._id).update({ data: { pushQuota: command.inc(pending) } })
+    await db
+      .collection('user_settings')
+      .doc(doc._id)
+      .update({ data: { pushQuota: command.inc(pending) } })
   } else {
-    await db.collection('user_settings').add({ data: { pushQuota: Math.max(0, pending), initialized: true, updatedAt: Date.now() } })
+    await db
+      .collection('user_settings')
+      .add({ data: { pushQuota: Math.max(0, pending), initialized: true, updatedAt: Date.now() } })
   }
   set(KEYS.quotaPending, 0)
 }
@@ -1386,7 +1673,9 @@ function normalizeSettings(input) {
   return result
 }
 
-function getSettings() { return normalizeSettings(get(KEYS.settings, DEFAULT_SETTINGS)) }
+function getSettings() {
+  return normalizeSettings(get(KEYS.settings, DEFAULT_SETTINGS))
+}
 /**
  * 云端设置项只应该有一份。
  * 历史上留下过重复文档（两端各 add 过一次），额度会记到不同文档上——
@@ -1416,23 +1705,31 @@ async function saveSettings(settings) {
     if (doc) await db.collection('user_settings').doc(doc._id).update({ data })
     else await db.collection('user_settings').add({ data })
     for (const extra of extras) {
-      await db.collection('user_settings').doc(extra._id).remove().catch(error => console.error('清理重复设置文档失败', error))
+      await db
+        .collection('user_settings')
+        .doc(extra._id)
+        .remove()
+        .catch(error => console.error('清理重复设置文档失败', error))
     }
   })
   return value
 }
 
-function cloudEnabled() { return Boolean(wx.cloud && wx.cloud.database) }
+function cloudEnabled() {
+  return Boolean(wx.cloud && wx.cloud.database)
+}
 
 // 云开发常见错误码 → 可操作的排查提示
 // 集合相关的提示按实际集合名生成，避免「签到集合缺失却提示 reminders」这类误导。
 const CLOUD_ERROR_HINTS = {
-  '-502005': name => name
-    ? `云数据库还没有 ${name} 集合。请到云开发控制台 → 数据库 → 新建集合 ${name}，权限选「仅创建者可读写」`
-    : '云数据库集合还不存在。请到云开发控制台 → 数据库 → 新建缺少的集合，权限选「仅创建者可读写」',
-  '-502003': name => name
-    ? `数据库权限不足。请把 ${name} 集合的权限改为「仅创建者可读写」`
-    : '数据库权限不足。请把对应集合的权限改为「仅创建者可读写」',
+  '-502005': name =>
+    name
+      ? `云数据库还没有 ${name} 集合。请到云开发控制台 → 数据库 → 新建集合 ${name}，权限选「仅创建者可读写」`
+      : '云数据库集合还不存在。请到云开发控制台 → 数据库 → 新建缺少的集合，权限选「仅创建者可读写」',
+  '-502003': name =>
+    name
+      ? `数据库权限不足。请把 ${name} 集合的权限改为「仅创建者可读写」`
+      : '数据库权限不足。请把对应集合的权限改为「仅创建者可读写」',
   '-502002': () => '数据库请求被拒绝，请确认集合权限与安全规则没有拦截写入',
   '-502001': () => '云数据库请求失败，请稍后重试',
   '-501000': () => '云开发环境未初始化，请确认 app.js 中 wx.cloud.init 的 env 与云开发控制台一致',
@@ -1445,7 +1742,7 @@ const CLOUD_ERROR_HINTS = {
  */
 function describeCloudError(error, collectionName) {
   const raw = (error && (error.errMsg || error.message)) || ''
-  const code = String(error && (error.errCode !== undefined ? error.errCode : error.code) || '')
+  const code = String((error && (error.errCode !== undefined ? error.errCode : error.code)) || '')
   const hint = CLOUD_ERROR_HINTS[code]
   if (hint) return hint(collectionName || (error && error.collectionName) || '')
   if (code) return `云同步失败（错误码 ${code}）：${raw}`
@@ -1460,17 +1757,22 @@ function tagCollection(error, collectionName) {
 async function checkCloudReady(names) {
   if (!cloudEnabled()) return { ok: false, message: '未启用云开发，数据只保存在本机' }
   // 默认把五个集合都过一遍：以前只查 reminders，dishes 集合没建时照样报「一切正常」
-  const targets = Array.isArray(names) && names.length ? names : ['dishes', 'meal_records', 'reminders', CHECKIN_COLLECTION, 'user_settings']
+  const targets =
+    Array.isArray(names) && names.length
+      ? names
+      : ['dishes', 'meal_records', 'reminders', CHECKIN_COLLECTION, 'user_settings']
   // 五个一起探：串行等于排五次往返，而这里只需要知道「有没有一个不通」
-  const results = await Promise.all(targets.map(async name => {
-    try {
-      await wx.cloud.database().collection(name).limit(1).get()
-      return ''
-    } catch (error) {
-      console.error(`云环境自检未通过：${name} 集合`, error)
-      return describeCloudError(error, name)
-    }
-  }))
+  const results = await Promise.all(
+    targets.map(async name => {
+      try {
+        await wx.cloud.database().collection(name).limit(1).get()
+        return ''
+      } catch (error) {
+        console.error(`云环境自检未通过：${name} 集合`, error)
+        return describeCloudError(error, name)
+      }
+    })
+  )
   // 按 targets 顺序报第一个问题：提示稳定，不随哪次请求先回来而变
   const message = results.find(Boolean) || ''
   return { ok: !message, message }
@@ -1527,7 +1829,10 @@ async function pruneCloudErrorLogs() {
     // 只删一次的话，过期日志攒过 20 条之后，每 7 天也只能清掉 20 条，长期只增不减。
     // 这里循环到某次返回 0 为止，做法和 wipeCollection 一致。
     for (let round = 0; round < 50; round++) {
-      const result = await db.collection('error_logs').where({ at: db.command.lt(now - ERROR_LOG_CLOUD_TTL_MS) }).remove()
+      const result = await db
+        .collection('error_logs')
+        .where({ at: db.command.lt(now - ERROR_LOG_CLOUD_TTL_MS) })
+        .remove()
       const removed = Number((result && result.stats && result.stats.removed) || 0)
       if (!removed) break
     }
@@ -1547,7 +1852,7 @@ async function pruneCloudErrorLogs() {
  * 本地保留是为了「出现过几次」这个信息仍有据可查，云端控制的是成本。
  */
 function logError(kind, detail) {
-  const raw = detail && (detail.message || detail.errMsg) ? (detail.message || detail.errMsg) : String(detail || '')
+  const raw = detail && (detail.message || detail.errMsg) ? detail.message || detail.errMsg : String(detail || '')
   const message = String(raw).slice(0, 300)
   const label = String(kind || 'error')
   // detail 是字符串时 message 已经包含它了，再跟一遍会打成「xxx xxx」
@@ -1570,9 +1875,13 @@ function logError(kind, detail) {
   // 键随报错种类增长；超过 50 条整体重置，别让这层保护自己变成泄漏
   if (Object.keys(errorReportedAt).length > 50) errorReportedAt = { [key]: now }
   try {
-    wx.cloud.database().collection('error_logs').add({
-      data: { kind: label, message, at: now }
-    }).catch(error => console.error('异常上报失败', error))
+    wx.cloud
+      .database()
+      .collection('error_logs')
+      .add({
+        data: { kind: label, message, at: now }
+      })
+      .catch(error => console.error('异常上报失败', error))
   } catch (error) {
     console.error('异常上报失败', error)
   }
@@ -1612,7 +1921,10 @@ async function queryAll(name) {
   const pageSize = 20
   let page = 0
   while (true) {
-    const result = await orderedQuery(collection).skip(page * pageSize).limit(pageSize).get()
+    const result = await orderedQuery(collection)
+      .skip(page * pageSize)
+      .limit(pageSize)
+      .get()
     all.push(...result.data)
     if (result.data.length < pageSize) break
     page += 1
@@ -1764,11 +2076,20 @@ function pruneTombstones() {
   let changed = false
   const alive = []
   for (const entry of list) {
-    if (!entry || !entry.id || !entry.collection) { changed = true; continue }
+    if (!entry || !entry.id || !entry.collection) {
+      changed = true
+      continue
+    }
     const at = Number(entry.at || 0)
     // 老墓碑没有时间戳：补上今天，让它从现在开始算 90 天，而不是立刻被丢掉
-    if (!at) { entry.at = now; changed = true }
-    if (now - entry.at >= TOMBSTONE_TTL_MS) { changed = true; continue }
+    if (!at) {
+      entry.at = now
+      changed = true
+    }
+    if (now - entry.at >= TOMBSTONE_TTL_MS) {
+      changed = true
+      continue
+    }
     alive.push(entry)
   }
   const next = alive.length > TOMBSTONE_LIMIT ? alive.slice(alive.length - TOMBSTONE_LIMIT) : alive
@@ -1819,7 +2140,10 @@ async function uploadLocalCollection(collectionName, list) {
   for (const id of rest) {
     const item = findLocalItem(collectionName, id)
     // 本地已经删掉了：云端那条交给墓碑处理，待传清单可以划掉
-    if (!item) { clearDirty(collectionName, id); continue }
+    if (!item) {
+      clearDirty(collectionName, id)
+      continue
+    }
     await upsertCloud(collectionName, item)
     clearDirty(collectionName, id)
   }
@@ -1850,12 +2174,17 @@ function mergeIncremental(cloudList, read) {
   const local = read()
   const result = local.slice()
   const index = new Map()
-  local.forEach((item, i) => { if (item && item.id) index.set(item.id, i) })
+  local.forEach((item, i) => {
+    if (item && item.id) index.set(item.id, i)
+  })
   const newer = []
   cloudList.forEach(cloud => {
     if (!cloud || !cloud.id) return
     const at = index.get(cloud.id)
-    if (at === undefined) { result.push(cloud); return }
+    if (at === undefined) {
+      result.push(cloud)
+      return
+    }
     const localItem = result[at]
     const cloudStamp = Number(cloud.updatedAt || 0)
     const localStamp = Number(localItem.updatedAt || 0)
@@ -1925,7 +2254,9 @@ async function mergeLocalOnly(collectionName, cloudList, options) {
   const dedupeKey = opts.dedupeKey
   const read = opts.reader || (() => [])
   const byId = new Map()
-  cloudList.forEach(item => { if (item && item.id) byId.set(item.id, item) })
+  cloudList.forEach(item => {
+    if (item && item.id) byId.set(item.id, item)
+  })
   const push = []
   read().forEach(item => {
     if (!item || !item.id) return
@@ -1978,7 +2309,12 @@ function recomputeAllDishStats() {
   const changedIds = []
   const next = dishes.map(dish => {
     const stats = dishStatsFromRecords(byDish[dish.id] || [])
-    if (dish.eatCount === stats.eatCount && Number(dish.score) === stats.score && dish.lastEatDate === stats.lastEatDate) return dish
+    if (
+      dish.eatCount === stats.eatCount &&
+      Number(dish.score) === stats.score &&
+      dish.lastEatDate === stats.lastEatDate
+    )
+      return dish
     changedIds.push(dish.id)
     return { ...dish, ...stats }
   })
@@ -2055,7 +2391,11 @@ async function syncFromCloud(options) {
     lastSyncAt = Date.now()
     return true
   })()
-  try { return await syncPromise } finally { syncPromise = null }
+  try {
+    return await syncPromise
+  } finally {
+    syncPromise = null
+  }
 }
 
 /**
@@ -2070,8 +2410,72 @@ async function syncFromCloud(options) {
  */
 function syncThen(callback) {
   return syncFromCloud()
-    .then(synced => { if (synced && typeof callback === 'function') callback() })
+    .then(synced => {
+      if (synced && typeof callback === 'function') callback()
+    })
     .catch(error => console.error('云同步失败，使用本地数据', error))
 }
 
-module.exports = { SUBSCRIBE_STATE_KEY, CATEGORIES, TAGS, MEALS, EAT_TYPES, PRICES, PRICE_RANGES, bootstrap, syncFromCloud, syncThen, getDishes, getDish, dishCategories, saveDish, deleteDish, saveFromRecipe, ownedRecipeNames, getHomePick, saveHomePick, getRecords, getRecord, saveRecord, deleteRecord, placeStatsFromRecords, normalizeClock, clockFromStamp, recordClock, exportSnapshot, writeSnapshotFile, readSnapshotFile, previewSnapshot, applySnapshot, clearAllData, storageReport, storageUsage, getRecordYears, pruneTombstones, pruneErrorLogs, computeNextTriggerDate, backfillNextTriggerDate, NEXT_TRIGGER_NONE, getCheckins, getCheckinByDate, saveCheckin, deleteCheckin, getReminders, getReminder, saveReminder, deleteReminder, toggleReminder, addPushQuota, countTodayReminders, describeCloudError, checkCloudReady, getSettings, saveSettings, onCloudError, flushCloudQueue, logError, resetReadCache }
+module.exports = {
+  SUBSCRIBE_STATE_KEY,
+  CATEGORIES,
+  TAGS,
+  MEALS,
+  EAT_TYPES,
+  PRICES,
+  PRICE_RANGES,
+  bootstrap,
+  syncFromCloud,
+  syncThen,
+  getDishes,
+  getDish,
+  dishCategories,
+  saveDish,
+  deleteDish,
+  saveFromRecipe,
+  ownedRecipeKeys,
+  isRecipeOwned,
+  getHomePick,
+  saveHomePick,
+  getRecords,
+  getRecord,
+  saveRecord,
+  deleteRecord,
+  placeStatsFromRecords,
+  normalizeClock,
+  clockFromStamp,
+  recordClock,
+  exportSnapshot,
+  writeSnapshotFile,
+  readSnapshotFile,
+  previewSnapshot,
+  applySnapshot,
+  clearAllData,
+  storageReport,
+  storageUsage,
+  getRecordYears,
+  pruneTombstones,
+  pruneErrorLogs,
+  computeNextTriggerDate,
+  backfillNextTriggerDate,
+  NEXT_TRIGGER_NONE,
+  getCheckins,
+  getCheckinByDate,
+  saveCheckin,
+  deleteCheckin,
+  getReminders,
+  getReminder,
+  saveReminder,
+  deleteReminder,
+  toggleReminder,
+  addPushQuota,
+  countTodayReminders,
+  describeCloudError,
+  checkCloudReady,
+  getSettings,
+  saveSettings,
+  onCloudError,
+  flushCloudQueue,
+  logError,
+  resetReadCache
+}

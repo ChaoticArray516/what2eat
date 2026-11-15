@@ -23,7 +23,9 @@ Page({
     this.setData({ today, date })
     this.load(date)
     // 同步放后台；回来后只有在用户没动过表单时才补一次数据，免得覆盖正在写的内容
-    store.syncThen(() => { if (!this.touched) this.load(this.data.date) })
+    store.syncThen(() => {
+      if (!this.touched) this.load(this.data.date)
+    })
   },
   /** 载入某一天的签到，切日期时复用 */
   load(date) {
@@ -42,14 +44,20 @@ Page({
       legacyDiet: existing ? existing.diet || '' : ''
     })
   },
-  dateChange(e) { this.touched = true; this.load(e.detail.value) },
+  dateChange(e) {
+    this.touched = true
+    this.load(e.detail.value)
+  },
   chooseMood(e) {
     this.touched = true
     const mood = checkinLib.moodByKey(e.currentTarget.dataset.key)
     if (!mood) return
     this.setData({ moodKey: mood.key, moodIcon: mood.icon, moodLabel: mood.label })
   },
-  noteChange(e) { this.touched = true; this.setData({ note: e.detail.value }) },
+  noteChange(e) {
+    this.touched = true
+    this.setData({ note: e.detail.value })
+  },
   async save() {
     const mood = checkinLib.moodByKey(this.data.moodKey)
     if (!mood) {

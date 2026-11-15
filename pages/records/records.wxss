@@ -1,12 +1,12 @@
 @import '../../styles/tabbar.wxss';
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
-}
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
 }
 /* 底部悬浮 tabBar 会盖住内容，滚动区留出它的高度 */
 .page-pad {
@@ -45,8 +45,8 @@ page {
   height: 66rpx;
   padding: 0;
   box-sizing: border-box;
-  background: #e85d3f;
-  color: #fff;
+  background: var(--c-brand);
+  color: var(--c-white);
   border-radius: 999rpx;
   font-size: 25rpx;
   font-weight: 600;
@@ -133,9 +133,9 @@ page {
 }
 /* 今天：给数字套一个外框，和选中态（整格橙色外框）区分开 */
 .day-num.is-today {
-  border: 2rpx solid #e85d3f;
+  border: 2rpx solid var(--c-brand);
   border-radius: 10rpx;
-  color: #e85d3f;
+  color: var(--c-brand);
   font-weight: 700;
 }
 /* 未来日期不可选，压暗 */
@@ -150,7 +150,7 @@ page {
 }
 /* 选中：橙色描边外框 + 浅橙底，不再整格深色 */
 .day.selected {
-  border: 3rpx solid #e85d3f;
+  border: 3rpx solid var(--c-brand);
   background: #fff6ef;
   color: #c9482d;
   font-weight: 700;
@@ -170,7 +170,7 @@ page {
 }
 .day-num.festival.is-today,
 .day-num.anniversary.is-today {
-  color: #e85d3f;
+  color: var(--c-brand);
 }
 .day.selected .day-num.festival,
 .day.selected .day-num.anniversary {
@@ -183,8 +183,8 @@ page {
 .day.selected .day-num.is-today {
   border-color: transparent;
   padding: 0 10rpx;
-  background: #e85d3f;
-  color: #fff;
+  background: var(--c-brand);
+  color: var(--c-white);
 }
 .day-mark {
   margin-top: 2rpx;
@@ -206,9 +206,9 @@ page {
   width: 14rpx;
   height: 14rpx;
   box-sizing: border-box;
-  border: 2rpx solid #fffdf8;
+  border: 2rpx solid var(--c-surface);
   border-radius: 50%;
-  background: #e85d3f;
+  background: var(--c-brand);
 }
 
 /* ---------- 本周节日（日历下面，没有节日时整块不渲染） ---------- */
@@ -223,7 +223,7 @@ page {
   margin-bottom: 6rpx;
 }
 .festival-eyebrow {
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 20rpx;
   font-weight: 800;
   letter-spacing: 3rpx;
@@ -255,8 +255,8 @@ page {
   font-weight: 700;
 }
 .festival-when.today {
-  color: #fff;
-  background: #e85d3f;
+  color: var(--c-white);
+  background: var(--c-brand);
 }
 .festival-main {
   flex: 1;
@@ -280,7 +280,7 @@ page {
   margin-left: 10rpx;
   padding: 3rpx 12rpx;
   background: #f4f0e8;
-  color: #8b8982;
+  color: var(--c-text-4);
   border-radius: 999rpx;
   font-size: 18rpx;
   font-weight: 400;
@@ -297,7 +297,7 @@ page {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  color: #6c6961;
+  color: var(--c-text-3);
   font-size: 22rpx;
 }
 .festival-weekday {
@@ -335,15 +335,15 @@ page {
 }
 .hint-desc {
   margin-top: 6rpx;
-  color: #8b8982;
+  color: var(--c-text-4);
   font-size: 22rpx;
 }
 .hint-action {
   flex: none;
   margin-left: 16rpx;
   padding: 10rpx 24rpx;
-  background: #e85d3f;
-  color: #fff;
+  background: var(--c-brand);
+  color: var(--c-white);
   border-radius: 999rpx;
   font-size: 23rpx;
   font-weight: 600;
@@ -361,7 +361,7 @@ page {
   font-size: 23rpx;
 }
 .clear {
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 23rpx;
 }
 
@@ -385,7 +385,7 @@ page {
   width: 76rpx;
   height: 76rpx;
   margin-right: 18rpx;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 24rpx;
   font-size: 38rpx;
   color: #c9c4ba;
@@ -395,7 +395,7 @@ page {
   height: 62rpx;
 }
 .day-mood.filled {
-  background: #fff0e9;
+  background: var(--c-brand-soft);
 }
 .day-title {
   flex: 1;
@@ -411,15 +411,15 @@ page {
 }
 .day-weekday {
   margin-left: 12rpx;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 20rpx;
 }
 .day-today {
   margin-left: 12rpx;
   padding: 2rpx 12rpx;
   box-sizing: border-box;
-  background: #e85d3f;
-  color: #fff;
+  background: var(--c-brand);
+  color: var(--c-white);
   border-radius: 999rpx;
   font-size: 18rpx;
 }
@@ -432,8 +432,8 @@ page {
   flex: none;
   margin-left: 16rpx;
   padding: 10rpx 22rpx;
-  background: #f2eee5;
-  color: #4e4c46;
+  background: var(--c-fill);
+  color: var(--c-text-2);
   border-radius: 999rpx;
   font-size: 22rpx;
 }
@@ -443,7 +443,7 @@ page {
   padding: 14rpx 18rpx;
   background: #faf7f0;
   border-radius: 16rpx;
-  color: #6c6961;
+  color: var(--c-text-3);
   font-size: 23rpx;
   line-height: 1.55;
   word-break: break-all;
@@ -458,7 +458,7 @@ page {
   flex-wrap: wrap;
   align-items: center;
   padding: 18rpx 0;
-  border-bottom: 1rpx solid #eee9e0;
+  border-bottom: 1rpx solid var(--c-line);
 }
 .meal-list .meal:last-child {
   border: 0;
@@ -498,7 +498,7 @@ page {
 .meal-score {
   flex: none;
   margin-left: 12rpx;
-  color: #d99a20;
+  color: var(--c-star);
   font-size: 23rpx;
   font-weight: 700;
 }
@@ -555,7 +555,7 @@ page {
   gap: 12rpx;
   margin-bottom: 20rpx;
   padding: 18rpx 26rpx;
-  background: #fffdf8;
+  background: var(--c-surface);
   border-radius: 999rpx;
 }
 .search-emoji {
@@ -566,7 +566,7 @@ page {
   flex: 1;
   min-width: 0;
   font-size: 26rpx;
-  color: #292824;
+  color: var(--c-text);
 }
 .search-ph {
   color: #b4b0a6;
@@ -574,7 +574,7 @@ page {
 .search-clear {
   flex: none;
   padding-left: 10rpx;
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 24rpx;
 }
 /* 「常去的店」入口：一行轻链，不抢日历的主视觉 */
@@ -589,18 +589,18 @@ page {
   font-size: 24rpx;
 }
 .place-entry-text {
-  color: #4e4c46;
+  color: var(--c-text-2);
   font-size: 25rpx;
   font-weight: 600;
 }
 .place-entry-hint {
   flex: 1;
   margin-left: 12rpx;
-  color: #b0aca3;
+  color: var(--c-text-6);
   font-size: 21rpx;
 }
 .place-entry-arrow {
-  color: #b0aca3;
+  color: var(--c-text-6);
   font-size: 24rpx;
 }
 .search-summary {
@@ -637,7 +637,7 @@ page {
 .hit-name {
   font-size: 28rpx;
   font-weight: 600;
-  color: #292824;
+  color: var(--c-text);
 }
 .hit-score {
   flex: none;

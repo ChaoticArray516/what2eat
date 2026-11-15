@@ -18,10 +18,23 @@ function pushTipText(state) {
 
 Page({
   // appVersion 从 utils/version.js 取，跟 `cli upload -v` 传的版本号一起改；反馈页读的是同一份
-  data: { recentOptions: [1, 3, 7, 14, 30], meals: store.MEALS, reminderBadge: 0, reminderText: '', pushTip: '', storageText: '', appVersion: version.APP_VERSION, tabbar: tabbar.create(3) },
-  onTabTap(e) { tabbar.go(e) },
+  data: {
+    recentOptions: [1, 3, 7, 14, 30],
+    meals: store.MEALS,
+    reminderBadge: 0,
+    reminderText: '',
+    pushTip: '',
+    storageText: '',
+    appVersion: version.APP_VERSION,
+    tabbar: tabbar.create(3)
+  },
+  onTabTap(e) {
+    tabbar.go(e)
+  },
   // 见首页同一处注释：不定义它，「转发」和「复制链接」都是灰的
-  onShareAppMessage() { return { title: '偏食记 · 帮我决定这一顿', path: '/pages/index/index' } },
+  onShareAppMessage() {
+    return { title: '偏食记 · 帮我决定这一顿', path: '/pages/index/index' }
+  },
   onShow() {
     this.refresh()
     store.syncThen(() => this.refresh())
@@ -29,10 +42,15 @@ Page({
     subscribe.refreshState().then(() => this.refresh())
   },
   refresh() {
-    const dishes = store.getDishes(), records = store.getRecords(), settings = store.getSettings()
-    const now = new Date(), monthPrefix = `${now.getFullYear()}-${`${now.getMonth() + 1}`.padStart(2, '0')}`
+    const dishes = store.getDishes(),
+      records = store.getRecords(),
+      settings = store.getSettings()
+    const now = new Date(),
+      monthPrefix = `${now.getFullYear()}-${`${now.getMonth() + 1}`.padStart(2, '0')}`
     const scored = records.filter(item => Number(item.score) > 0)
-    const favorite = [...dishes].filter(item => item.eatCount).sort((a, b) => b.score - a.score || b.eatCount - a.eatCount)[0]
+    const favorite = [...dishes]
+      .filter(item => item.eatCount)
+      .sort((a, b) => b.score - a.score || b.eatCount - a.eatCount)[0]
     const reminders = store.getReminders()
     const todayReminders = store.countTodayReminders()
     // 推送额度跟着「日期提醒」一起露出来：不用点进提醒页就知道还剩几次，
@@ -60,10 +78,19 @@ Page({
       recentIndex: Math.max(0, this.data.recentOptions.indexOf(Number(settings.recentDays))),
       mealIndex: Math.max(0, store.MEALS.indexOf(settings.defaultMeal)),
       storageText: `${usage.usedKB} KB / ${Math.round(usage.limitKB / 1024)} MB`,
-      stats: { dishes: dishes.length, monthRecords, favorite: favorite ? favorite.name : '暂无', average: scored.length ? (scored.reduce((sum, item) => sum + Number(item.score), 0) / scored.length).toFixed(1) : '—' }
+      stats: {
+        dishes: dishes.length,
+        monthRecords,
+        favorite: favorite ? favorite.name : '暂无',
+        average: scored.length
+          ? (scored.reduce((sum, item) => sum + Number(item.score), 0) / scored.length).toFixed(1)
+          : '—'
+      }
     })
   },
-  openReport() { wx.navigateTo({ url: '/pages/report/report' }) },
+  openReport() {
+    wx.navigateTo({ url: '/pages/report/report' })
+  },
   /**
    * 导出全部数据成文件，然后直接调起微信转发面板发给联系人（发给自己也行）。
    * 为什么不用剪贴板：几千条记录约 800KB，剪贴板在部分机型会被截断或静默失败，
@@ -183,7 +210,11 @@ Page({
           result = store.applySnapshot(raw)
         } catch (error) {
           console.error('导入失败', error)
-          wx.showModal({ title: '导入失败', content: String((error && error.message) || '写入本机时出错'), showCancel: false })
+          wx.showModal({
+            title: '导入失败',
+            content: String((error && error.message) || '写入本机时出错'),
+            showCancel: false
+          })
           return
         }
         this.refresh()
@@ -239,7 +270,11 @@ Page({
           }
         } catch (error) {
           console.error('清空失败', error)
-          wx.showModal({ title: '清空失败', content: String((error && error.message) || '本机清理时出错'), showCancel: false })
+          wx.showModal({
+            title: '清空失败',
+            content: String((error && error.message) || '本机清理时出错'),
+            showCancel: false
+          })
         } finally {
           wx.hideLoading()
           this.clearing = false
@@ -247,7 +282,9 @@ Page({
       }
     })
   },
-  openReminders() { wx.navigateTo({ url: '/pages/reminders/reminders' }) },
+  openReminders() {
+    wx.navigateTo({ url: '/pages/reminders/reminders' })
+  },
   /**
    * 推送没开时点那行提示 → 打开小程序设置页。
    * 这里只能「引导」：reject / off 两种状态微信不给接口直接改，必须用户自己在设置里拨回来。
@@ -256,10 +293,20 @@ Page({
     if (!this.data.pushTip) return
     wx.openSetting({ withSubscriptions: true })
   },
-  openFeedback() { wx.navigateTo({ url: '/pages/feedback/feedback' }) },
+  openFeedback() {
+    wx.navigateTo({ url: '/pages/feedback/feedback' })
+  },
+  /** 隐私说明与版本信息：审核看后台的指引，用户看这一页，两边口径要一致 */
+  openAbout() {
+    wx.navigateTo({ url: '/pages/about/about' })
+  },
   /** 「提醒」区块的两个新建入口：类型钉在 URL 上，进去直接就是那一种，不用再手动切 */
-  addReminder() { wx.navigateTo({ url: `/pages/reminder-form/reminder-form?kind=${reminderLib.KIND_REMINDER}` }) },
-  addAnniversary() { wx.navigateTo({ url: `/pages/reminder-form/reminder-form?kind=${reminderLib.KIND_ANNIVERSARY}` }) },
+  addReminder() {
+    wx.navigateTo({ url: `/pages/reminder-form/reminder-form?kind=${reminderLib.KIND_REMINDER}` })
+  },
+  addAnniversary() {
+    wx.navigateTo({ url: `/pages/reminder-form/reminder-form?kind=${reminderLib.KIND_ANNIVERSARY}` })
+  },
   async chooseAvatar(e) {
     const tempUrl = e.detail.avatarUrl
     if (!tempUrl) return
@@ -293,7 +340,33 @@ Page({
       wx.showToast({ title: '保存失败，请重试', icon: 'none' })
     }
   },
-  async recentChange(e) { const index = Number(e.detail.value); try { await store.saveSettings({ recentDays: this.data.recentOptions[index] }) } catch (error) { console.error(error); wx.showToast({ title: '保存失败，请重试', icon: 'none' }) } this.refresh() },
-  async mealChange(e) { const index = Number(e.detail.value); try { await store.saveSettings({ defaultMeal: store.MEALS[index] }) } catch (error) { console.error(error); wx.showToast({ title: '保存失败，请重试', icon: 'none' }) } this.refresh() },
-  async repeatChange(e) { try { await store.saveSettings({ allowRepeat: e.detail.value }) } catch (error) { console.error(error); wx.showToast({ title: '保存失败，请重试', icon: 'none' }) } this.refresh() },
+  async recentChange(e) {
+    const index = Number(e.detail.value)
+    try {
+      await store.saveSettings({ recentDays: this.data.recentOptions[index] })
+    } catch (error) {
+      console.error(error)
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
+    }
+    this.refresh()
+  },
+  async mealChange(e) {
+    const index = Number(e.detail.value)
+    try {
+      await store.saveSettings({ defaultMeal: store.MEALS[index] })
+    } catch (error) {
+      console.error(error)
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
+    }
+    this.refresh()
+  },
+  async repeatChange(e) {
+    try {
+      await store.saveSettings({ allowRepeat: e.detail.value })
+    } catch (error) {
+      console.error(error)
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
+    }
+    this.refresh()
+  }
 })

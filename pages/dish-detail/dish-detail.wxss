@@ -1,11 +1,11 @@
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
-}
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
 }
 .detail-page {
   padding-bottom: 60rpx;
@@ -26,12 +26,12 @@ page {
   align-items: center;
   justify-content: center;
   margin: -34rpx -28rpx -62rpx 0;
-  color: #8b8982;
+  color: var(--c-text-4);
   font-size: 40rpx;
   line-height: 1;
 }
 .hero-more-hover {
-  background: #f2eee5;
+  background: var(--c-fill);
   border-radius: 0 28rpx 0 36rpx;
 }
 .hero-emoji {
@@ -66,7 +66,7 @@ page {
   font-weight: 700;
 }
 .stat-main.score {
-  color: #d99a20;
+  color: var(--c-star);
 }
 .stat-main.date {
   font-size: 23rpx;
@@ -90,7 +90,7 @@ page {
   display: flex;
   justify-content: space-between;
   padding: 24rpx 0;
-  border-bottom: 1rpx solid #eee9e0;
+  border-bottom: 1rpx solid var(--c-line);
   color: #858179;
   font-size: 25rpx;
 }
@@ -110,7 +110,7 @@ page {
   align-items: flex-start;
   justify-content: space-between;
   padding: 24rpx 0;
-  border-bottom: 1rpx solid #eee9e0;
+  border-bottom: 1rpx solid var(--c-line);
   font-size: 25rpx;
 }
 /* 左侧要能被地点行撑高，同时给评分让出右侧固定位置 */
@@ -148,7 +148,7 @@ page {
   font-size: 23rpx;
 }
 .score {
-  color: #d99a20;
+  color: var(--c-star);
 }
 .no-history {
   padding: 30rpx 0;
@@ -175,8 +175,10 @@ page {
   right: 0;
   bottom: 0;
   z-index: 21;
+  /* 兜底写在前：WebView 下 env() 取不到会让整条 padding 失效，弹层内容贴边 */
+  padding: 20rpx 20rpx 20rpx;
   padding: 20rpx 20rpx calc(20rpx + env(safe-area-inset-bottom));
-  background: #f7f4ed;
+  background: var(--c-bg);
   border-radius: 28rpx 28rpx 0 0;
   animation: sheet-up 0.2s ease-out;
 }
@@ -189,7 +191,7 @@ page {
   }
 }
 .action-group {
-  background: #fffdf8;
+  background: var(--c-surface);
   border-radius: 24rpx;
   overflow: hidden;
 }
@@ -198,17 +200,17 @@ page {
   line-height: 108rpx;
   text-align: center;
   font-size: 32rpx;
-  color: #292824;
+  color: var(--c-text);
 }
 .action-item + .action-item {
   border-top: 1rpx solid #f0ebe1;
 }
 .action-item.danger {
-  color: #c84832;
+  color: var(--c-danger);
   font-weight: 600;
 }
 .action-item-hover {
-  background: #f2eee5;
+  background: var(--c-fill);
 }
 .action-cancel {
   margin-top: 16rpx;
@@ -216,10 +218,10 @@ page {
   line-height: 108rpx;
   text-align: center;
   font-size: 32rpx;
-  color: #6c6961;
-  background: #fffdf8;
+  color: var(--c-text-3);
+  background: var(--c-surface);
   border-radius: 24rpx;
 }
 .action-cancel-hover {
-  background: #f2eee5;
+  background: var(--c-fill);
 }

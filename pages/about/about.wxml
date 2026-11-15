@@ -1,0 +1,23 @@
+<navigation-bar title="信息说明" back="{{true}}" color="#292824" background="#F7F4ED"></navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list"><view class="page-pad about-page">
+  <view class="about-head card">
+    <view class="about-mark">🥢</view>
+    <view class="about-name">偏食记</view>
+    <view class="about-version">{{appVersion}}</view>
+    <view class="about-slogan"><text class="about-slogan-mark">{{mark}}</text><text>{{slogan}}</text></view>
+  </view>
+
+  <view class="section-label">隐私说明</view>
+  <view class="card about-meta">
+    <view class="meta-line">更新日期：{{updatedAt}}</view>
+    <view class="meta-line">本页与小程序后台的《用户隐私保护指引》保持一致。规则以微信官方最新要求为准。</view>
+  </view>
+
+  <view wx:for="{{sections}}" wx:key="title" class="card about-block">
+    <view class="block-title">{{item.title}}</view>
+    <view wx:for="{{item.items}}" wx:for-item="line" wx:key="*this" class="block-line">{{line}}</view>
+  </view>
+
+  <button class="ghost-btn about-feedback" bindtap="openFeedback">有疑问？去意见反馈</button>
+  <view class="about-foot">数据默认只存在你的手机和你的微信云开发环境里，没有第三方能看到。</view>
+</view></scroll-view>

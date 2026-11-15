@@ -65,10 +65,12 @@ Page({
     this.refresh()
     // 探到「总是保持」的真实勾选状态再回填推送卡片，不然文案会停在上一轮的旧结论。
     // 只补那几个字段，不整份 refresh——它回来得比首屏晚，全量重建会把列表重渲一遍
-    subscribe.refreshState()
+    subscribe
+      .refreshState()
       .then(() => this.paintPush())
       .catch(error => console.warn('刷新推送状态失败', error))
-    store.syncFromCloud()
+    store
+      .syncFromCloud()
       .then(synced => {
         if (!synced) return
         // 这一轮同步跑通了，之前那句「云端没配好」就该撤掉
@@ -108,9 +110,7 @@ Page({
           ? `${item.time || reminderLib.DEFAULT_TIME} 提醒`
           : '只在日历上标记 · 数字变紫',
         // 农历纪念日只写公历日期会让人以为「今年 9-25、明年还是 9-25」，把农历一起带上
-        eventLabel: next
-          ? (item.calendar === 'lunar' ? `${reminderLib.eventText(item)} · ${next}` : next)
-          : '',
+        eventLabel: next ? (item.calendar === 'lunar' ? `${reminderLib.eventText(item)} · ${next}` : next) : '',
         dateText,
         statusText: dateText,
         triggerText: '',
@@ -120,30 +120,32 @@ Page({
         days: days === null ? 99999 : days
       }
     })
-    const views = all.filter(item => !reminderLib.isAnniversary(item)).map(item => {
-      const view = reminderLib.describe(item, todayText, nowText)
-      // 过期 = 单次提醒的触发日就是今天、但时刻已经过去：今天不会再响，
-      // 归到最下方那组灰着显示，别在「今天 · 到点啦」里冒充待办。
-      const expired = view.expired
-      return {
-        id: item.id,
-        content: item.content,
-        enabled: item.enabled !== false,
-        calendarText: view.calendarText,
-        lunarTag: item.calendar === 'lunar' ? '农历' : '',
-        repeatText: view.repeatText,
-        timeText: view.timeText,
-        advanceText: view.advanceText,
-        eventLabel: view.eventLabel,
-        dateText: view.dateText,
-        statusText: view.statusText,
-        triggerText: view.triggerText,
-        active: view.active && !expired,
-        expired,
-        today: view.active && !expired && view.days === 0,
-        days: view.days === null ? 99999 : view.days
-      }
-    })
+    const views = all
+      .filter(item => !reminderLib.isAnniversary(item))
+      .map(item => {
+        const view = reminderLib.describe(item, todayText, nowText)
+        // 过期 = 单次提醒的触发日就是今天、但时刻已经过去：今天不会再响，
+        // 归到最下方那组灰着显示，别在「今天 · 到点啦」里冒充待办。
+        const expired = view.expired
+        return {
+          id: item.id,
+          content: item.content,
+          enabled: item.enabled !== false,
+          calendarText: view.calendarText,
+          lunarTag: item.calendar === 'lunar' ? '农历' : '',
+          repeatText: view.repeatText,
+          timeText: view.timeText,
+          advanceText: view.advanceText,
+          eventLabel: view.eventLabel,
+          dateText: view.dateText,
+          statusText: view.statusText,
+          triggerText: view.triggerText,
+          active: view.active && !expired,
+          expired,
+          today: view.active && !expired && view.days === 0,
+          days: view.days === null ? 99999 : view.days
+        }
+      })
     const groups = GROUP_DEFS.map(def => ({ ...def, items: [] }))
     groups[0].items = anniversaryViews
     views.forEach(item => {
@@ -175,7 +177,9 @@ Page({
     const settings = store.getSettings()
     this.setData(pushPatch(subscribe.configured(), subscribe.autoState(), Number(settings.pushQuota || 0)))
   },
-  editReminder(e) { wx.navigateTo({ url: `/pages/reminder-form/reminder-form?id=${e.currentTarget.dataset.id}` }) },
+  editReminder(e) {
+    wx.navigateTo({ url: `/pages/reminder-form/reminder-form?id=${e.currentTarget.dataset.id}` })
+  },
   noop() {},
   async toggleReminder(e) {
     const id = e.currentTarget.dataset.id
@@ -208,7 +212,8 @@ Page({
     if (!subscribe.configured()) {
       wx.showModal({
         title: '还没有配置模板 ID',
-        content: '请先在微信公众平台申请订阅消息模板，把模板 ID 与槽位映射填进 utils/notify.js，复制到 cloudfunctions/reminderPush/lib/notify.js，再部署云函数。',
+        content:
+          '请先在微信公众平台申请订阅消息模板，把模板 ID 与槽位映射填进 utils/notify.js，复制到 cloudfunctions/reminderPush/lib/notify.js，再部署云函数。',
         showCancel: false,
         confirmText: '知道了'
       })
@@ -221,9 +226,11 @@ Page({
         withSubscriptions: true,
         // 从设置页回来不会触发页面 onShow（它是原生页），只能靠这个回调补一次；
         // 列表没变，只回填推送卡片
-        success: () => subscribe.refreshState()
-          .then(() => this.paintPush())
-          .catch(error => console.warn('刷新推送状态失败', error))
+        success: () =>
+          subscribe
+            .refreshState()
+            .then(() => this.paintPush())
+            .catch(error => console.warn('刷新推送状态失败', error))
       })
       return
     }
@@ -240,7 +247,8 @@ Page({
       wx.showToast({ title: '订阅授权失败', icon: 'none' })
     }
     // 授权结果可能改了「总是保持」的勾选状态，重探一遍让文案跟上
-    subscribe.refreshState()
+    subscribe
+      .refreshState()
       .then(() => this.paintPush())
       .catch(error => console.warn('刷新推送状态失败', error))
   }

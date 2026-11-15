@@ -38,7 +38,9 @@ const WEBHOOK = String(process.env.FEEDBACK_WEBHOOK || '').trim()
 /** 飞书「签名校验」用的密钥；企微不需要 */
 const WEBHOOK_SECRET = String(process.env.FEEDBACK_WEBHOOK_SECRET || '').trim()
 /** 强制指定渠道，留空则按 webhook 的 host 认 */
-const WEBHOOK_TYPE = String(process.env.FEEDBACK_WEBHOOK_TYPE || '').trim().toLowerCase()
+const WEBHOOK_TYPE = String(process.env.FEEDBACK_WEBHOOK_TYPE || '')
+  .trim()
+  .toLowerCase()
 
 /** 云函数时区不一定是东八区：先加 8 小时再按 UTC 取值，结果与运行环境无关 */
 function beijingText(stamp) {
@@ -48,7 +50,9 @@ function beijingText(stamp) {
 }
 
 function text(value, limit) {
-  return String(value === undefined || value === null ? '' : value).trim().slice(0, limit)
+  return String(value === undefined || value === null ? '' : value)
+    .trim()
+    .slice(0, limit)
 }
 
 /**
@@ -144,7 +148,9 @@ function buildFeishuPost(document, imageUrls) {
   String(document.content || '')
     .slice(0, MARKDOWN_CONTENT_LIMIT)
     .split(/\r?\n/)
-    .forEach(line => { rows.push([{ tag: 'text', text: line || ' ' }]) })
+    .forEach(line => {
+      rows.push([{ tag: 'text', text: line || ' ' }])
+    })
   if (document.email) rows.push([{ tag: 'text', text: `邮箱：${document.email}` }])
   // 图片只能给链接：飞书的 post 里 img 标签要 image_key，那得有应用凭证才拿得到
   if (imageUrls && imageUrls.length) {
@@ -173,22 +179,27 @@ function postJson(url, body) {
       return
     }
     const payload = JSON.stringify(body)
-    const request = https.request({
-      hostname: target.hostname,
-      port: target.port || 443,
-      path: `${target.pathname}${target.search}`,
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(payload)
+    const request = https.request(
+      {
+        hostname: target.hostname,
+        port: target.port || 443,
+        path: `${target.pathname}${target.search}`,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload)
+        },
+        timeout: REQUEST_TIMEOUT_MS
       },
-      timeout: REQUEST_TIMEOUT_MS
-    }, response => {
-      let raw = ''
-      response.setEncoding('utf8')
-      response.on('data', chunk => { raw += chunk })
-      response.on('end', () => resolve({ status: response.statusCode || 0, body: raw }))
-    })
+      response => {
+        let raw = ''
+        response.setEncoding('utf8')
+        response.on('data', chunk => {
+          raw += chunk
+        })
+        response.on('end', () => resolve({ status: response.statusCode || 0, body: raw }))
+      }
+    )
     request.on('timeout', () => request.destroy(new Error('webhook 请求超时')))
     request.on('error', reject)
     request.write(payload)
@@ -203,7 +214,11 @@ function postJson(url, body) {
  */
 function bodyAccepted(channel, raw) {
   let parsed = null
-  try { parsed = JSON.parse(raw) } catch (error) { parsed = null }
+  try {
+    parsed = JSON.parse(raw)
+  } catch (error) {
+    parsed = null
+  }
   if (!parsed || typeof parsed !== 'object') return true
   if (channel === 'wecom') return Number(parsed.errcode || 0) === 0
   const code = parsed.code !== undefined ? parsed.code : parsed.StatusCode
@@ -289,7 +304,9 @@ exports.main = async event => {
   // 先落库再推送：推送这一步无论成败，用户的反馈都已经在库里了
   const notified = await notify(document)
   if (notified) {
-    db.collection(COLLECTION).doc(document._id).update({ data: { notified: true } })
+    db.collection(COLLECTION)
+      .doc(document._id)
+      .update({ data: { notified: true } })
       .catch(error => console.error('回写通知标记失败', error))
   }
   return { ok: true, notified }

@@ -17,11 +17,16 @@
   position: relative;
   top: 0;
   left: 0;
+  /* 先给一条不含 env() 的高度：WebView 下 env() 可能取不到，
+     那样整条 calc 会被判无效，高度塌成 auto，标题就被裁半截。
+     有 env() 的这条写在后面，支持的渲染器会自动覆盖。 */
+  height: var(--height);
   height: calc(var(--height) + env(safe-area-inset-top));
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  padding-top: 0;
   padding-top: env(safe-area-inset-top);
   width: 100%;
   box-sizing: border-box;

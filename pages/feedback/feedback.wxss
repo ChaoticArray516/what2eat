@@ -1,18 +1,17 @@
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
 }
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
-}
-
 .intro {
   margin: 8rpx 0 28rpx;
 }
 .eyebrow {
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 21rpx;
   font-weight: 800;
   letter-spacing: 4rpx;
@@ -24,7 +23,7 @@ page {
 }
 .intro-sub {
   margin-top: 14rpx;
-  color: #8b8982;
+  color: var(--c-text-4);
   font-size: 24rpx;
   line-height: 1.65;
 }
@@ -43,7 +42,7 @@ page {
 }
 .label-extra {
   margin-left: 10rpx;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 21rpx;
   font-weight: 400;
 }
@@ -51,7 +50,7 @@ page {
 .segment {
   display: flex;
   padding: 6rpx;
-  background: #f2eee5;
+  background: var(--c-fill);
   border-radius: 16rpx;
 }
 .seg {
@@ -59,12 +58,12 @@ page {
   padding: 16rpx 0;
   text-align: center;
   border-radius: 12rpx;
-  color: #6c6961;
+  color: var(--c-text-3);
   font-size: 26rpx;
 }
 .seg.active {
-  background: #fffdf8;
-  color: #292824;
+  background: var(--c-surface);
+  color: var(--c-text);
   font-weight: 700;
   box-shadow: 0 4rpx 12rpx rgba(67, 49, 34, 0.08);
 }
@@ -75,7 +74,7 @@ page {
   height: 260rpx;
   padding: 20rpx;
   box-sizing: border-box;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 16rpx;
   font-size: 26rpx;
   line-height: 1.6;
@@ -83,11 +82,11 @@ page {
 .counter {
   margin-top: 10rpx;
   text-align: right;
-  color: #b0aca3;
+  color: var(--c-text-6);
   font-size: 21rpx;
 }
 .counter-warn {
-  color: #c84832;
+  color: var(--c-danger);
   font-weight: 650;
 }
 
@@ -102,7 +101,7 @@ page {
   height: 168rpx;
   border-radius: 18rpx;
   overflow: hidden;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
 }
 .shot-img {
   width: 100%;
@@ -120,7 +119,7 @@ page {
   height: 40rpx;
   border-bottom-left-radius: 16rpx;
   background: rgba(41, 40, 36, 0.62);
-  color: #fff;
+  color: var(--c-white);
   font-size: 28rpx;
   line-height: 1;
 }
@@ -152,7 +151,7 @@ page {
   height: 76rpx;
   padding: 0 22rpx;
   box-sizing: border-box;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 16rpx;
   font-size: 27rpx;
 }
@@ -168,14 +167,14 @@ page {
   margin-bottom: 10rpx;
 }
 .meta-title {
-  color: #292824;
+  color: var(--c-text);
   font-size: 26rpx;
   font-weight: 700;
 }
 .meta-badge {
   padding: 4rpx 14rpx;
-  background: #f2eee5;
-  color: #8b8982;
+  background: var(--c-fill);
+  color: var(--c-text-4);
   border-radius: 999rpx;
   font-size: 19rpx;
 }
@@ -191,19 +190,19 @@ page {
 .meta-label {
   flex: none;
   width: 90rpx;
-  color: #8b8982;
+  color: var(--c-text-4);
   font-size: 23rpx;
 }
 .meta-value {
   flex: 1;
   min-width: 0;
-  color: #4e4c46;
+  color: var(--c-text-2);
   font-size: 24rpx;
   word-break: break-all;
 }
 .meta-foot {
   margin-top: 8rpx;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 20rpx;
   line-height: 1.55;
 }
@@ -220,6 +219,6 @@ page {
 .foot-hint {
   margin-top: 16rpx;
   text-align: center;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 20rpx;
 }

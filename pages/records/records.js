@@ -29,6 +29,9 @@ const SWIPE_MIN_X = 50
 /** 滑完多久内的点击视为误触（ms） */
 const SWIPE_TAP_GUARD = 300
 
+/** 搜索防抖窗口：中文输入法一个词会触发多次 bindinput，跟着每次跑就是「打字卡」 */
+const SEARCH_DEBOUNCE_MS = 300
+
 /** 取触点坐标：Skyline 与 Webview 给的字段不完全一样，逐个兜一下 */
 function touchPoint(list) {
   const touch = list && list[0]
@@ -77,7 +80,9 @@ Page({
     tabbar.go(e)
   },
   // 见首页同一处注释：不定义它，「转发」和「复制链接」都是灰的
-  onShareAppMessage() { return { title: '偏食记 · 帮我决定这一顿', path: '/pages/index/index' } },
+  onShareAppMessage() {
+    return { title: '偏食记 · 帮我决定这一顿', path: '/pages/index/index' }
+  },
   onLoad() {
     const now = new Date()
     this.year = now.getFullYear()
@@ -343,13 +348,34 @@ Page({
     if (!this.monthView) return this.refresh()
     this.paint(this.monthView, false)
   },
-  /** 搜索框输入：只在有关键词时才铺结果，清空即回到日历 */
+  /**
+   * 搜索框输入：关键词立刻进 data（输入框要跟手），捞记录走 300ms 防抖。
+   * 每条记录要拼四个字段再 toLowerCase，3000 条时单次 0.8ms —— JS 不算慢，
+   * 慢的是把最多 50 条结果 setData 过去；中文输入法打一个词能触发四五次。
+   * 清空时立刻回日历，不等防抖。
+   */
   onSearchInput(e) {
     const keyword = e.detail.value || ''
-    this.setData({ keyword, searching: Boolean(keyword.trim()) })
-    if (keyword.trim()) this.applySearch()
+    const searching = Boolean(keyword.trim())
+    this.setData({ keyword, searching })
+    if (this.searchTimer) clearTimeout(this.searchTimer)
+    if (!searching) {
+      this.searchTimer = null
+      return this.setData({ hits: [] })
+    }
+    this.searchTimer = setTimeout(() => {
+      this.searchTimer = null
+      this.applySearch()
+    }, SEARCH_DEBOUNCE_MS)
+  },
+  /** 页面销毁时别留悬着的定时器 */
+  onUnload() {
+    if (this.searchTimer) clearTimeout(this.searchTimer)
+    this.searchTimer = null
   },
   clearSearch() {
+    if (this.searchTimer) clearTimeout(this.searchTimer)
+    this.searchTimer = null
     this.setData({ keyword: '', searching: false, hits: [] })
   },
   /**

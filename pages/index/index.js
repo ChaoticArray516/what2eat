@@ -132,6 +132,14 @@ Page({
   onShareAppMessage() {
     return { title: '偏食记 · 帮我决定这一顿', path: '/pages/index/index' }
   },
+  /**
+   * 分享到朋友圈。这一项只能带 query，改不了落地页 —— 从哪页分享出去，别人点开就是哪页。
+   * 所以只给内容页加（首页 / 菜谱 / 报告）；记录页和「我的」页是个人数据，
+   * 分享了别人点开也是一片空白，那两页不定义，菜单里「分享到朋友圈」自然置灰。
+   */
+  onShareTimeline() {
+    return { title: '偏食记 · 帮我决定这一顿' }
+  },
   onShow() {
     // 先把本地缓存画出来，切 tab 不再等云端往返
     this.render()
@@ -337,9 +345,9 @@ Page({
     if (scope !== 'mine') {
       // 推荐菜只在这份候选列表里临时拼进来，不落库、不进 storage，带 __recommend 标记：
       // pick 看到它就跳过「多久没吃」的加成，页面看到它就在确认时先收进菜谱。
-      // 同名菜已经收藏过的跳过，免得同一道菜在池子里出现两次。
-      const owned = new Set(dishes.map(item => item.name))
-      const extra = recipes.RECIPES.filter(item => !owned.has(item.name))
+      // 已经收藏过的跳过（认来源 id 与归一菜名两个键），免得同一道菜在池子里出现两次。
+      const owned = store.ownedRecipeKeys(dishes)
+      const extra = recipes.RECIPES.filter(item => !store.isRecipeOwned(item, owned))
         .filter(item => matchFilters(item, meals, categoryList, eatTypeList, priceList))
         .map(item => ({ ...item, __recommend: true, score: 0, eatCount: 0, lastEatDate: '', enableRandom: true }))
       list = scope === 'recommend' ? extra : list.concat(extra)

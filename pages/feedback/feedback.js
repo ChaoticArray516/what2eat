@@ -49,11 +49,23 @@ Page({
   readEnv() {
     let device = {}
     let base = {}
-    try { if (typeof wx.getDeviceInfo === 'function') device = wx.getDeviceInfo() || {} } catch (error) { console.error('读取设备信息失败', error) }
-    try { if (typeof wx.getAppBaseInfo === 'function') base = wx.getAppBaseInfo() || {} } catch (error) { console.error('读取微信信息失败', error) }
+    try {
+      if (typeof wx.getDeviceInfo === 'function') device = wx.getDeviceInfo() || {}
+    } catch (error) {
+      console.error('读取设备信息失败', error)
+    }
+    try {
+      if (typeof wx.getAppBaseInfo === 'function') base = wx.getAppBaseInfo() || {}
+    } catch (error) {
+      console.error('读取微信信息失败', error)
+    }
     let legacy = {}
     if (!device.model || !base.SDKVersion) {
-      try { legacy = wx.getSystemInfoSync() || {} } catch (error) { console.error('读取系统信息失败', error) }
+      try {
+        legacy = wx.getSystemInfoSync() || {}
+      } catch (error) {
+        console.error('读取系统信息失败', error)
+      }
     }
     const system = device.system || legacy.system || ''
     const wechat = base.version || legacy.version || ''
@@ -69,8 +81,12 @@ Page({
     const type = String(e.currentTarget.dataset.value || 'idea')
     this.setData({ type, placeholder: PLACEHOLDER[type] || PLACEHOLDER.other })
   },
-  contentChange(e) { this.setData({ content: e.detail.value }) },
-  emailChange(e) { this.setData({ email: e.detail.value }) },
+  contentChange(e) {
+    this.setData({ content: e.detail.value })
+  },
+  emailChange(e) {
+    this.setData({ email: e.detail.value })
+  },
   addShot() {
     const remain = MAX_SHOTS - this.data.images.length
     if (remain <= 0) return
@@ -137,7 +153,9 @@ Page({
   },
   async submit() {
     if (this.data.submitting) return
-    const content = String(this.data.content || '').trim().slice(0, CONTENT_LIMIT)
+    const content = String(this.data.content || '')
+      .trim()
+      .slice(0, CONTENT_LIMIT)
     if (content.length < 2) {
       wx.showToast({ title: '先写两句再发吧', icon: 'none' })
       return

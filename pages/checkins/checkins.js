@@ -74,7 +74,9 @@ Page({
     wx.navigateTo({ url: `/pages/checkin-form/checkin-form?date=${this.data.today}` })
   },
   // 点列表里某条是「改过去的签到」，不算签到动作，不补
-  openCheckin(e) { wx.navigateTo({ url: `/pages/checkin-form/checkin-form?date=${e.currentTarget.dataset.date}` }) },
+  openCheckin(e) {
+    wx.navigateTo({ url: `/pages/checkin-form/checkin-form?date=${e.currentTarget.dataset.date}` })
+  },
   removeCheckin(e) {
     const id = e.currentTarget.dataset.id
     wx.showModal({

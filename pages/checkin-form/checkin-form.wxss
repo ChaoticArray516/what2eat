@@ -1,18 +1,17 @@
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
 }
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
-}
-
 .intro {
   margin: 8rpx 0 28rpx;
 }
 .eyebrow {
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 21rpx;
   font-weight: 800;
   letter-spacing: 4rpx;
@@ -37,7 +36,7 @@ page {
 }
 .field-hint {
   margin-top: 12rpx;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 21rpx;
   line-height: 1.5;
 }
@@ -48,7 +47,7 @@ page {
   justify-content: space-between;
   height: 76rpx;
   padding: 0 22rpx;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 16rpx;
   font-size: 27rpx;
 }
@@ -62,7 +61,7 @@ page {
   height: 150rpx;
   padding: 20rpx;
   box-sizing: border-box;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 16rpx;
   font-size: 26rpx;
 }
@@ -84,8 +83,8 @@ page {
   border-radius: 16rpx;
 }
 .mood.active {
-  border-color: #e85d3f;
-  background: #fff0e9;
+  border-color: var(--c-brand);
+  background: var(--c-brand-soft);
 }
 .mood-icon {
   width: 66rpx;
@@ -93,11 +92,11 @@ page {
 }
 .mood-label {
   margin-top: 6rpx;
-  color: #6c6961;
+  color: var(--c-text-3);
   font-size: 20rpx;
 }
 .mood.active .mood-label {
-  color: #b94d35;
+  color: var(--c-brand-dark);
   font-weight: 650;
 }
 
@@ -119,7 +118,7 @@ page {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #4e4c46;
+  color: var(--c-text-2);
   font-size: 25rpx;
 }
 
@@ -132,5 +131,5 @@ page {
   height: 88rpx;
   line-height: 88rpx;
   margin-top: 18rpx;
-  color: #c84832;
+  color: var(--c-danger);
 }

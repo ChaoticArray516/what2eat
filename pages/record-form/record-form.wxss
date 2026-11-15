@@ -1,17 +1,17 @@
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
 }
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
-}
 .intro {
   margin: 8rpx 0 28rpx;
 }
 .eyebrow {
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 21rpx;
   font-weight: 800;
   letter-spacing: 4rpx;
@@ -31,7 +31,7 @@ page {
 }
 .label-tip {
   margin-left: 10rpx;
-  color: #b0aca3;
+  color: var(--c-text-6);
   font-size: 21rpx;
   font-weight: 500;
 }
@@ -40,7 +40,7 @@ page {
   align-items: center;
   height: 76rpx;
   padding: 0 22rpx;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 16rpx;
 }
 .place-input {
@@ -49,7 +49,7 @@ page {
   font-size: 27rpx;
 }
 .place-ph {
-  color: #b0aca3;
+  color: var(--c-text-6);
   font-size: 25rpx;
 }
 .place-clear {
@@ -66,10 +66,10 @@ page {
   height: 76rpx;
   margin-top: 12rpx;
   padding: 0 22rpx;
-  background: #fff0e9;
+  background: var(--c-brand-soft);
   border: 2rpx dashed #f0c4b4;
   border-radius: 16rpx;
-  color: #b94d35;
+  color: var(--c-brand-dark);
   font-size: 25rpx;
 }
 .place-pick-icon {
@@ -87,7 +87,7 @@ page {
 .place-addr {
   margin-top: 10rpx;
   padding: 0 4rpx;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 21rpx;
   line-height: 1.5;
 }
@@ -97,7 +97,7 @@ page {
   justify-content: space-between;
   height: 76rpx;
   padding: 0 22rpx;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 16rpx;
   font-size: 27rpx;
 }
@@ -137,12 +137,12 @@ page {
   border: 3rpx solid transparent;
   border-radius: 16rpx;
   font-size: 25rpx;
-  color: #4e4c46;
+  color: var(--c-text-2);
 }
 .meal-chip.active {
-  border-color: #e85d3f;
-  background: #fff0e9;
-  color: #b94d35;
+  border-color: var(--c-brand);
+  background: var(--c-brand-soft);
+  color: var(--c-brand-dark);
   font-weight: 600;
 }
 .score-head {
@@ -150,14 +150,20 @@ page {
   justify-content: space-between;
 }
 .score-number {
-  color: #d99a20;
+  color: var(--c-star);
   font-size: 30rpx;
   font-weight: 700;
+}
+/* 未评分：不用金色，免得看着像已经打了一个高分 */
+.score-number.unrated {
+  color: var(--c-text-5);
+  font-size: 24rpx;
+  font-weight: 500;
 }
 .score-labels {
   display: flex;
   justify-content: space-between;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 20rpx;
 }
 .status-grid {
@@ -176,9 +182,9 @@ page {
   font-size: 24rpx;
 }
 .status.active {
-  border-color: #e85d3f;
-  background: #fff0e9;
-  color: #b94d35;
+  border-color: var(--c-brand);
+  background: var(--c-brand-soft);
+  color: var(--c-brand-dark);
 }
 .status-emoji {
   font-size: 38rpx;
@@ -188,7 +194,7 @@ page {
   height: 150rpx;
   padding: 20rpx;
   box-sizing: border-box;
-  background: #f6f2ea;
+  background: var(--c-fill-2);
   border-radius: 16rpx;
   font-size: 26rpx;
 }
@@ -204,7 +210,7 @@ page {
   margin-top: 16rpx;
   padding: 12rpx;
   background: #fbf8f1;
-  border: 1rpx solid #eee9e0;
+  border: 1rpx solid var(--c-line);
   border-radius: 20rpx;
 }
 .sheet-search {
@@ -212,7 +218,7 @@ page {
   align-items: center;
   height: 72rpx;
   padding: 0 18rpx;
-  background: #fffdf8;
+  background: var(--c-surface);
   border-radius: 16rpx;
 }
 .sheet-search-icon {
@@ -239,7 +245,7 @@ page {
   border-radius: 14rpx;
 }
 .sheet-item.active {
-  background: #fff0e9;
+  background: var(--c-brand-soft);
 }
 .sheet-emoji {
   margin-right: 14rpx;
@@ -260,7 +266,7 @@ page {
   font-size: 21rpx;
 }
 .sheet-now {
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 21rpx;
 }
 .sheet-empty {
@@ -271,7 +277,7 @@ page {
 }
 .sheet-more {
   padding: 14rpx 12rpx;
-  color: #b0aca3;
+  color: var(--c-text-6);
   font-size: 21rpx;
   text-align: center;
 }
@@ -281,7 +287,7 @@ page {
   justify-content: center;
   height: 76rpx;
   margin-top: 8rpx;
-  background: #fffdf8;
+  background: var(--c-surface);
   border: 1rpx dashed #e3d9c9;
   border-radius: 16rpx;
   color: #c2563a;

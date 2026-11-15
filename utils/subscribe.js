@@ -101,12 +101,14 @@ function refreshState() {
         withSubscriptions: true,
         success: res => {
           const setting = (res && res.subscriptionsSetting) || {}
-          resolve(writeState({
-            // 老基础库不一定带 mainSwitch，缺省当作开着
-            mainSwitch: setting.mainSwitch !== false,
-            // itemSettings 只包含勾过「总是保持以上选择」的模板，空串表示没勾过
-            item: (setting.itemSettings || {})[TEMPLATE_ID] || ''
-          }))
+          resolve(
+            writeState({
+              // 老基础库不一定带 mainSwitch，缺省当作开着
+              mainSwitch: setting.mainSwitch !== false,
+              // itemSettings 只包含勾过「总是保持以上选择」的模板，空串表示没勾过
+              item: (setting.itemSettings || {})[TEMPLATE_ID] || ''
+            })
+          )
         },
         fail: error => {
           // 查询失败不动缓存：上次的状态比「未知」有用

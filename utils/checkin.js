@@ -164,8 +164,7 @@ function moodTally(checkins, month) {
     const mood = normalizeMood(item.mood, item.moodKey)
     counter[mood.key] = (counter[mood.key] || 0) + 1
   })
-  return MOODS
-    .map(mood => ({ ...mood, count: counter[mood.key] || 0 }))
+  return MOODS.map(mood => ({ ...mood, count: counter[mood.key] || 0 }))
     .filter(item => item.count > 0)
     .sort((a, b) => b.count - a.count || MOODS.findIndex(m => m.key === a.key) - MOODS.findIndex(m => m.key === b.key))
 }

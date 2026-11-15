@@ -63,21 +63,31 @@ Page({
     const storedAnniversary = Boolean(reminder) && reminder.kind === reminderLib.KIND_ANNIVERSARY
     const kind = entryAnniversary || storedAnniversary ? reminderLib.KIND_ANNIVERSARY : reminderLib.KIND_REMINDER
     // 普通提醒不区分农历公历，一律公历；纪念日才认农历（存量的农历纪念日照旧保留）
-    const calendar = kind === reminderLib.KIND_ANNIVERSARY && reminder && reminder.calendar === 'lunar' ? 'lunar' : 'solar'
+    const calendar =
+      kind === reminderLib.KIND_ANNIVERSARY && reminder && reminder.calendar === 'lunar' ? 'lunar' : 'solar'
     const solarDate = reminder && reminder.date ? reminder.date : today
     // 纪念日一律「每年」
-    const repeat = kind === reminderLib.KIND_ANNIVERSARY ? 'yearly' : (reminder && reminder.repeat ? reminder.repeat : 'none')
+    const repeat =
+      kind === reminderLib.KIND_ANNIVERSARY ? 'yearly' : reminder && reminder.repeat ? reminder.repeat : 'none'
     const advanceDays = reminder ? reminderLib.advanceList(reminder) : [0]
     // 纪念日默认不推送，开了「到期提醒」才推
     const notify = reminder ? Boolean(reminder.notify) : false
     // 存量的农历「普通提醒」（比如每年农历八月十五）：表单不再给新建的提醒提供农历选项，
     // 但编辑这条老数据时保留它的农历语义 —— 否则 yearly 的农历提醒会被静默降级成公历，
     // 触发日从「每年农历八月十五」变成「每年公历 9 月 25 日」。
-    const legacyLunar = Boolean(kind === reminderLib.KIND_REMINDER && reminder && reminder.calendar === 'lunar' && reminder.lunar)
+    const legacyLunar = Boolean(
+      kind === reminderLib.KIND_REMINDER && reminder && reminder.calendar === 'lunar' && reminder.lunar
+    )
     // 农历纪念日的选择器初值来自它自己的 lunar 字段
-    const seed = (calendar === 'lunar' || legacyLunar) && reminder && reminder.lunar
-      ? { year: reminder.lunar.year, month: reminder.lunar.month, day: reminder.lunar.day, isLeap: reminder.lunar.isLeap }
-      : this.lunarFromSolar(solarDate)
+    const seed =
+      (calendar === 'lunar' || legacyLunar) && reminder && reminder.lunar
+        ? {
+            year: reminder.lunar.year,
+            month: reminder.lunar.month,
+            day: reminder.lunar.day,
+            isLeap: reminder.lunar.isLeap
+          }
+        : this.lunarFromSolar(solarDate)
 
     // 编辑存量农历数据时不要顺延年份 —— 存量 lunar.year 是权威值，顺延会平移触发日
     const editingLunar = Boolean(reminder && (calendar === 'lunar' || legacyLunar))
@@ -85,24 +95,27 @@ Page({
     // 公历模式下用户选择的日期优先，农历选择器只作为切换农历时的初值
     if (calendar === 'solar') lunarState.solarDate = solarDate
 
-    this.setData({
-      id: reminder ? reminder.id : '',
-      content: reminder ? reminder.content : '',
-      remark: reminder && reminder.remark ? reminder.remark : '',
-      kind,
-      // 存量农历普通提醒的 calendar 也要是 lunar，日历段的高亮才对得上
-      calendar: legacyLunar ? 'lunar' : calendar,
-      legacyLunar,
-      noRoll: editingLunar,
-      today,
-      repeat,
-      intervalDays: reminderLib.intervalDays(reminder),
-      advanceDays,
-      time: reminder && reminder.time ? reminder.time : reminderLib.DEFAULT_TIME,
-      notify,
-      pushReady: subscribe.configured(),
-      ...lunarState
-    }, () => this.refreshDerived())
+    this.setData(
+      {
+        id: reminder ? reminder.id : '',
+        content: reminder ? reminder.content : '',
+        remark: reminder && reminder.remark ? reminder.remark : '',
+        kind,
+        // 存量农历普通提醒的 calendar 也要是 lunar，日历段的高亮才对得上
+        calendar: legacyLunar ? 'lunar' : calendar,
+        legacyLunar,
+        noRoll: editingLunar,
+        today,
+        repeat,
+        intervalDays: reminderLib.intervalDays(reminder),
+        advanceDays,
+        time: reminder && reminder.time ? reminder.time : reminderLib.DEFAULT_TIME,
+        notify,
+        pushReady: subscribe.configured(),
+        ...lunarState
+      },
+      () => this.refreshDerived()
+    )
   },
 
   // ---------- 农历选择器状态 ----------
@@ -167,8 +180,10 @@ Page({
     // 天数要用当年实际天数比，不能用候选列表长度 —— 列表固定 30 项
     const monthDays = lunar.lunarMonthDayCount(year, slot.month, slot.isLeap)
     const hints = []
-    if (slot.isLeap !== isLeap) hints.push(`今年没有闰${lunar.CN_MONTHS[month - 1]}月，按${lunar.monthText(month, false)}算`)
-    if (day > monthDays) hints.push(`今年${lunar.monthText(slot.month, slot.isLeap)}只有 ${monthDays} 天，按${lunar.dayText(monthDays)}算`)
+    if (slot.isLeap !== isLeap)
+      hints.push(`今年没有闰${lunar.CN_MONTHS[month - 1]}月，按${lunar.monthText(month, false)}算`)
+    if (day > monthDays)
+      hints.push(`今年${lunar.monthText(slot.month, slot.isLeap)}只有 ${monthDays} 天，按${lunar.dayText(monthDays)}算`)
     return {
       lunarYear: year,
       lunarMonthOptions: months,
@@ -198,10 +213,18 @@ Page({
     this.setData(patch, () => this.refreshDerived())
   },
   /** 纪念日的「到期提醒」开关：关掉就只在日历上标个日子 */
-  notifyChange(e) { this.setData({ notify: e.detail.value }, () => this.refreshDerived()) },
-  contentChange(e) { this.setData({ content: e.detail.value }, () => this.refreshDerived()) },
-  remarkChange(e) { this.setData({ remark: e.detail.value }, () => this.refreshDerived()) },
-  timeChange(e) { this.setData({ time: e.detail.value }, () => this.refreshDerived()) },
+  notifyChange(e) {
+    this.setData({ notify: e.detail.value }, () => this.refreshDerived())
+  },
+  contentChange(e) {
+    this.setData({ content: e.detail.value }, () => this.refreshDerived())
+  },
+  remarkChange(e) {
+    this.setData({ remark: e.detail.value }, () => this.refreshDerived())
+  },
+  timeChange(e) {
+    this.setData({ time: e.detail.value }, () => this.refreshDerived())
+  },
   calendarChange(e) {
     // 新建的普通提醒不提供农历选项；但存量农历普通提醒（legacyLunar）允许改，
     // 否则用户看得到农历选择器却动不了。
@@ -210,7 +233,13 @@ Page({
     const calendar = e.currentTarget.dataset.value
     if (calendar === this.data.calendar) return
     if (calendar === 'lunar') {
-      this.setData({ calendar, ...this.computeLunarState(this.lunarFromSolar(this.data.solarDate), this.data.today, this.data.noRoll) }, () => this.refreshDerived())
+      this.setData(
+        {
+          calendar,
+          ...this.computeLunarState(this.lunarFromSolar(this.data.solarDate), this.data.today, this.data.noRoll)
+        },
+        () => this.refreshDerived()
+      )
     } else {
       // 从农历切回公历：清掉 legacyLunar，这条就真的变成公历提醒了
       this.setData({ calendar, legacyLunar: false }, () => this.refreshDerived())
@@ -218,14 +247,24 @@ Page({
   },
   solarDateChange(e) {
     const solarDate = e.detail.value
-    this.setData({ ...this.computeLunarState(this.lunarFromSolar(solarDate), this.data.today, this.data.noRoll), solarDate }, () => this.refreshDerived())
+    this.setData(
+      { ...this.computeLunarState(this.lunarFromSolar(solarDate), this.data.today, this.data.noRoll), solarDate },
+      () => this.refreshDerived()
+    )
   },
   lunarMonthChange(e) {
     const slot = this.data.lunarMonthOptions[Number(e.detail.value)]
     if (!slot) return
     // 「日」用用户语义上那个值：原来是三十、picker 因为小月显示廿九，换个月不该把三十改成廿九
     const day = this.data.lunarDayValue || (this.data.lunarDayOptions[this.data.lunarDayIndex] || {}).value || 1
-    this.setData(this.computeLunarState({ year: this.data.lunarYear, month: slot.month, day, isLeap: slot.isLeap }, this.data.today, this.data.noRoll), () => this.refreshDerived())
+    this.setData(
+      this.computeLunarState(
+        { year: this.data.lunarYear, month: slot.month, day, isLeap: slot.isLeap },
+        this.data.today,
+        this.data.noRoll
+      ),
+      () => this.refreshDerived()
+    )
   },
   lunarDayChange(e) {
     const slot = this.data.lunarMonthOptions[this.data.lunarMonthIndex]
@@ -233,7 +272,14 @@ Page({
     if (!slot || !option) return
     // 闰月语义跟着用户原来的选择走：这一年没闰六月时 picker 显示的是六月，
     // 只改「日」不该顺手把「闰六月」抹成「六月」
-    this.setData(this.computeLunarState({ year: this.data.lunarYear, month: slot.month, day: option.value, isLeap: this.data.lunarIsLeapValue }, this.data.today, this.data.noRoll), () => this.refreshDerived())
+    this.setData(
+      this.computeLunarState(
+        { year: this.data.lunarYear, month: slot.month, day: option.value, isLeap: this.data.lunarIsLeapValue },
+        this.data.today,
+        this.data.noRoll
+      ),
+      () => this.refreshDerived()
+    )
   },
   repeatChange(e) {
     const repeat = e.currentTarget.dataset.value
@@ -243,9 +289,10 @@ Page({
       this.setData({ repeat, advanceDays: [0] }, () => this.refreshDerived())
       return
     }
-    const restore = this.data.repeat === 'daily' && this.cachedAdvanceDays && this.cachedAdvanceDays.length
-      ? this.cachedAdvanceDays
-      : this.data.advanceDays
+    const restore =
+      this.data.repeat === 'daily' && this.cachedAdvanceDays && this.cachedAdvanceDays.length
+        ? this.cachedAdvanceDays
+        : this.data.advanceDays
     this.setData({ repeat, advanceDays: restore }, () => this.refreshDerived())
   },
   /** 「每 N 天」的加减按钮 */
@@ -257,7 +304,9 @@ Page({
   intervalInput(e) {
     this.setData({ intervalDays: Number(e.detail.value) || 0 }, () => this.refreshDerived())
   },
-  intervalBlur() { this.applyInterval(this.data.intervalDays) },
+  intervalBlur() {
+    this.applyInterval(this.data.intervalDays)
+  },
   applyInterval(value) {
     // 统一走 reminderLib.intervalDays 夹取，坏输入（0 / 负数 / 9999）在这一处收口
     this.setData({ intervalDays: reminderLib.intervalDays({ intervalDays: value }) }, () => this.refreshDerived())
@@ -315,22 +364,30 @@ Page({
     const daily = !anniversary && this.data.repeat === 'daily'
     const step = reminderLib.intervalDays(this.data)
     const advanceDays = daily ? [0] : this.data.advanceDays
-    const advanceOptions = reminderLib.ADVANCE_OPTIONS.map(item => ({ ...item, checked: advanceDays.includes(item.value) }))
+    const advanceOptions = reminderLib.ADVANCE_OPTIONS.map(item => ({
+      ...item,
+      checked: advanceDays.includes(item.value)
+    }))
     // 「每天」芯片跟着步长改名，避免写着「每天」其实每 3 天
-    const repeats = reminderLib.REPEATS.map(item => (
+    const repeats = reminderLib.REPEATS.map(item =>
       item.value === 'daily' && daily && step > 1 ? { ...item, label: `每 ${step} 天` } : item
-    ))
+    )
     // 纪念日选了农历、或这条是存量农历普通提醒时，用农历选择器
     const lunarMode = anniversary ? this.data.calendar === 'lunar' : this.data.legacyLunar
     const draft = this.buildPayload()
     const next = reminderLib.nextOccurrence({ ...draft, enabled: true }, this.data.today)
-    const previewText = anniversary
-      ? this.describeAnniversary(draft, next)
-      : this.describeReminder(draft)
-    const dailyHint = daily
-      ? `${step > 1 ? `每 ${step} 天提醒一次` : '每天都会提醒'}，无需设置提前天数`
-      : ''
-    this.setData({ dailyRepeat: daily, advanceDays, advanceOptions, repeats, dailyHint, previewText, lunarMode, pushPreview: this.buildPushPreview(draft) })
+    const previewText = anniversary ? this.describeAnniversary(draft, next) : this.describeReminder(draft)
+    const dailyHint = daily ? `${step > 1 ? `每 ${step} 天提醒一次` : '每天都会提醒'}，无需设置提前天数` : ''
+    this.setData({
+      dailyRepeat: daily,
+      advanceDays,
+      advanceOptions,
+      repeats,
+      dailyHint,
+      previewText,
+      lunarMode,
+      pushPreview: this.buildPushPreview(draft)
+    })
   },
   /**
    * 「微信里会收到这样一条」：行数、标签、取值全部来自 utils/notify.js 的 TEMPLATE_SLOTS，
@@ -402,7 +459,7 @@ Page({
         console.error('订阅授权失败', error)
       }
     }
-    wx.showToast({ title: anniversary ? '纪念日已保存' : (pushReady ? '提醒已保存' : '已保存为应用内提醒') })
+    wx.showToast({ title: anniversary ? '纪念日已保存' : pushReady ? '提醒已保存' : '已保存为应用内提醒' })
     setTimeout(() => wx.navigateBack(), 650)
   },
   remove() {

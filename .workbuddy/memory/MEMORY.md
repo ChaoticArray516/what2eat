@@ -79,3 +79,8 @@
 - 图标脚本在 `.workbuddy/tools/`（源图 `mood-src/`），删了不可复现；本机 Python 有 Pillow，无 ImageMagick/ffmpeg。
 - `utils/{reminder,lunar,notify}.js` ↔ `cloudfunctions/reminderPush/lib/` 是**手工副本**，改前端必须复制（`engine.test.js` 剔头注释逐字节比对）。
 - 评审报告：`.workbuddy/reviews/2026-10-31-code-review.md`（P0/P1 已落地，剩隐私指引需人工核对）。
+
+## 推荐菜谱库的定位（2026-11-15 定案）
+- 220 道走 `utils/recipes.js` **静态常量，跟着版本走，不进云数据库**。lodge 明确「基本不会动推荐菜谱」→ 热更新收益趋零，数据走只剩代价：内容集合要破「全员可读」权限、首屏从 0ms 变等网络、纯内容流量吃免费额度、失去 git diff 与审核两层兜底。
+- **收藏判重认两个键**：`fromRecipe`（内容侧改名不受影响）+ 归一化菜名（`nameKey()`，手打同名兜底）。`nameKey` 与 `placeStatsFromRecords` 共用同一口径，别再各写一套。
+- 2026-11-15 体检（`.workbuddy/tools/recipe-check.js`，需要时手动跑）：220 条 id/枚举/重名/必备字段**零问题**；覆盖偏中餐 126/220，火锅、烧烤、其他 0 条；功效类表述仅 **6 条**（补铁×2、补气血、补钙×2、补碘）。

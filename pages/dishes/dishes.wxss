@@ -1,12 +1,12 @@
 @import '../../styles/tabbar.wxss';
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
-}
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
 }
 .title-row {
   display: flex;
@@ -39,8 +39,8 @@ page {
   height: 66rpx;
   padding: 0;
   box-sizing: border-box;
-  background: #e85d3f;
-  color: #fff;
+  background: var(--c-brand);
+  color: var(--c-white);
   border-radius: 999rpx;
   font-size: 25rpx;
   font-weight: 600;
@@ -54,7 +54,7 @@ page {
   align-items: center;
   height: 84rpx;
   padding: 0 26rpx;
-  background: #fffdf8;
+  background: var(--c-surface);
   border-radius: 22rpx;
 }
 .search-icon {
@@ -81,8 +81,8 @@ page {
   font-size: 24rpx;
 }
 .category.active {
-  background: #292824;
-  color: #fff;
+  background: var(--c-text);
+  color: var(--c-white);
 }
 .list-head {
   display: flex;
@@ -160,7 +160,7 @@ page {
   font-weight: 700;
 }
 .times {
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 20rpx;
 }
 .arrow {
@@ -188,13 +188,13 @@ page {
   line-height: 64rpx;
   text-align: center;
   border-radius: 999rpx;
-  color: #6c6961;
+  color: var(--c-text-3);
   font-size: 26rpx;
   font-weight: 600;
 }
 .seg-item.on {
-  background: #fffdf8;
-  color: #292824;
+  background: var(--c-surface);
+  color: var(--c-text);
   box-shadow: 0 4rpx 12rpx rgba(67, 49, 34, 0.1);
 }
 /* 人群筛选：跟分类 chip 一个观感，但选中态用深色，跟上面那排分类区分开 */
@@ -209,25 +209,25 @@ page {
   margin: 0 10rpx 12rpx 0;
   padding: 12rpx 20rpx;
   border-radius: 999rpx;
-  background: #f2eee5;
-  color: #6c6961;
+  background: var(--c-fill);
+  color: var(--c-text-3);
   font-size: 24rpx;
   white-space: nowrap;
 }
 .crowd-chip.active {
-  background: #292824;
-  color: #fff;
+  background: var(--c-text);
+  color: var(--c-white);
   font-weight: 600;
 }
 .crowd-note {
   margin: 4rpx 0 18rpx;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 21rpx;
 }
 /* 推荐卡：右边是收藏按钮，左边多一行「为什么适合这个人」 */
 .recipe-why {
   margin-top: 8rpx;
-  color: #8b8982;
+  color: var(--c-text-4);
   font-size: 22rpx;
   line-height: 1.45;
 }
@@ -237,8 +237,8 @@ page {
   margin-left: 16rpx;
   padding: 12rpx 22rpx;
   border-radius: 999rpx;
-  background: #e85d3f;
-  color: #fff;
+  background: var(--c-brand);
+  color: var(--c-white);
   font-size: 23rpx;
   font-weight: 600;
   white-space: nowrap;
@@ -247,4 +247,11 @@ page {
   background: #f0ebe1;
   color: #a8a49b;
   font-weight: 500;
+}
+/* 触底加载提示：只在推荐态出现，数量说清楚比一句「加载中」有用 */
+.list-more {
+  padding: 28rpx 0 8rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--c-text-5);
 }

@@ -1,11 +1,11 @@
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
-}
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
 }
 .reminder-page {
   padding-bottom: 60rpx;
@@ -53,7 +53,7 @@ page {
 }
 .status-divider {
   height: 1rpx;
-  background: #eee9e0;
+  background: var(--c-line);
 }
 .status-push {
   display: flex;
@@ -127,7 +127,7 @@ page {
   box-shadow: none;
 }
 .guide-title {
-  color: #6c6961;
+  color: var(--c-text-3);
   font-size: 25rpx;
   font-weight: 650;
 }
@@ -145,12 +145,12 @@ page {
   text-align: center;
   border-radius: 50%;
   background: #ede9e0;
-  color: #8b8982;
+  color: var(--c-text-4);
   font-size: 19rpx;
 }
 .guide-text {
   flex: 1;
-  color: #8b8982;
+  color: var(--c-text-4);
   font-size: 22rpx;
   line-height: 1.55;
 }
@@ -181,7 +181,7 @@ page {
   display: flex;
   align-items: flex-start;
   padding: 26rpx 0;
-  border-bottom: 1rpx solid #eee9e0;
+  border-bottom: 1rpx solid var(--c-line);
 }
 .item:last-child {
   border: 0;
@@ -191,7 +191,7 @@ page {
 }
 /* 已关闭 / 已结束 / 已过期：整条灰掉，不再抢注意力（开关仍可点，能重新打开） */
 .item.muted .item-title {
-  color: #8b8982;
+  color: var(--c-text-4);
   font-weight: 600;
 }
 .item.muted .tag {
@@ -202,7 +202,7 @@ page {
   color: #b3afa6;
 }
 .item.muted .trigger {
-  color: #b0aca3;
+  color: var(--c-text-6);
 }
 .item.muted .mini-switch {
   opacity: 0.65;
@@ -224,8 +224,8 @@ page {
 .tag {
   margin: 0 10rpx 8rpx 0;
   padding: 5rpx 14rpx;
-  background: #f2eee5;
-  color: #6c6961;
+  background: var(--c-fill);
+  color: var(--c-text-3);
   border-radius: 999rpx;
   font-size: 20rpx;
 }
@@ -245,10 +245,10 @@ page {
 .trigger {
   font-size: 23rpx;
   font-weight: 700;
-  color: #6c6961;
+  color: var(--c-text-3);
 }
 .trigger.hot {
-  color: #e85d3f;
+  color: var(--c-brand);
 }
 .switch-wrap {
   margin-top: 14rpx;

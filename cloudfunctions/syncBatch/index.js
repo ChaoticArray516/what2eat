@@ -80,9 +80,7 @@ async function writeOne(collection, openid, item, existing) {
       .update({ data: { ...item, _openid: openid } })
     return existing._id
   }
-  const added = await db
-    .collection(collection)
-    .add({ data: { ...item, _openid: openid } })
+  const added = await db.collection(collection).add({ data: { ...item, _openid: openid } })
   return (added && added._id) || ''
 }
 
@@ -94,11 +92,18 @@ exports.main = async event => {
   if (!ALLOWED.includes(collection)) return { ok: false, message: `不支持的集合：${collection || '(空)'}` }
   if (!OPENID) return { ok: false, message: '拿不到 openid，无法确认这批数据属于谁' }
 
-  const valid = raw.filter(item => item && item.id).slice(0, MAX_BATCH).map(clean)
+  const valid = raw
+    .filter(item => item && item.id)
+    .slice(0, MAX_BATCH)
+    .map(clean)
   const truncated = raw.length > MAX_BATCH
   if (!valid.length) return { ok: true, results: [], failed: [], truncated: false }
 
-  const existing = await lookupExisting(collection, OPENID, valid.map(item => item.id))
+  const existing = await lookupExisting(
+    collection,
+    OPENID,
+    valid.map(item => item.id)
+  )
 
   const results = []
   const pending = []
@@ -121,7 +126,10 @@ exports.main = async event => {
           results.push({ id: item.id, cloudId, action: cloudDoc ? 'updated' : 'added' })
         } catch (error) {
           // 单条失败不影响整批：客户端会把这几条留在待传清单里下次再试
-          failed.push({ id: item.id, message: String((error && (error.errMsg || error.message)) || error).slice(0, 200) })
+          failed.push({
+            id: item.id,
+            message: String((error && (error.errMsg || error.message)) || error).slice(0, 200)
+          })
         }
       })
     )

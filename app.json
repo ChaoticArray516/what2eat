@@ -13,15 +13,14 @@
     "pages/checkin-form/checkin-form",
     "pages/report/report",
     "pages/places/places",
-    "pages/feedback/feedback"
+    "pages/feedback/feedback",
+    "pages/about/about"
   ],
   "window": {
     "navigationBarTextStyle": "black",
     "navigationStyle": "custom"
   },
-  "requiredPrivateInfos": [
-    "chooseLocation"
-  ],
+  "requiredPrivateInfos": ["chooseLocation"],
   "permission": {
     "scope.userLocation": {
       "desc": "用于记录这顿饭在哪家店吃的，方便下次找到这家店"

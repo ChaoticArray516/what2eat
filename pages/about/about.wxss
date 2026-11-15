@@ -1,0 +1,118 @@
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
+/**
+ * 页面骨架：整页定高 + 纵向 flex。
+ *
+ * 少了这三行，`page` 不是 flex 容器，上面那条 `flex: 1` 无处可撑，
+ * scroll-view 高度塌成 0，整页空白且不报任何错。其余 13 个页面都有这段，
+ * 新建页面时必须一起带上（regression ㉘ 会检查）。
+ */
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.about-page {
+  padding-bottom: 60rpx;
+}
+.about-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56rpx 32rpx 44rpx;
+  margin-bottom: 20rpx;
+}
+.about-mark {
+  width: 104rpx;
+  height: 104rpx;
+  line-height: 104rpx;
+  text-align: center;
+  font-size: 52rpx;
+  border-radius: 32rpx;
+  background: var(--c-brand-soft);
+  margin-bottom: 20rpx;
+}
+.about-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: var(--c-text);
+}
+.about-version {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--c-text-5);
+}
+.about-slogan {
+  /* Skyline 开了 defaultDisplayBlock，text 默认也按块级排 —— 不加 flex 的话
+     emoji 和诗句会各占一行。这里显式横向排列并垂直居中。 */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18rpx;
+  padding: 0 24rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--c-text-3);
+}
+/* emoji 必须单独占一个 text 节点。塞进 view 的文本里跟中文混排，
+   Skyline 的字体 fallback 接不上，会掉成豆腐块（签到页 / 提醒页一直是分开写的）。 */
+.about-slogan-mark {
+  flex: none;
+  margin-right: 10rpx;
+}
+.about-meta {
+  padding: 24rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+.meta-line {
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: var(--c-text-4);
+}
+.meta-line + .meta-line {
+  margin-top: 6rpx;
+}
+.about-block {
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+.block-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--c-text);
+  margin-bottom: 14rpx;
+}
+.block-line {
+  position: relative;
+  padding-left: 22rpx;
+  font-size: 25rpx;
+  line-height: 1.75;
+  color: var(--c-text-2);
+}
+.block-line + .block-line {
+  margin-top: 10rpx;
+}
+.block-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--c-brand);
+}
+.about-feedback {
+  margin-top: 12rpx;
+}
+.about-foot {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 21rpx;
+  line-height: 1.7;
+  color: var(--c-text-5);
+}

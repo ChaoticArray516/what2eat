@@ -121,11 +121,17 @@ async function spendQuota(openid, cache, count) {
   // 别 inc 出一个负数——那会让「额度 -2 次」这种东西一路传到客户端显示
   if (entry.quota < count) {
     entry.quota = 0
-    await db.collection('user_settings').doc(entry.docId).update({ data: { pushQuota: 0 } })
+    await db
+      .collection('user_settings')
+      .doc(entry.docId)
+      .update({ data: { pushQuota: 0 } })
     return
   }
   entry.quota -= count
-  await db.collection('user_settings').doc(entry.docId).update({ data: { pushQuota: _.inc(-count) } })
+  await db
+    .collection('user_settings')
+    .doc(entry.docId)
+    .update({ data: { pushQuota: _.inc(-count) } })
 }
 
 /**
@@ -137,7 +143,10 @@ async function clearQuota(openid, cache) {
   const entry = await readQuota(openid, cache)
   entry.quota = 0
   if (!entry.docId) return
-  await db.collection('user_settings').doc(entry.docId).update({ data: { pushQuota: 0 } })
+  await db
+    .collection('user_settings')
+    .doc(entry.docId)
+    .update({ data: { pushQuota: 0 } })
 }
 
 /**
@@ -151,7 +160,9 @@ function nextTriggerAfter(reminder, dateText) {
 /** 推完一次就把下次触发日推进，这条提醒当天不会再被扫到 */
 async function markPushed(reminder, dateText) {
   const nextTriggerDate = nextTriggerAfter(reminder, dateText)
-  await db.collection('reminders').doc(reminder._id)
+  await db
+    .collection('reminders')
+    .doc(reminder._id)
     .update({ data: { lastPushed: dateText, nextTriggerDate, updatedAt: Date.now() } })
     .catch(error => console.error('写入推送标记失败', reminder._id, error))
 }
@@ -163,10 +174,22 @@ async function markPushed(reminder, dateText) {
  */
 function isCandidate(reminder, dateText, minutes, force, stats) {
   // 纪念日默认只在日历上标个日子，不推送；只有用户开了「到期提醒」才当普通提醒处理
-  if (reminderLib.isAnniversary(reminder) && !reminderLib.anniversaryNotify(reminder)) { stats.skipped += 1; return false }
-  if (!force && !inTimeWindow(reminder.time, minutes, WINDOW_MINUTES)) { stats.skipped += 1; return false }
-  if (!force && reminder.lastPushed === dateText) { stats.skipped += 1; return false }
-  if (!reminderLib.isTriggerOn(reminder, dateText)) { stats.skipped += 1; return false }
+  if (reminderLib.isAnniversary(reminder) && !reminderLib.anniversaryNotify(reminder)) {
+    stats.skipped += 1
+    return false
+  }
+  if (!force && !inTimeWindow(reminder.time, minutes, WINDOW_MINUTES)) {
+    stats.skipped += 1
+    return false
+  }
+  if (!force && reminder.lastPushed === dateText) {
+    stats.skipped += 1
+    return false
+  }
+  if (!reminderLib.isTriggerOn(reminder, dateText)) {
+    stats.skipped += 1
+    return false
+  }
   return true
 }
 
@@ -175,7 +198,20 @@ exports.main = async event => {
   const dateText = beijingDateText()
   const minutes = beijingMinutes()
   const startedAt = Date.now()
-  const stats = { date: dateText, minutes, forced: force, scanned: 0, pushed: 0, skipped: 0, failed: 0, noQuota: 0, candidates: 0, backfilled: 0, scanMs: 0, message: '' }
+  const stats = {
+    date: dateText,
+    minutes,
+    forced: force,
+    scanned: 0,
+    pushed: 0,
+    skipped: 0,
+    failed: 0,
+    noQuota: 0,
+    candidates: 0,
+    backfilled: 0,
+    scanMs: 0,
+    message: ''
+  }
 
   if (!TEMPLATE_ID) {
     stats.message = '未配置订阅消息模板 ID，已跳过推送'
@@ -194,9 +230,7 @@ exports.main = async event => {
   const seen = new Set()
   let skip = 0
   while (true) {
-    const result = await db.collection('reminders')
-      .where(scanCondition)
-      .skip(skip).limit(PAGE_SIZE).get()
+    const result = await db.collection('reminders').where(scanCondition).skip(skip).limit(PAGE_SIZE).get()
     if (!result.data.length) break
 
     for (const document of result.data) {
@@ -208,10 +242,15 @@ exports.main = async event => {
       // 先自愈一次，别让它天天占着扫描名额。
       if (!force && reminder.nextTriggerDate && reminder.nextTriggerDate < dateText) {
         const next = reminderLib.nextTrigger(reminder, dateText) || NO_NEXT_TRIGGER
-        await db.collection('reminders').doc(document._id)
+        await db
+          .collection('reminders')
+          .doc(document._id)
           .update({ data: { nextTriggerDate: next } })
           .catch(error => console.error('修正下次触发日失败', document._id, error))
-        if (next > dateText) { stats.skipped += 1; continue }
+        if (next > dateText) {
+          stats.skipped += 1
+          continue
+        }
       }
 
       if (isCandidate(reminder, dateText, minutes, force, stats)) candidates.push(reminder)
@@ -223,17 +262,24 @@ exports.main = async event => {
 
   // ② 兜底：升级前创建的提醒没有 nextTriggerDate 字段，索引查不到。
   //    扫一轮顺手补上，之后它们就走 ① 了。正常情况下这一批第一次跑完就空了。
-  const legacy = await db.collection('reminders')
+  const legacy = await db
+    .collection('reminders')
     .where({ enabled: true, nextTriggerDate: _.exists(false) })
-    .limit(PAGE_SIZE).get()
-    .catch(error => { console.error('查询缺 nextTriggerDate 的提醒失败', error); return { data: [] } })
+    .limit(PAGE_SIZE)
+    .get()
+    .catch(error => {
+      console.error('查询缺 nextTriggerDate 的提醒失败', error)
+      return { data: [] }
+    })
   for (const document of legacy.data) {
     if (seen.has(document._id)) continue
     stats.scanned += 1
     stats.backfilled += 1
     const reminder = { ...document }
     const next = reminderLib.nextTrigger(reminder, dateText) || NO_NEXT_TRIGGER
-    await db.collection('reminders').doc(document._id)
+    await db
+      .collection('reminders')
+      .doc(document._id)
       .update({ data: { nextTriggerDate: next } })
       .catch(error => console.error('补写下次触发日失败', document._id, error))
     if (isCandidate(reminder, dateText, minutes, force, stats)) candidates.push(reminder)
@@ -246,7 +292,10 @@ exports.main = async event => {
   const ready = []
   for (const reminder of candidates) {
     const entry = await readQuota(reminder._openid, quotaCache)
-    if (CHECK_QUOTA && entry.quota <= 0) { stats.noQuota += 1; continue }
+    if (CHECK_QUOTA && entry.quota <= 0) {
+      stats.noQuota += 1
+      continue
+    }
     ready.push({ reminder, entry })
   }
 

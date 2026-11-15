@@ -1,7 +1,9 @@
 {
-    "desc": "关于本文件的更多信息，请参考文档 https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html",
-    "rules": [{
-    "action": "allow",
-    "page": "*"
-    }]
+  "desc": "只让微信索引内容页。记录、我的、各类表单是个人数据，索引出去别人点开是空的，没必要占搜索结果",
+  "rules": [
+    { "action": "allow", "page": "pages/index/index" },
+    { "action": "allow", "page": "pages/dishes/dishes" },
+    { "action": "allow", "page": "pages/report/report" },
+    { "action": "disallow", "page": "*" }
+  ]
 }

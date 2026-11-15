@@ -459,7 +459,7 @@ function describe(reminder, fromDate, nowText) {
     days,
     triggerText: trigger ? relativeText(days) : '已结束',
     dateText: trigger === start ? '今天' : trigger,
-    statusText: expired ? '已过期' : (active ? (trigger === start ? '今天' : trigger) : '已结束'),
+    statusText: expired ? '已过期' : active ? (trigger === start ? '今天' : trigger) : '已结束',
     eventLabel: occurrence ? (reminder.calendar === 'lunar' ? eventText(reminder) : occurrence) : '',
     calendarText: calendarLabel(reminder.calendar),
     repeatText: repeatText(reminder),

@@ -1,17 +1,17 @@
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
 }
-.page-scroll {
-  flex: 1;
-  overflow: hidden;
-}
 .intro {
   margin: 8rpx 0 28rpx;
 }
 .eyebrow {
-  color: #e85d3f;
+  color: var(--c-brand);
   font-size: 21rpx;
   font-weight: 800;
   letter-spacing: 4rpx;
@@ -63,16 +63,16 @@ page {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 21rpx;
 }
 .place-nav {
   flex: none;
   margin-left: 16rpx;
   padding: 8rpx 20rpx;
-  background: #fff0e9;
+  background: var(--c-brand-soft);
   border-radius: 999rpx;
-  color: #b94d35;
+  color: var(--c-brand-dark);
   font-size: 22rpx;
   font-weight: 600;
 }
@@ -97,7 +97,7 @@ page {
 }
 .stat-label {
   margin-top: 4rpx;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 20rpx;
 }
 .empty {
@@ -116,7 +116,7 @@ page {
 }
 .empty-desc {
   margin-top: 12rpx;
-  color: #a09c93;
+  color: var(--c-text-5);
   font-size: 23rpx;
   line-height: 1.6;
 }
