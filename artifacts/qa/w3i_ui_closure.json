@@ -1,0 +1,51 @@
+{
+  "root": ".",
+  "scanScope": "packOptions.ignore 之外的工程文件",
+  "stats": {
+    "json": 31,
+    "wxml": 25,
+    "wxss": 27,
+    "js": 51,
+    "componentsResolved": 23
+  },
+  "componentsVisited": [
+    "components/navigation-bar/navigation-bar.json",
+    "components/spike-vant/vendor/card/index.json",
+    "components/spike-vant/vendor/checkbox/index.json",
+    "components/spike-vant/vendor/icon/index.json",
+    "components/spike-vant/vendor/info/index.json",
+    "components/spike-vant/vendor/stepper/index.json",
+    "components/spike-vant/vendor/tag/index.json",
+    "custom-tab-bar/index.json",
+    "pages/about/about.json",
+    "pages/checkin-form/checkin-form.json",
+    "pages/checkins/checkins.json",
+    "pages/dish-detail/dish-detail.json",
+    "pages/dish-form/dish-form.json",
+    "pages/dishes/dishes.json",
+    "pages/feedback/feedback.json",
+    "pages/index/index.json",
+    "pages/places/places.json",
+    "pages/profile/profile.json",
+    "pages/record-form/record-form.json",
+    "pages/records/records.json",
+    "pages/reminder-form/reminder-form.json",
+    "pages/reminders/reminders.json",
+    "pages/report/report.json",
+    "pages/spike-vant/index.json"
+  ],
+  "errorCount": 1,
+  "warningCount": 7,
+  "errors": [
+    "UNDECLARED_TAG pages/profile/profile.wxml <reward>"
+  ],
+  "warnings": [
+    "HTML_TAG pages/checkins/checkins.wxml <br>",
+    "HTML_TAG pages/dishes/dishes.wxml <br>",
+    "HTML_TAG pages/dishes/dishes.wxml <br>",
+    "HTML_TAG pages/records/records.wxml <br>",
+    "HTML_TAG pages/records/records.wxml <br>",
+    "HTML_TAG pages/reminders/reminders.wxml <br>",
+    "HTML_TAG pages/report/report.wxml <br>"
+  ]
+}

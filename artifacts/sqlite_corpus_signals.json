@@ -1,0 +1,107 @@
+{
+  "totalRecipes": 10000,
+  "totalIngredients": 96908,
+  "totalSteps": 66609,
+  "distinctStepTexts": 3427,
+  "vagueAmountCount": 81441,
+  "vagueAmountRatio": 0.8404,
+  "stepsPerRecipe": {
+    "6": 3391,
+    "7": 6609
+  },
+  "ingredientsPerRecipe": {
+    "9": 3092,
+    "10": 6908
+  },
+  "cuisines": {
+    "家常菜": 1823,
+    "川菜": 1435,
+    "湘菜": 1214,
+    "粤菜": 1153,
+    "鲁菜": 993,
+    "苏菜": 875,
+    "浙菜": 857,
+    "徽菜": 844,
+    "闽菜": 806
+  },
+  "descriptionBoilerplateCounts": {
+    "是一道经典的": 3336,
+    "是深受欢迎的": 3262,
+    "是一道.{0,8}的家常菜": 580
+  },
+  "alcoholKeywordRecipes": 527,
+  "alcoholStepMentionRecipes": 5299,
+  "overnightStepRecipes": 785,
+  "stepImageStats": {
+    "totalSteps": 66609,
+    "picsumPlaceholders": 66609,
+    "otherUrls": 0,
+    "missing": 0
+  },
+  "repeatedStepTextsTop": [
+    {
+      "text": "大火收汁，出锅装盘即可。",
+      "recipeCount": 935
+    },
+    {
+      "text": "热锅倒油，油温五成热时下葱姜蒜爆香。",
+      "recipeCount": 935
+    },
+    {
+      "text": "冷藏10分钟后食用更入味。",
+      "recipeCount": 915
+    },
+    {
+      "text": "将料汁倒入碗中，戴手套抓拌均匀。",
+      "recipeCount": 915
+    },
+    {
+      "text": "淋香油，撒白芝麻和香菜。",
+      "recipeCount": 915
+    },
+    {
+      "text": "取出稍晾装盘。",
+      "recipeCount": 887
+    },
+    {
+      "text": "取出翻面刷一层腌料汁，再烤15分钟至表面焦香。",
+      "recipeCount": 887
+    },
+    {
+      "text": "烤箱200度预热10分钟，烤盘铺锡纸刷油。",
+      "recipeCount": 887
+    },
+    {
+      "text": "出锅前撒葱花或香菜提鲜。",
+      "recipeCount": 845
+    },
+    {
+      "text": "大火烧开后撇净浮沫，转小火慢炖。",
+      "recipeCount": 845
+    }
+  ],
+  "qualityReport": {
+    "available": true,
+    "auditedAt": "2026-07-28T16:11:50.440Z",
+    "totalRecipes": 10000,
+    "totalIssues": 10769,
+    "recipesWithIssues": 10000,
+    "imageNote": "⚠️ 10000 道菜使用 picsum.photos 随机占位图，与菜名不匹配，属于已知全局问题，将在图片策略中统一处理",
+    "summary": {
+      "duplicateName": 0,
+      "emptyField": 0,
+      "missingSteps": 0,
+      "stepOrderError": 0,
+      "duplicateIngredient": 0,
+      "abnormalAmount": 0,
+      "abnormalTime": 0,
+      "abnormalDifficulty": 0,
+      "overlongField": 0,
+      "htmlContent": 0,
+      "unbelievableNutrition": 0,
+      "abnormalCount": 769,
+      "placeholderImage": 10000,
+      "missingImage": 0
+    }
+  }
+}

@@ -49,6 +49,18 @@
       {
         "type": "file",
         "value": ".prettierignore"
+      },
+      {
+        "type": "file",
+        "value": "AGENT.md"
+      },
+      {
+        "type": "folder",
+        "value": "scripts"
+      },
+      {
+        "type": "folder",
+        "value": "artifacts"
       }
     ],
     "include": []

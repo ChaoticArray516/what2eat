@@ -1,4 +1,54 @@
-# 偏食记（WhatToEat）
+# 今天吃什么（what2eat）
+
+> 开发中｜一款帮助用户决定「今天吃什么」并合并买菜清单的微信小程序。基于原生小程序、Skyline 与微信云开发，围绕单餐决策、7 天菜单和轻量道具权益构建。
+
+本项目基于 [EchoHeim/WhatToEat](https://github.com/EchoHeim/WhatToEat)（MIT）二次开发，采用原生 JavaScript、WXML、WXSS、Skyline 和微信云开发，不依赖自建服务器。
+
+## 目标功能
+
+- 单餐随机决策与耗时、口味、人数筛选
+- 多菜食材自动合并及超市分区采购清单
+- 食材人数换算、家里已有标记和纯文本复制
+- 7 天午晚餐不重样菜单
+- 激励视频与 0.99 元道具权益
+- 历史记录、收藏和跨设备同步
+
+## 当前开发状态
+
+- 已建立独立工程基线与本地验证流程
+- HowToCook 375 道菜谱解析通过，包含 91 个回归测试
+- vant × Skyline 仅完成静态 spike，真实编译与兼容性仍待验证
+- 核心页面、云开发数据导入、虚拟支付和广告尚未完成
+- 尚未提审或发布
+
+## 仓库结构
+
+```text
+app.json / project.config.json   小程序入口与工程配置
+pages/                           页面与隔离 UI spike
+components/                      原生组件及最小 vant 验证副本
+utils/                           原骨架业务与推荐逻辑
+cloudfunctions/                  微信云函数
+scripts/etl/                     可重复菜谱 ETL 与回归测试
+scripts/qa/                      独立验证脚本
+artifacts/                       ETL 数据与验证产物
+docs/                            原骨架技术文档
+AGENT.md                         开发智能体工程规则
+```
+
+## 数据来源
+
+- [Anduin2017/HowToCook](https://github.com/Anduin2017/HowToCook)：Unlicense
+- [recipe-miniprogram](https://github.com/wenxuanzhang1209-cyber/recipe-miniprogram)：MIT，仅提取 SQLite 菜谱数据
+- 菜品图片不沿用第三方占位图或来源不明图片
+
+## 合规边界
+
+生产版本不接入前台 AI 对话或生成能力，推荐逻辑采用本地规则；不使用 `web-view`、手机号快速验证、外部视频导流或插屏广告。菜谱及第三方依赖均保留来源与许可证记录。
+
+---
+
+## 上游项目：偏食记（WhatToEat）
 
 一个帮你决定「这一顿吃什么」的微信小程序。
 

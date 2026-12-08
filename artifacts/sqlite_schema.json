@@ -1,0 +1,929 @@
+{
+  "integrityCheck": "ok",
+  "tables": [
+    {
+      "name": "browse_history",
+      "rowCount": 2,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "recipe_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "viewed_at",
+          "type": "DATETIME",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "browse_history_user_id_recipe_id",
+          "unique": true,
+          "columns": [
+            "user_id",
+            "recipe_id"
+          ]
+        },
+        {
+          "name": "browse_history_user_id_viewed_at",
+          "unique": false,
+          "columns": [
+            "user_id",
+            "viewed_at"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "categories",
+      "rowCount": 36,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(30)",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "parent_id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": "NULL",
+          "primaryKey": false
+        },
+        {
+          "name": "type",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "icon",
+          "type": "VARCHAR(200)",
+          "notNull": false,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "sort_order",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "categories_parent_id",
+          "unique": false,
+          "columns": [
+            "parent_id"
+          ]
+        },
+        {
+          "name": "categories_type",
+          "unique": false,
+          "columns": [
+            "type"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "favorites",
+      "rowCount": 8,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "recipe_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "favorites_recipe_id",
+          "unique": false,
+          "columns": [
+            "recipe_id"
+          ]
+        },
+        {
+          "name": "favorites_user_id_recipe_id",
+          "unique": true,
+          "columns": [
+            "user_id",
+            "recipe_id"
+          ]
+        },
+        {
+          "name": "sqlite_autoindex_favorites_1",
+          "unique": true,
+          "columns": [
+            "user_id",
+            "recipe_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ingredients",
+      "rowCount": 135,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(50)",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(30)",
+          "notNull": false,
+          "default": "'其他'",
+          "primaryKey": false
+        },
+        {
+          "name": "unit",
+          "type": "VARCHAR(10)",
+          "notNull": false,
+          "default": "'克'",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ingredients_name",
+          "unique": false,
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "ingredients_category",
+          "unique": false,
+          "columns": [
+            "category"
+          ]
+        },
+        {
+          "name": "sqlite_autoindex_ingredients_1",
+          "unique": true,
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nutritional_info",
+      "rowCount": 10000,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "recipe_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "protein",
+          "type": "DECIMAL(6,1)",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "fat",
+          "type": "DECIMAL(6,1)",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "carbs",
+          "type": "DECIMAL(6,1)",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "fiber",
+          "type": "DECIMAL(6,1)",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "sodium",
+          "type": "DECIMAL(8,1)",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "calories",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "sqlite_autoindex_nutritional_info_1",
+          "unique": true,
+          "columns": [
+            "recipe_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recipe_categories",
+      "rowCount": 40000,
+      "columns": [
+        {
+          "name": "recipe_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "category_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "sqlite_autoindex_recipe_categories_1",
+          "unique": true,
+          "columns": [
+            "recipe_id",
+            "category_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recipe_ingredients",
+      "rowCount": 96908,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "recipe_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "ingredient_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "amount",
+          "type": "VARCHAR(30)",
+          "notNull": false,
+          "default": "'适量'",
+          "primaryKey": false
+        },
+        {
+          "name": "unit",
+          "type": "VARCHAR(10)",
+          "notNull": false,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "is_main",
+          "type": "TINYINT(1)",
+          "notNull": false,
+          "default": "1",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "recipe_ingredients_ingredient_id",
+          "unique": false,
+          "columns": [
+            "ingredient_id"
+          ]
+        },
+        {
+          "name": "recipe_ingredients_recipe_id",
+          "unique": false,
+          "columns": [
+            "recipe_id"
+          ]
+        },
+        {
+          "name": "sqlite_autoindex_recipe_ingredients_1",
+          "unique": true,
+          "columns": [
+            "recipe_id",
+            "ingredient_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recipe_steps",
+      "rowCount": 66609,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "recipe_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "step_number",
+          "type": "TINYINT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "image_url",
+          "type": "VARCHAR(500)",
+          "notNull": false,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "duration",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "recipe_steps_recipe_id_step_number",
+          "unique": false,
+          "columns": [
+            "recipe_id",
+            "step_number"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recipe_tags",
+      "rowCount": 29971,
+      "columns": [
+        {
+          "name": "recipe_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "tag_id",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "sqlite_autoindex_recipe_tags_1",
+          "unique": true,
+          "columns": [
+            "recipe_id",
+            "tag_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recipes",
+      "rowCount": 10000,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "cover_image",
+          "type": "VARCHAR(500)",
+          "notNull": false,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "cuisine_type",
+          "type": "VARCHAR(20)",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "taste",
+          "type": "VARCHAR(20)",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "cooking_method",
+          "type": "VARCHAR(20)",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "difficulty",
+          "type": "TINYINT",
+          "notNull": true,
+          "default": "2",
+          "primaryKey": false
+        },
+        {
+          "name": "prep_time",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": "10",
+          "primaryKey": false
+        },
+        {
+          "name": "cook_time",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": "20",
+          "primaryKey": false
+        },
+        {
+          "name": "servings",
+          "type": "TINYINT",
+          "notNull": false,
+          "default": "2",
+          "primaryKey": false
+        },
+        {
+          "name": "calories",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "tips",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "video_url",
+          "type": "VARCHAR(500)",
+          "notNull": false,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "view_count",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "favorite_count",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "recipes_name",
+          "unique": false,
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "recipes_favorite_count",
+          "unique": false,
+          "columns": [
+            "favorite_count"
+          ]
+        },
+        {
+          "name": "recipes_view_count",
+          "unique": false,
+          "columns": [
+            "view_count"
+          ]
+        },
+        {
+          "name": "recipes_difficulty",
+          "unique": false,
+          "columns": [
+            "difficulty"
+          ]
+        },
+        {
+          "name": "recipes_cooking_method",
+          "unique": false,
+          "columns": [
+            "cooking_method"
+          ]
+        },
+        {
+          "name": "recipes_taste",
+          "unique": false,
+          "columns": [
+            "taste"
+          ]
+        },
+        {
+          "name": "recipes_cuisine_type",
+          "unique": false,
+          "columns": [
+            "cuisine_type"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "rowCount": 25,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(30)",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR(20)",
+          "notNull": false,
+          "default": "'general'",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "tags_name_type",
+          "unique": true,
+          "columns": [
+            "name",
+            "type"
+          ]
+        },
+        {
+          "name": "tags_type",
+          "unique": false,
+          "columns": [
+            "type"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "rowCount": 12,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "openid",
+          "type": "VARCHAR(64)",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "unionid",
+          "type": "VARCHAR(64)",
+          "notNull": false,
+          "default": "NULL",
+          "primaryKey": false
+        },
+        {
+          "name": "nickname",
+          "type": "VARCHAR(50)",
+          "notNull": false,
+          "default": "'美食爱好者'",
+          "primaryKey": false
+        },
+        {
+          "name": "avatar",
+          "type": "VARCHAR(500)",
+          "notNull": false,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "notNull": false,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "preferences",
+          "type": "JSON",
+          "notNull": false,
+          "default": "'{}'",
+          "primaryKey": false
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "notNull": false,
+          "default": "1",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "users_unionid",
+          "unique": false,
+          "columns": [
+            "unionid"
+          ]
+        },
+        {
+          "name": "users_openid",
+          "unique": false,
+          "columns": [
+            "openid"
+          ]
+        },
+        {
+          "name": "sqlite_autoindex_users_1",
+          "unique": true,
+          "columns": [
+            "openid"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+<navigation-bar title="vant × Skyline" color="#292824" background="#F7F4ED"></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-pad spike-page">
+    <view class="spike-head">
+      <view class="spike-kicker">DEV-0-08 · 隔离 SPIKE</view>
+      <view class="spike-title">vant-weapp 1.11.8 × Skyline</view>
+      <view class="spike-note">
+        只集成 card / stepper / checkbox 三个组件。当前仅有静态验证：本机没有微信开发者工具，未编译、未渲染，需人工在模拟器复核。
+      </view>
+    </view>
+
+    <view class="spike-section">
+      <view class="spike-label">1 · van-card（无缩略图降级）</view>
+      <van-card
+        tag="家常菜"
+        title="番茄炒蛋"
+        desc="15 分钟 · 难度 1 · 2 人份"
+        price="12.50"
+        centered
+      >
+        <view slot="footer" class="card-footer">
+          <text class="card-footer-text">份数</text>
+          <van-stepper
+            value="{{servings}}"
+            min="{{1}}"
+            max="{{6}}"
+            integer
+            button-size="44"
+            bind:change="onServingsChange"
+          />
+        </view>
+      </van-card>
+    </view>
+
+    <view class="spike-section">
+      <view class="spike-label">2 · van-stepper（独立使用）</view>
+      <view class="spike-row">
+        <view class="spike-readout">
+          <text class="spike-readout-num">{{servings}}</text>
+          <text class="spike-readout-unit">人份</text>
+        </view>
+        <van-stepper
+          value="{{servings}}"
+          min="{{1}}"
+          max="{{6}}"
+          integer
+          button-size="44"
+          bind:change="onServingsChange"
+        />
+      </view>
+      <view class="spike-hint">change 事件回传数字；卡片内步进器与本节共用同一份 servings 状态。</view>
+    </view>
+
+    <view class="spike-section">
+      <view class="spike-label">3 · van-checkbox（勾选状态）</view>
+      <view class="check-list">
+        <view class="check-row" wx:for="{{ingredients}}" wx:key="name">
+          <van-checkbox value="{{item.checked}}" data-name="{{item.name}}" bind:change="onIngredientChange">
+            {{item.name}}
+          </van-checkbox>
+          <text class="check-state">{{item.checked ? '已买' : '未买'}}</text>
+        </view>
+      </view>
+      <view class="spike-hint">已勾选：{{checkedSummary}}</view>
+    </view>
+
+    <view class="spike-section">
+      <view class="spike-label">4 · 事件回执</view>
+      <view class="log-box">
+        <view class="log-line">lastEvent → {{lastEvent}}</view>
+        <view class="log-line" wx:for="{{eventLog}}" wx:key="*this">{{item}}</view>
+        <view class="log-empty" wx:if="{{!eventLog.length}}">尚无事件</view>
+      </view>
+    </view>
+
+    <view class="spike-section">
+      <view class="spike-label">5 · 人工验收观察点（静态预判，非结论）</view>
+      <view class="risk-list">
+        <view class="risk-item">图标字体：Skyline 的 @font-face 只支持 ttf，vant 用 woff2/woff 且从远程 CDN 加载；checkbox 的对勾可能不显示。</view>
+        <view class="risk-item">stepper 布局：加减按钮与输入框是 inline-block，Skyline 不支持；符号还依赖 currentColor，Skyline 也不支持，可能竖排且看不见 +/−。</view>
+        <view class="risk-item">checkbox 尺寸：图标使用 1em / 0.8em，Skyline 不支持 em，勾选框可能塌陷。</view>
+        <view class="risk-item">card 价格：价格与数量用 inline-block / float，且相邻 text 的 inline 布局在 Skyline 仍是「待发布」，可能换行或堆叠。</view>
+        <view class="risk-item">card 空槽：无图时依赖 :empty 隐藏 88px 缩略图槽，:empty 需微信 8.0.49+。</view>
+        <view class="risk-item">选择器：icon 组件用了 :host，不在 Skyline 的选择器支持列表里；触控已把 button-size 设为 44。</view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

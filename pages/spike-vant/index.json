@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "van-card": "/components/spike-vant/vendor/card/index",
+    "van-stepper": "/components/spike-vant/vendor/stepper/index",
+    "van-checkbox": "/components/spike-vant/vendor/checkbox/index"
+  }
+}

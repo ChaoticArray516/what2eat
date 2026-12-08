@@ -1,0 +1,166 @@
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  /* 只在本页覆盖 vant 变量，验证「用设计 token 接管组件皮肤」这条路径。
+     取值全部复用 app.wxss 的既有色板，不新增视觉语言。 */
+  --card-background-color: var(--c-surface);
+  --card-text-color: var(--c-text);
+  --card-desc-color: var(--c-text-3);
+  --card-price-color: var(--c-brand);
+  --tag-danger-color: var(--c-brand);
+  --checkbox-checked-icon-color: #2e9e5b;
+  --stepper-background-color: var(--c-fill);
+  --stepper-border-radius: 8rpx;
+}
+
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
+
+.spike-page {
+  padding-bottom: 80rpx;
+}
+
+.spike-head {
+  padding: 24rpx 0 12rpx;
+}
+
+.spike-kicker {
+  color: var(--c-brand);
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.spike-title {
+  margin-top: 10rpx;
+  color: var(--c-text);
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.spike-note {
+  margin-top: 14rpx;
+  color: var(--c-text-3);
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+
+.spike-section {
+  margin-top: 28rpx;
+  padding: 26rpx 24rpx;
+  background: var(--c-surface);
+  border-radius: 24rpx;
+}
+
+.spike-label {
+  margin-bottom: 20rpx;
+  color: var(--c-text-2);
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.spike-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.spike-readout {
+  display: flex;
+  align-items: baseline;
+}
+
+.spike-readout-num {
+  color: var(--c-brand);
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.spike-readout-unit {
+  margin-left: 8rpx;
+  color: var(--c-text-4);
+  font-size: 24rpx;
+}
+
+.spike-hint {
+  margin-top: 16rpx;
+  color: var(--c-text-4);
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.card-footer-text {
+  margin-right: 14rpx;
+  color: var(--c-text-4);
+  font-size: 24rpx;
+}
+
+.check-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--c-line);
+}
+
+.check-state {
+  color: var(--c-text-4);
+  font-size: 23rpx;
+}
+
+.log-box {
+  padding: 20rpx;
+  background: var(--c-fill-2);
+  border-radius: 16rpx;
+}
+
+.log-line {
+  color: var(--c-text-2);
+  font-size: 23rpx;
+  line-height: 1.8;
+  word-break: break-all;
+}
+
+.log-empty {
+  color: var(--c-text-5);
+  font-size: 23rpx;
+}
+
+.risk-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.risk-item {
+  position: relative;
+  padding-left: 24rpx;
+  margin-bottom: 10rpx;
+  color: var(--c-text-3);
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.risk-item::before {
+  position: absolute;
+  top: 0;
+  left: 4rpx;
+  color: var(--c-brand);
+  content: '·';
+}

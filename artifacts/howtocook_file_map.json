@@ -1,0 +1,2252 @@
+[
+  {
+    "inputPath": "dishes/aquatic/咖喱炒蟹.md",
+    "outputId": "htc_909c1a791bbe",
+    "name": "咖喱炒蟹",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/响油鳝丝.md",
+    "outputId": "htc_6d678fb93fb1",
+    "name": "响油鳝丝",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/小龙虾/小龙虾.md",
+    "outputId": "htc_cf6d16056b4c",
+    "name": "小龙虾",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/干煎阿根廷红虾/干煎阿根廷红虾.md",
+    "outputId": "htc_bb0c28569d95",
+    "name": "干煎阿根廷红虾",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/微波葱姜黑鳕鱼.md",
+    "outputId": "htc_3dffe4e4b0ef",
+    "name": "微波葱姜黑鳕鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/水煮鱼.md",
+    "outputId": "htc_2fcb0b963153",
+    "name": "水煮鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/油焖大虾/油焖大虾.md",
+    "outputId": "htc_4166f6392f4b",
+    "name": "油焖大虾",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/混合烤鱼/烤鱼.md",
+    "outputId": "htc_f2a21e0892e3",
+    "name": "烤鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/清蒸生蚝.md",
+    "outputId": "htc_526e9afbbfde",
+    "name": "清蒸生蚝",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md",
+    "outputId": "htc_3917dc84c1ac",
+    "name": "清蒸鲈鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/白灼虾/白灼虾.md",
+    "outputId": "htc_3c51d68b6ec2",
+    "name": "白灼虾",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/糖醋鲤鱼/糖醋鲤鱼.md",
+    "outputId": "htc_c5c83d370e37",
+    "name": "糖醋鲤鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/红烧鱼.md",
+    "outputId": "htc_8a0d8924df7b",
+    "name": "红烧鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/红烧鱼头.md",
+    "outputId": "htc_19af89994341",
+    "name": "红烧鱼头",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/红烧鲤鱼.md",
+    "outputId": "htc_3fa794311eb6",
+    "name": "红烧鲤鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/肉蟹煲.md",
+    "outputId": "htc_d6baf5871e54",
+    "name": "肉蟹煲",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/芥末黄油罗氏虾/芥末黄油罗氏虾.md",
+    "outputId": "htc_2ac14644632e",
+    "name": "芥末黄油罗氏虾",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/葱油桂鱼/葱油桂鱼.md",
+    "outputId": "htc_75592f15e63a",
+    "name": "葱油桂鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/葱烧海参/葱烧海参.md",
+    "outputId": "htc_ec32bccfc22e",
+    "name": "葱烧海参",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/蒜蓉虾/蒜蓉虾.md",
+    "outputId": "htc_d19c4f3faec9",
+    "name": "蒜蓉虾",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/蒜香黄油虾/蒜香黄油虾.md",
+    "outputId": "htc_9849ab75daa9",
+    "name": "蒜香黄油虾",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/蛏抱蛋/蛏抱蛋.md",
+    "outputId": "htc_d7b25c670207",
+    "name": "蛏抱蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/酱炖蟹.md",
+    "outputId": "htc_69237b3baf8d",
+    "name": "酱炖蟹",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/阳朔啤酒鱼/阳朔啤酒鱼.md",
+    "outputId": "htc_3f39cb9726ac",
+    "name": "阳朔啤酒鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/香煎翘嘴鱼/香煎翘嘴鱼.md",
+    "outputId": "htc_6389a2fa97db",
+    "name": "香煎翘嘴鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/鲤鱼炖白菜/鲤鱼炖白菜.md",
+    "outputId": "htc_7fcb527f362a",
+    "name": "鲤鱼炖白菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/鳊鱼炖豆腐/鳊鱼炖豆腐.md",
+    "outputId": "htc_6d14e4e180d7",
+    "name": "鳊鱼炖豆腐",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/aquatic/黄油煎虾/黄油煎虾.md",
+    "outputId": "htc_9a42b5961506",
+    "name": "黄油煎虾",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/吐司果酱.md",
+    "outputId": "htc_f04849c907df",
+    "name": "吐司果酱",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/太阳蛋.md",
+    "outputId": "htc_99d00fcdc285",
+    "name": "太阳蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/完美水煮蛋.md",
+    "outputId": "htc_bac18aa0217b",
+    "name": "完美水煮蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/微波炉荷包蛋.md",
+    "outputId": "htc_bf2546ff99cf",
+    "name": "微波炉荷包蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/微波炉蒸蛋.md",
+    "outputId": "htc_020bc77e4da8",
+    "name": "微波炉蒸蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/微波炉蛋糕.md",
+    "outputId": "htc_82bfc69c0075",
+    "name": "微波炉蛋糕",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/意式香肠北非蛋.md",
+    "outputId": "htc_b05d0f61fd1a",
+    "name": "意式香肠北非蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/手抓饼.md",
+    "outputId": "htc_fa52ab5cbb5e",
+    "name": "手抓饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/桂圆红枣粥.md",
+    "outputId": "htc_d09cf20ddf2b",
+    "name": "桂圆红枣粥",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/水煮玉米.md",
+    "outputId": "htc_f939f1dad3bc",
+    "name": "水煮玉米",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/温泉蛋/温泉蛋.md",
+    "outputId": "htc_6370b72f37a3",
+    "name": "温泉蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/溏心蛋.md",
+    "outputId": "htc_d044fdc9f54e",
+    "name": "溏心蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/煎饺.md",
+    "outputId": "htc_6957d64c17f8",
+    "name": "煎饺",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/燕麦鸡蛋饼.md",
+    "outputId": "htc_82c5beb111b9",
+    "name": "燕麦鸡蛋饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/牛奶燕麦.md",
+    "outputId": "htc_f0ee619a1ec2",
+    "name": "牛奶燕麦",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/空气炸锅面包片.md",
+    "outputId": "htc_b5cf062e9ce0",
+    "name": "空气炸锅面包片",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/美式炒蛋.md",
+    "outputId": "htc_0b0c3d457208",
+    "name": "美式炒蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/苏格兰蛋/苏格兰蛋.md",
+    "outputId": "htc_28690a6b7378",
+    "name": "苏格兰蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/茶叶蛋.md",
+    "outputId": "htc_bff75c373881",
+    "name": "茶叶蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/蒸水蛋.md",
+    "outputId": "htc_f9908f3e8f41",
+    "name": "蒸水蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/蒸花卷.md",
+    "outputId": "htc_c0a15c42f41e",
+    "name": "蒸花卷",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/蛋煎糍粑.md",
+    "outputId": "htc_239410cfc2c6",
+    "name": "蛋煎糍粑",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/金枪鱼酱三明治.md",
+    "outputId": "htc_5b51dc7ebf7a",
+    "name": "金枪鱼酱三明治",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/韩国麻药鸡蛋.md",
+    "outputId": "htc_13d63f896d39",
+    "name": "韩国麻药鸡蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/breakfast/鸡蛋三明治.md",
+    "outputId": "htc_2e0045d7a0ad",
+    "name": "鸡蛋三明治",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/山西炒西红柿酱.md",
+    "outputId": "htc_8167278f4eba",
+    "name": "山西炒西红柿酱",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/油泼辣子/油泼辣子.md",
+    "outputId": "htc_e533797f938a",
+    "name": "油泼辣子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/油酥.md",
+    "outputId": "htc_71e85dbb4788",
+    "name": "油酥",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/炸串酱料.md",
+    "outputId": "htc_3c892e3c9a8e",
+    "name": "炸串酱料",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/简易版炒糖色.md",
+    "outputId": "htc_d7854057ea59",
+    "name": "简易版炒糖色",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/糖醋汁.md",
+    "outputId": "htc_91715604b6a8",
+    "name": "糖醋汁",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/草莓酱/草莓酱.md",
+    "outputId": "htc_0ada067ef006",
+    "name": "草莓酱",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/葱油.md",
+    "outputId": "htc_f9f1af8fd6d5",
+    "name": "葱油",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/蒜香酱油.md",
+    "outputId": "htc_531caddc5429",
+    "name": "蒜香酱油",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/condiment/蔗糖糖浆/蔗糖糖浆.md",
+    "outputId": "htc_0407d886d5b5",
+    "name": "蔗糖糖浆",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/反沙芋头/反沙芋头.md",
+    "outputId": "htc_d5ec8ae8af6f",
+    "name": "反沙芋头",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/咖啡椰奶冻/咖啡椰奶冻.md",
+    "outputId": "htc_84598879271a",
+    "name": "咖啡椰奶冻",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/奥利奥冰淇淋/奥利奥冰淇淋.md",
+    "outputId": "htc_de0f835a748e",
+    "name": "奥利奥冰淇淋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/戚风蛋糕/戚风蛋糕.md",
+    "outputId": "htc_79f8b63e6299",
+    "name": "戚风蛋糕",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/提拉米苏/提拉米苏.md",
+    "outputId": "htc_fcc5030d2418",
+    "name": "提拉米苏",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/无厨师机蜂蜜面包/无厨师机蜂蜜面包.md",
+    "outputId": "htc_0ea0e27bf43f",
+    "name": "无厨师机蜂蜜面包",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/炸鲜奶/炸鲜奶.md",
+    "outputId": "htc_466ccd4af912",
+    "name": "炸鲜奶",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/烤箱版巴斯克芝士蛋糕/烤箱版巴斯克芝士蛋糕.md",
+    "outputId": "htc_81ca96201973",
+    "name": "烤箱版巴斯克芝士蛋糕",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/烤蛋挞/烤蛋挞.md",
+    "outputId": "htc_d6062d999c98",
+    "name": "烤蛋挞",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/玛格丽特饼干/玛格丽特饼干.md",
+    "outputId": "htc_7de10c2138b5",
+    "name": "玛格丽特饼干",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/红柚蛋糕/红柚蛋糕.md",
+    "outputId": "htc_dc748c3b391e",
+    "name": "红柚蛋糕",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/胡萝卜甜糕.md",
+    "outputId": "htc_9438e64d3c8d",
+    "name": "胡萝卜甜糕",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/芋泥雪媚娘/芋泥雪媚娘.md",
+    "outputId": "htc_154935b0a191",
+    "name": "芋泥雪媚娘",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/英式司康/英式司康.md",
+    "outputId": "htc_105077135d20",
+    "name": "英式司康",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/草莓冰淇淋/草莓冰淇淋.md",
+    "outputId": "htc_a652658179ee",
+    "name": "草莓冰淇淋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/酸奶意式奶冻/酸奶意式奶冻.md",
+    "outputId": "htc_f7b9f399d506",
+    "name": "酸奶意式奶冻",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/雪花酥/雪花酥.md",
+    "outputId": "htc_ad94a4a534f9",
+    "name": "雪花酥",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/魔芋蛋糕/魔芋蛋糕.md",
+    "outputId": "htc_4a3b42b20957",
+    "name": "魔芋蛋糕",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/dessert/龟苓膏/龟苓膏.md",
+    "outputId": "htc_f231828ba2da",
+    "name": "龟苓膏",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/B52轰炸机.md",
+    "outputId": "htc_e61b8e8ed306",
+    "name": "B52轰炸机",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/Mojito莫吉托.md",
+    "outputId": "htc_02392a1588b3",
+    "name": "Mojito莫吉托",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/冬瓜茶.md",
+    "outputId": "htc_ba54c3ba37c0",
+    "name": "冬瓜茶",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/冰粉/冰粉.md",
+    "outputId": "htc_a73718a2a3d2",
+    "name": "冰粉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/印度奶茶.md",
+    "outputId": "htc_9c3c5877106b",
+    "name": "印度奶茶",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/可乐桶.md",
+    "outputId": "htc_6710f9710c3d",
+    "name": "可乐桶",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/奇异果菠菜特调/奇异果菠菜特调.md",
+    "outputId": "htc_e0632d3eff98",
+    "name": "奇异果菠菜特调",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/奶茶.md",
+    "outputId": "htc_74e70e50a074",
+    "name": "奶茶",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/杨枝甘露.md",
+    "outputId": "htc_3223f7ee9025",
+    "name": "杨枝甘露",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/柠檬水/柠檬水.md",
+    "outputId": "htc_fa257cf8fb7e",
+    "name": "柠檬水",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/泰国手标红茶/泰国手标红茶.md",
+    "outputId": "htc_2f99e9b1c174",
+    "name": "泰国手标红茶",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/海边落日/海边落日.md",
+    "outputId": "htc_c2b67069fc77",
+    "name": "海边落日",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/牛油果拉西.md",
+    "outputId": "htc_cc549330adc2",
+    "name": "牛油果拉西",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+    "outputId": "htc_d22f7700566c",
+    "name": "百香果橙子特调",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/砂糖椰子冰沙/砂糖椰子冰沙.md",
+    "outputId": "htc_d6f6e0d48103",
+    "name": "砂糖椰子冰沙",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/耙耙柑茶/耙耙柑茶.md",
+    "outputId": "htc_2a9d591366e4",
+    "name": "耙耙柑茶",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/菠萝咖啡特调/菠萝咖啡特调.md",
+    "outputId": "htc_242d84f6b510",
+    "name": "菠萝咖啡特调",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/酒酿醪糟/酒酿醪糟.md",
+    "outputId": "htc_b199a147959e",
+    "name": "酒酿醪糟",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/酸梅汤/酸梅汤.md",
+    "outputId": "htc_04458db39a86",
+    "name": "酸梅汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/酸梅汤（半成品加工）.md",
+    "outputId": "htc_c4a4fd452d41",
+    "name": "酸梅汤（半成品加工）",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/金汤力/金汤力.md",
+    "outputId": "htc_f7e094655afa",
+    "name": "金汤力",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/金菲士/金菲士.md",
+    "outputId": "htc_afc59a270520",
+    "name": "金菲士",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/drink/长岛冰茶.md",
+    "outputId": "htc_29bfc18dace1",
+    "name": "长岛冰茶",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/乡村啤酒鸭.md",
+    "outputId": "htc_fb1dfdfcdab4",
+    "name": "乡村啤酒鸭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/农家一碗香/农家一碗香.md",
+    "outputId": "htc_519a666f6f20",
+    "name": "农家一碗香",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/冬瓜桑拿鸡.md",
+    "outputId": "htc_bc7abfd1ebcb",
+    "name": "冬瓜桑拿鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/冬瓜酿肉/冬瓜酿肉.md",
+    "outputId": "htc_2aa39281e75c",
+    "name": "冬瓜酿肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/冷吃兔.md",
+    "outputId": "htc_c9e7aaacc7b5",
+    "name": "冷吃兔",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/凉拌鸡丝/凉拌鸡丝.md",
+    "outputId": "htc_7807ba14b447",
+    "name": "凉拌鸡丝",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/卤菜/卤菜.md",
+    "outputId": "htc_2fbe274de68f",
+    "name": "卤菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/口水鸡/口水鸡.md",
+    "outputId": "htc_96c78dcf19ff",
+    "name": "口水鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/可乐鸡翅.md",
+    "outputId": "htc_3beb39edeea1",
+    "name": "可乐鸡翅",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/台式卤肉饭/台式卤肉饭.md",
+    "outputId": "htc_0ff1cc4891d5",
+    "name": "台式卤肉饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/咕噜肉.md",
+    "outputId": "htc_2e65525db61d",
+    "name": "咕噜肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/咖喱肥牛/咖喱肥牛.md",
+    "outputId": "htc_de0015056341",
+    "name": "咖喱肥牛",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/商芝肉.md",
+    "outputId": "htc_f971ab39d7c7",
+    "name": "商芝肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/啤酒鸭/啤酒鸭.md",
+    "outputId": "htc_4569b89ce867",
+    "name": "啤酒鸭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/回锅肉/回锅肉.md",
+    "outputId": "htc_cfd9bb656e84",
+    "name": "回锅肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+    "outputId": "htc_981c0b612d36",
+    "name": "土豆炖排骨",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/奥尔良风味烤鸡腿/奥尔良风味烤鸡腿.md",
+    "outputId": "htc_44bcda6a7bc4",
+    "name": "奥尔良风味烤鸡腿",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/奶酪培根通心粉/奶酪培根通心粉.md",
+    "outputId": "htc_80867c3bdfd8",
+    "name": "奶酪培根通心粉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/姜炒鸡/姜炒鸡.md",
+    "outputId": "htc_c97359f90bf4",
+    "name": "姜炒鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/姜葱捞鸡/姜葱捞鸡.md",
+    "outputId": "htc_971589e17334",
+    "name": "姜葱捞鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/孜然牛肉.md",
+    "outputId": "htc_7e694885abb6",
+    "name": "孜然牛肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+    "outputId": "htc_ae4e525a8ff8",
+    "name": "宫保鸡丁",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/小炒肉.md",
+    "outputId": "htc_0411f667ac68",
+    "name": "小炒肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+    "outputId": "htc_9bfc79f00273",
+    "name": "小炒鸡肝",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/小炒黄牛肉/小炒黄牛肉.md",
+    "outputId": "htc_dcc957fc4292",
+    "name": "小炒黄牛肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/小米辣炒肉.md",
+    "outputId": "htc_04b6ef5d8008",
+    "name": "小米辣炒肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/小酥肉.md",
+    "outputId": "htc_9421be741fbd",
+    "name": "小酥肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/尖叫牛蛙/尖叫牛蛙.md",
+    "outputId": "htc_3bc9a48b1e8b",
+    "name": "尖叫牛蛙",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/尖椒炒牛肉.md",
+    "outputId": "htc_3d56bddd49e1",
+    "name": "尖椒炒牛肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/山西过油肉.md",
+    "outputId": "htc_43011eb1f63c",
+    "name": "山西过油肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/巴基斯坦牛肉咖喱/巴基斯坦牛肉咖喱.md",
+    "outputId": "htc_31c7d9d1e2dc",
+    "name": "巴基斯坦牛肉咖喱",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/带把肘子.md",
+    "outputId": "htc_daafb1fb2431",
+    "name": "带把肘子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/干煸仔鸡/干煸仔鸡.md",
+    "outputId": "htc_97241d640071",
+    "name": "干煸仔鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/广式萝卜牛腩/广式萝卜牛腩.md",
+    "outputId": "htc_5217365b8ac8",
+    "name": "广式萝卜牛腩",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/徽派红烧肉/徽派红烧肉.md",
+    "outputId": "htc_3a5d0700fd68",
+    "name": "徽派红烧肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/意式烤鸡.md",
+    "outputId": "htc_0639311b42b4",
+    "name": "意式烤鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/新疆大盘鸡/新疆大盘鸡.md",
+    "outputId": "htc_d63399a7c208",
+    "name": "新疆大盘鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/无骨鸡爪/无骨鸡爪.md",
+    "outputId": "htc_6d3ff5d873ca",
+    "name": "无骨鸡爪",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/杀猪菜.md",
+    "outputId": "htc_c26c94269f51",
+    "name": "杀猪菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+    "outputId": "htc_ff0cd071ca49",
+    "name": "枝竹羊腩煲",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+    "outputId": "htc_c05bc61addeb",
+    "name": "柱候牛腩",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
+    "outputId": "htc_89f066cbf64e",
+    "name": "桂林十八酿",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/梅菜扣肉/梅菜扣肉.md",
+    "outputId": "htc_7b51dc73802a",
+    "name": "梅菜扣肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/椒盐排条.md",
+    "outputId": "htc_7f54ca2b42c3",
+    "name": "椒盐排条",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/水煮牛肉/水煮牛肉.md",
+    "outputId": "htc_fe9192f18b57",
+    "name": "水煮牛肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/水煮肉片.md",
+    "outputId": "htc_9d7689398b11",
+    "name": "水煮肉片",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/洋葱炒猪肉.md",
+    "outputId": "htc_8a369541cb09",
+    "name": "洋葱炒猪肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/淄博烧烤/淄博烧烤.md",
+    "outputId": "htc_a1b786e7aa3d",
+    "name": "淄博烧烤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/清蒸鳜鱼/清蒸鳜鱼.md",
+    "outputId": "htc_8cdd6ea6b07d",
+    "name": "清蒸鳜鱼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md",
+    "outputId": "htc_e71e3bcb3593",
+    "name": "湖南家常红烧肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/湘祁米夫鸭/湘祁米夫鸭.md",
+    "outputId": "htc_b22125d0b0ad",
+    "name": "湘祁米夫鸭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/澳门湿版免治牛肉饭/澳门湿版免治牛肉饭.md",
+    "outputId": "htc_93e8eae75ad5",
+    "name": "澳门湿版免治牛肉饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/烤鸡翅.md",
+    "outputId": "htc_245bc631b0bc",
+    "name": "烤鸡翅",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+    "outputId": "htc_43ba1572fa6c",
+    "name": "煎烤羊排",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/牛排/牛排.md",
+    "outputId": "htc_7d4015ae045b",
+    "name": "牛排",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+    "outputId": "htc_c9ba0dfa0e64",
+    "name": "猪皮冻",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/猪肉烩酸菜.md",
+    "outputId": "htc_a0d3f5e3f3da",
+    "name": "猪肉烩酸菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/甜辣烤全翅.md",
+    "outputId": "htc_5d31809dfcb9",
+    "name": "甜辣烤全翅",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/田螺酿/田螺酿.md",
+    "outputId": "htc_6c9759e1044c",
+    "name": "田螺酿",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/番茄红酱.md",
+    "outputId": "htc_5bccdbe166bf",
+    "name": "番茄红酱",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/瘦肉土豆片/瘦肉土豆片.md",
+    "outputId": "htc_e2b86380db46",
+    "name": "瘦肉土豆片",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/白菜猪肉炖粉条.md",
+    "outputId": "htc_81dd2e160893",
+    "name": "白菜猪肉炖粉条",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/空气炸锅脆皮现腌炸鸡/空气炸锅脆皮现腌炸鸡.md",
+    "outputId": "htc_ec03c07061f2",
+    "name": "空气炸锅脆皮现腌炸鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/粉蒸肉.md",
+    "outputId": "htc_7d40ae3d44f4",
+    "name": "粉蒸肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+    "outputId": "htc_cb7a62a39c9e",
+    "name": "糖醋排骨",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/糖醋里脊.md",
+    "outputId": "htc_7ef8252295b2",
+    "name": "糖醋里脊",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/红烧猪蹄/红烧猪蹄.md",
+    "outputId": "htc_8a4894012e68",
+    "name": "红烧猪蹄",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/红烧肉/南派红烧肉.md",
+    "outputId": "htc_c78be33276e3",
+    "name": "南派红烧肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/红烧肉/简易红烧肉.md",
+    "outputId": "htc_d3964bddc5b8",
+    "name": "简易红烧肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/红烧鸡翅.md",
+    "outputId": "htc_9dd2f3b0e71e",
+    "name": "红烧鸡翅",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/羊排焖面/羊排焖面.md",
+    "outputId": "htc_00eefd3dccee",
+    "name": "羊排焖面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/老妈蹄花/老妈蹄花.md",
+    "outputId": "htc_91590461d498",
+    "name": "老妈蹄花",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/老式锅包肉/老式锅包肉.md",
+    "outputId": "htc_297743528732",
+    "name": "老式锅包肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/肉饼炖蛋.md",
+    "outputId": "htc_de9e67916662",
+    "name": "肉饼炖蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/腐乳肉.md",
+    "outputId": "htc_b38c514eb78c",
+    "name": "腐乳肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/芥末罗氏虾/芥末罗氏虾.md",
+    "outputId": "htc_75de1cf0c86d",
+    "name": "芥末罗氏虾",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/茭白炒肉/茭白炒肉.md",
+    "outputId": "htc_c7b3844fd15b",
+    "name": "茭白炒肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/荔枝肉/荔枝肉.md",
+    "outputId": "htc_ab98e10a1918",
+    "name": "荔枝肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/荷兰豆炒腊肠/荷兰豆炒腊肠.md",
+    "outputId": "htc_cc3d82d45cf4",
+    "name": "荷兰豆炒腊肠",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/萝卜炖羊排.md",
+    "outputId": "htc_7c50fda76e4b",
+    "name": "萝卜炖羊排",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/葱烧鸡腿.md",
+    "outputId": "htc_eb42ee06a106",
+    "name": "葱烧鸡腿",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/蒜苔炒肉末.md",
+    "outputId": "htc_9b6b9120a084",
+    "name": "蒜苔炒肉末",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/虎皮肘子.md",
+    "outputId": "htc_dfb76f49fad4",
+    "name": "虎皮肘子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/蚂蚁上树.md",
+    "outputId": "htc_8bc19d20d607",
+    "name": "蚂蚁上树",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/血浆鸭/血浆鸭.md",
+    "outputId": "htc_f980274b948a",
+    "name": "血浆鸭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/西红柿土豆炖牛肉/西红柿土豆炖牛肉.md",
+    "outputId": "htc_71b42d24776c",
+    "name": "西红柿土豆炖牛肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/西红柿牛腩/西红柿牛腩.md",
+    "outputId": "htc_52777547816b",
+    "name": "西红柿牛腩",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/豆豉鲮鱼油麦菜/豆豉鲮鱼油麦菜.md",
+    "outputId": "htc_b2dc8cd08425",
+    "name": "豆豉鲮鱼油麦菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/豉汁排骨.md",
+    "outputId": "htc_26e53ac4c83e",
+    "name": "豉汁排骨",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md",
+    "outputId": "htc_1df3387e3d2a",
+    "name": "豉汁蒸白鱔",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/贵州辣子鸡/贵州辣子鸡.md",
+    "outputId": "htc_85671d1ff8b5",
+    "name": "贵州辣子鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/辣椒炒肉.md",
+    "outputId": "htc_43d08ec8ddc3",
+    "name": "辣椒炒肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/酱排骨/酱排骨.md",
+    "outputId": "htc_e392ebae03c4",
+    "name": "酱排骨",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/酱牛肉/酱牛肉.md",
+    "outputId": "htc_705d072906e1",
+    "name": "酱牛肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/醉排骨/醉排骨.md",
+    "outputId": "htc_edab200e405c",
+    "name": "醉排骨",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/青椒土豆炒肉/青椒土豆炒肉.md",
+    "outputId": "htc_ea842ebedc71",
+    "name": "青椒土豆炒肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/青椒酿/青椒酿.md",
+    "outputId": "htc_cacb77d25396",
+    "name": "青椒酿",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/香干肉丝.md",
+    "outputId": "htc_4c0c6b77cfa1",
+    "name": "香干肉丝",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.md",
+    "outputId": "htc_a4a374f47044",
+    "name": "香干芹菜炒肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/香煎五花肉/香煎五花肉.md",
+    "outputId": "htc_38de6ed230ae",
+    "name": "香煎五花肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/香菇滑鸡/香菇滑鸡.md",
+    "outputId": "htc_7d56d2aaff8a",
+    "name": "香菇滑鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/香辣鸡爪煲/香辣鸡爪煲.md",
+    "outputId": "htc_ac6945d09492",
+    "name": "香辣鸡爪煲",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/鱼香肉丝.md",
+    "outputId": "htc_2d3cd0efc70f",
+    "name": "鱼香肉丝",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/鱼香茄子/鱼香茄子.md",
+    "outputId": "htc_a8e6c8e0455d",
+    "name": "鱼香茄子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/麻婆豆腐/麻婆豆腐.md",
+    "outputId": "htc_1f2031dc3b52",
+    "name": "麻婆豆腐",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/麻辣香锅.md",
+    "outputId": "htc_c903c01c253c",
+    "name": "麻辣香锅",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/黄油鸡.md",
+    "outputId": "htc_1f7c0031c794",
+    "name": "黄油鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/黄焖鸡.md",
+    "outputId": "htc_9f5b02f7f369",
+    "name": "黄焖鸡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/黄瓜炒肉.md",
+    "outputId": "htc_f12b7a4f86e0",
+    "name": "黄瓜炒肉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/黑椒牛柳/黑椒牛柳.md",
+    "outputId": "htc_ed2dd86acf87",
+    "name": "黑椒牛柳",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/meat_dish/黔式腊肠娃娃菜/黔式腊肠娃娃菜.md",
+    "outputId": "htc_62f5c5eabd04",
+    "name": "黔式腊肠娃娃菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/凉皮.md",
+    "outputId": "htc_e7685a3986d4",
+    "name": "凉皮",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/半成品意面.md",
+    "outputId": "htc_5c775f2d8b49",
+    "name": "半成品意面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/懒人蛋挞/懒人蛋挞.md",
+    "outputId": "htc_cc0c57a55125",
+    "name": "懒人蛋挞",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/炸薯条/炸薯条.md",
+    "outputId": "htc_79b8a410c369",
+    "name": "炸薯条",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/牛油火锅底料.md",
+    "outputId": "htc_3012e64d92be",
+    "name": "牛油火锅底料",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/空气炸锅羊排/空气炸锅羊排.md",
+    "outputId": "htc_3e32843f3f74",
+    "name": "空气炸锅羊排",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/空气炸锅鸡翅中/空气炸锅鸡翅中.md",
+    "outputId": "htc_5578610a923f",
+    "name": "空气炸锅鸡翅中",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/速冻水饺.md",
+    "outputId": "htc_6ceb2f2d98a6",
+    "name": "速冻水饺",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/速冻汤圆/速冻汤圆.md",
+    "outputId": "htc_857ac415be88",
+    "name": "速冻汤圆",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/semi-finished/速冻馄饨.md",
+    "outputId": "htc_fd8077123aba",
+    "name": "速冻馄饨",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/勾芡香菇汤/勾芡香菇汤.md",
+    "outputId": "htc_68fc1cccb487",
+    "name": "勾芡香菇汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/奶油蘑菇汤.md",
+    "outputId": "htc_46b60d43e324",
+    "name": "奶油蘑菇汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/小米粥.md",
+    "outputId": "htc_8d34aa4eeede",
+    "name": "小米粥",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/山药南瓜炖鸡汤.md",
+    "outputId": "htc_e0234eb12d79",
+    "name": "山药南瓜炖鸡汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/排骨山药玉米汤/排骨山药玉米汤.md",
+    "outputId": "htc_ead5709d1d9f",
+    "name": "排骨山药玉米汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/排骨苦瓜汤/排骨苦瓜汤.md",
+    "outputId": "htc_4feef2b6bda4",
+    "name": "排骨苦瓜汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/昂刺鱼豆腐汤/昂刺鱼豆腐汤.md",
+    "outputId": "htc_d01e40be670f",
+    "name": "昂刺鱼豆腐汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/朱雀汤/朱雀汤.md",
+    "outputId": "htc_270f008e3a2c",
+    "name": "朱雀汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/玉米排骨汤/玉米排骨汤.md",
+    "outputId": "htc_2d4aac871b64",
+    "name": "玉米排骨汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/生汆丸子汤.md",
+    "outputId": "htc_8433fc4f4291",
+    "name": "生汆丸子汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/番茄牛肉蛋花汤.md",
+    "outputId": "htc_e6200f7630f2",
+    "name": "番茄牛肉蛋花汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/白萝卜丝清汤.md",
+    "outputId": "htc_51365fafb239",
+    "name": "白萝卜丝清汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/皮蛋瘦肉粥.md",
+    "outputId": "htc_b1b7c42216bb",
+    "name": "皮蛋瘦肉粥",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/米粥.md",
+    "outputId": "htc_4264bca8a97a",
+    "name": "米粥",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/紫菜蛋花汤.md",
+    "outputId": "htc_7768f76aa9be",
+    "name": "紫菜蛋花汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/罗宋汤.md",
+    "outputId": "htc_47c0d709775d",
+    "name": "罗宋汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/羊肉汤/羊肉汤.md",
+    "outputId": "htc_079e4b16e939",
+    "name": "羊肉汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/腊八粥.md",
+    "outputId": "htc_5387590c7eb5",
+    "name": "腊八粥",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/菌菇炖乳鸽/菌菇炖乳鸽.md",
+    "outputId": "htc_d1901dda590e",
+    "name": "菌菇炖乳鸽",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/西红柿鸡蛋汤.md",
+    "outputId": "htc_3c0869ed018e",
+    "name": "西红柿鸡蛋汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/金针菇汤.md",
+    "outputId": "htc_50c919b54815",
+    "name": "金针菇汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "outputId": "htc_e7de6812aff0",
+    "name": "银耳莲子粥",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/陈皮排骨汤/陈皮排骨汤.md",
+    "outputId": "htc_c21cc2749a23",
+    "name": "陈皮排骨汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/soup/黄瓜皮蛋汤.md",
+    "outputId": "htc_ffbc1aeb2df0",
+    "name": "黄瓜皮蛋汤",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/中式馅饼/中式馅饼.md",
+    "outputId": "htc_77d1318fbc91",
+    "name": "中式馅饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/凉粉/凉粉.md",
+    "outputId": "htc_ea64b6f2a02d",
+    "name": "凉粉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/利提巧卡.md",
+    "outputId": "htc_38ae884125d9",
+    "name": "利提巧卡",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/印度烤饼.md",
+    "outputId": "htc_39de4a9a0f14",
+    "name": "印度烤饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/印度焖饭.md",
+    "outputId": "htc_dab5b1264c69",
+    "name": "印度焖饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/可乐炒饭.md",
+    "outputId": "htc_b3d1b27cace9",
+    "name": "可乐炒饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/咸肉菜饭.md",
+    "outputId": "htc_caa708180a24",
+    "name": "咸肉菜饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+    "outputId": "htc_4c8499166693",
+    "name": "基础牛奶面包",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.md",
+    "outputId": "htc_5cbe9ba1332d",
+    "name": "微波炉腊肠煲仔饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/意式肉酱面/意式肉酱面.md",
+    "outputId": "htc_47f421ff7c18",
+    "name": "意式肉酱面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/手工水饺.md",
+    "outputId": "htc_9cedbce3fdf7",
+    "name": "手工水饺",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/扬州炒饭/扬州炒饭.md",
+    "outputId": "htc_a54d5e577e25",
+    "name": "扬州炒饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/披萨饼皮/披萨饼皮.md",
+    "outputId": "htc_e62d17cc2f0e",
+    "name": "披萨饼皮",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/日式咖喱饭/日式咖喱饭.md",
+    "outputId": "htc_f4563f02a629",
+    "name": "日式咖喱饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md",
+    "outputId": "htc_2687aa4281c1",
+    "name": "日式肥牛丼饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/汤面.md",
+    "outputId": "htc_8c76ab5da861",
+    "name": "汤面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/河南蒸面条/河南蒸面条.md",
+    "outputId": "htc_47860097d7ef",
+    "name": "河南蒸面条",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/滕州菜煎饼.md",
+    "outputId": "htc_7e1165f7e843",
+    "name": "滕州菜煎饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/火腿饭团/火腿饭团.md",
+    "outputId": "htc_28aa40f71d72",
+    "name": "火腿饭团",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/炒凉粉/炒凉粉.md",
+    "outputId": "htc_70a79a2b0a49",
+    "name": "炒凉粉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/炒年糕.md",
+    "outputId": "htc_ef677c59acfd",
+    "name": "炒年糕",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/炒意大利面/炒意大利面.md",
+    "outputId": "htc_a83b23bafe48",
+    "name": "炒意大利面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/炒方便面/炒方便面.md",
+    "outputId": "htc_d73dfca0e5ca",
+    "name": "炒方便面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/炒河粉.md",
+    "outputId": "htc_8bc1bbf026b0",
+    "name": "炒河粉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/炒馍.md",
+    "outputId": "htc_c8e518df7456",
+    "name": "炒馍",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/炸酱面.md",
+    "outputId": "htc_951f6b58111a",
+    "name": "炸酱面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/烙饼/烙饼.md",
+    "outputId": "htc_b2689cb180ba",
+    "name": "烙饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/烧饼/芝麻烧饼.md",
+    "outputId": "htc_8246ee1c7fbd",
+    "name": "芝麻烧饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/热干面.md",
+    "outputId": "htc_6c194eb325ce",
+    "name": "热干面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/照烧鸡腿饭.md",
+    "outputId": "htc_3bb19b1578ee",
+    "name": "照烧鸡腿饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/煮泡面加蛋.md",
+    "outputId": "htc_e693f0890d2b",
+    "name": "煮泡面加蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/猪油拌饭.md",
+    "outputId": "htc_79b42fd4e0e4",
+    "name": "猪油拌饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/电饭煲三文鱼炊饭/电饭煲三文鱼炊饭.md",
+    "outputId": "htc_6e25f917b0d8",
+    "name": "电饭煲三文鱼炊饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/空气炸锅照烧鸡饭/空气炸锅照烧鸡饭.md",
+    "outputId": "htc_bd53e6a9af60",
+    "name": "空气炸锅照烧鸡饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/米饭/煮锅蒸米饭.md",
+    "outputId": "htc_779cffd00175",
+    "name": "煮锅蒸米饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/米饭/电饭煲蒸米饭.md",
+    "outputId": "htc_f0672dc429f3",
+    "name": "电饭煲蒸米饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/红芸豆拌饭.md",
+    "outputId": "htc_fdce774af16f",
+    "name": "红芸豆拌饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/老友猪肉粉/老友猪肉粉.md",
+    "outputId": "htc_817effcdb21c",
+    "name": "老友猪肉粉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/老干妈拌面.md",
+    "outputId": "htc_8502ef6dee3a",
+    "name": "老干妈拌面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/肉蛋盖饭.md",
+    "outputId": "htc_679b9968ea62",
+    "name": "肉蛋盖饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/茄子肉煎饼/茄子肉煎饼.md",
+    "outputId": "htc_a303b993cda0",
+    "name": "茄子肉煎饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/葱油拌面.md",
+    "outputId": "htc_7f682a959361",
+    "name": "葱油拌面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/蒸卤面.md",
+    "outputId": "htc_9ef3ea234583",
+    "name": "蒸卤面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/蛋包饭.md",
+    "outputId": "htc_ef595bb28bce",
+    "name": "蛋包饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/蛋炒饭.md",
+    "outputId": "htc_f8433d615952",
+    "name": "蛋炒饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/螺蛳粉.md",
+    "outputId": "htc_7a8689008b62",
+    "name": "螺蛳粉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/西红柿鸡蛋挂面/西红柿鸡蛋挂面.md",
+    "outputId": "htc_b3f819f211fe",
+    "name": "西红柿鸡蛋挂面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/豆角焖面/豆角焖面.md",
+    "outputId": "htc_f497c1524579",
+    "name": "豆角焖面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/酱拌荞麦面/酱拌荞麦面.md",
+    "outputId": "htc_84361b19c3c0",
+    "name": "酱拌荞麦面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/酸辣蕨根粉.md",
+    "outputId": "htc_d25bc2df7b02",
+    "name": "酸辣蕨根粉",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/醪糟小汤圆.md",
+    "outputId": "htc_bb5f132ee276",
+    "name": "醪糟小汤圆",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/陕西油泼面/陕西油泼面.md",
+    "outputId": "htc_2ee9dcd77135",
+    "name": "陕西油泼面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/韩式拌饭/韩式拌饭.md",
+    "outputId": "htc_8647c428a19a",
+    "name": "韩式拌饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/韭菜盒子.md",
+    "outputId": "htc_706f2cbbc1dd",
+    "name": "韭菜盒子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/鲜肉烧卖.md",
+    "outputId": "htc_412dfbf712f8",
+    "name": "鲜肉烧卖",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/鲣鱼海苔玉米饭/鲣鱼海苔玉米饭.md",
+    "outputId": "htc_4eef8da1a43a",
+    "name": "鲣鱼海苔玉米饭",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/鹰嘴豆炸饼.md",
+    "outputId": "htc_c0c6a0d4d536",
+    "name": "鹰嘴豆炸饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/麻油拌面.md",
+    "outputId": "htc_a592736f816b",
+    "name": "麻油拌面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/staple/麻辣减脂荞麦面.md",
+    "outputId": "htc_a2ca9af5d1aa",
+    "name": "麻辣减脂荞麦面",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/template/示例菜/示例菜.md",
+    "outputId": "htc_bb53953e068c",
+    "name": "示例菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/上汤娃娃菜/上汤娃娃菜.md",
+    "outputId": "htc_f93e96308a01",
+    "name": "上汤娃娃菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/乾隆白菜/乾隆白菜.md",
+    "outputId": "htc_657d98c341fe",
+    "name": "乾隆白菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/凉拌木耳/凉拌木耳.md",
+    "outputId": "htc_70560f17ca59",
+    "name": "凉拌木耳",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/凉拌油麦菜.md",
+    "outputId": "htc_60353451628d",
+    "name": "凉拌油麦菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/凉拌莴笋/凉拌莴笋.md",
+    "outputId": "htc_3f38c9245075",
+    "name": "凉拌莴笋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/凉拌豆腐.md",
+    "outputId": "htc_01fa71dc4fae",
+    "name": "凉拌豆腐",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/凉拌金针菇.md",
+    "outputId": "htc_81b78202d06d",
+    "name": "凉拌金针菇",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/凉拌黄瓜.md",
+    "outputId": "htc_3aac123e8667",
+    "name": "凉拌黄瓜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/包菜炒鸡蛋粉丝/包菜炒鸡蛋粉丝.md",
+    "outputId": "htc_d1dc5591612b",
+    "name": "包菜炒鸡蛋粉丝",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/印度土豆花菜.md",
+    "outputId": "htc_1ed6484c4bcd",
+    "name": "印度土豆花菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/印度葫芦丸子.md",
+    "outputId": "htc_564590e1db24",
+    "name": "印度葫芦丸子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/地三鲜/地三鲜.md",
+    "outputId": "htc_ef841aeca3a4",
+    "name": "地三鲜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/家常日本豆腐.md",
+    "outputId": "htc_edd4e82dbc3a",
+    "name": "家常日本豆腐",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/小炒藕丁/小炒藕丁.md",
+    "outputId": "htc_cacb35d45b09",
+    "name": "小炒藕丁",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/干锅花菜/干锅花菜.md",
+    "outputId": "htc_6a79ae365358",
+    "name": "干锅花菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/手撕包菜/手撕包菜.md",
+    "outputId": "htc_7438672ab709",
+    "name": "手撕包菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/拔丝土豆/拔丝土豆.md",
+    "outputId": "htc_2dd5bcc45385",
+    "name": "拔丝土豆",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/松仁玉米.md",
+    "outputId": "htc_790767718c73",
+    "name": "松仁玉米",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/椒盐玉米/椒盐玉米.md",
+    "outputId": "htc_dd34e096b0e9",
+    "name": "椒盐玉米",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/榄菜肉末四季豆/榄菜肉末四季豆.md",
+    "outputId": "htc_ec6f2b658ba3",
+    "name": "榄菜肉末四季豆",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/水油焖蔬菜.md",
+    "outputId": "htc_34c0453b6094",
+    "name": "水油焖蔬菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/油醋爆蛋.md",
+    "outputId": "htc_4740875ca905",
+    "name": "油醋爆蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/洋葱炒鸡蛋/洋葱炒鸡蛋.md",
+    "outputId": "htc_0d8833d79b18",
+    "name": "洋葱炒鸡蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/清炒花菜.md",
+    "outputId": "htc_04976b31a474",
+    "name": "清炒花菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/清蒸南瓜.md",
+    "outputId": "htc_8dea6d3b2085",
+    "name": "清蒸南瓜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/炒土豆和胡萝卜蒸菜.md",
+    "outputId": "htc_07c30f957750",
+    "name": "炒土豆和胡萝卜蒸菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/炒滑蛋/炒滑蛋.md",
+    "outputId": "htc_3acafdb8f45a",
+    "name": "炒滑蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/炒茄子.md",
+    "outputId": "htc_ba923edac8c3",
+    "name": "炒茄子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/炒青菜.md",
+    "outputId": "htc_548db4ea9458",
+    "name": "炒青菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/炸洋葱花/炸洋葱花.md",
+    "outputId": "htc_f4359551c36d",
+    "name": "炸洋葱花",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/烤茄子/烤茄子.md",
+    "outputId": "htc_232a003d6dd3",
+    "name": "烤茄子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/白灼菜心/白灼菜心.md",
+    "outputId": "htc_cf6b519cd7d8",
+    "name": "白灼菜心",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/皮蛋豆腐.md",
+    "outputId": "htc_284863c40f63",
+    "name": "皮蛋豆腐",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/糖拌西红柿/糖拌西红柿.md",
+    "outputId": "htc_207574a3a1de",
+    "name": "糖拌西红柿",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/素炒豆角.md",
+    "outputId": "htc_7b555da761f9",
+    "name": "素炒豆角",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/红烧冬瓜/红烧冬瓜.md",
+    "outputId": "htc_d5562446bbcd",
+    "name": "红烧冬瓜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/红烧茄子.md",
+    "outputId": "htc_8516b699c770",
+    "name": "红烧茄子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/脆皮豆腐.md",
+    "outputId": "htc_cee6bc130370",
+    "name": "脆皮豆腐",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/芹菜拌茶树菇/芹菜拌茶树菇.md",
+    "outputId": "htc_dd0a8c823556",
+    "name": "芹菜拌茶树菇",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/茄子炖土豆.md",
+    "outputId": "htc_368f2aab5853",
+    "name": "茄子炖土豆",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/莴笋叶煎饼/莴笋叶煎饼.md",
+    "outputId": "htc_abbe5cdc7dac",
+    "name": "莴笋叶煎饼",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋.md",
+    "outputId": "htc_8df0e82b643b",
+    "name": "菠菜炒鸡蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/葱煎豆腐.md",
+    "outputId": "htc_eff703aaff9e",
+    "name": "葱煎豆腐",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/蒜蓉炒芹菜/蒜蓉炒芹菜.md",
+    "outputId": "htc_da746a0d0952",
+    "name": "蒜蓉炒芹菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/蒜蓉空心菜/蒜蓉空心菜.md",
+    "outputId": "htc_9bd71031176d",
+    "name": "蒜蓉空心菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/蒜蓉西兰花.md",
+    "outputId": "htc_7fc1a7b0a247",
+    "name": "蒜蓉西兰花",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/蒲烧茄子.md",
+    "outputId": "htc_289a89162c03",
+    "name": "蒲烧茄子",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/虎皮青椒/虎皮青椒.md",
+    "outputId": "htc_25eea1b587f8",
+    "name": "虎皮青椒",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/蚝油三鲜菇/蚝油三鲜菇.md",
+    "outputId": "htc_35395867fdec",
+    "name": "蚝油三鲜菇",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/蚝油生菜.md",
+    "outputId": "htc_9a2a094a2800",
+    "name": "蚝油生菜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/西红柿炒鸡蛋.md",
+    "outputId": "htc_6768958b6ab1",
+    "name": "西红柿炒鸡蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/西红柿豆腐汤羹/西红柿豆腐汤羹.md",
+    "outputId": "htc_539a654696b0",
+    "name": "西红柿豆腐汤羹",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "outputId": "htc_347f1aaede01",
+    "name": "西葫芦炒鸡蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/话梅煮毛豆/话梅煮毛豆.md",
+    "outputId": "htc_5ba06c920e44",
+    "name": "话梅煮毛豆",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/酸辣土豆丝.md",
+    "outputId": "htc_fc29071a6fc6",
+    "name": "酸辣土豆丝",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/金针菇日本豆腐煲.md",
+    "outputId": "htc_597ef064d641",
+    "name": "金针菇日本豆腐煲",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/金钱蛋.md",
+    "outputId": "htc_93c101df34af",
+    "name": "金钱蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/陕北熬豆角.md",
+    "outputId": "htc_3733a9a2b513",
+    "name": "陕北熬豆角",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/雷椒皮蛋.md",
+    "outputId": "htc_b348ee61557b",
+    "name": "雷椒皮蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/韭菜炒蛋/韭菜炒蛋.md",
+    "outputId": "htc_e3f5e3817c55",
+    "name": "韭菜炒蛋",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/鸡蛋火腿炒黄瓜.md",
+    "outputId": "htc_cf6f798c4460",
+    "name": "鸡蛋火腿炒黄瓜",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/鸡蛋羹/微波炉鸡蛋羹.md",
+    "outputId": "htc_bbc05a0469c0",
+    "name": "微波炉鸡蛋羹",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/鸡蛋羹/蒸箱鸡蛋羹.md",
+    "outputId": "htc_f5af29c4fa21",
+    "name": "蒸箱鸡蛋羹",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.md",
+    "outputId": "htc_98d8614aaf95",
+    "name": "鸡蛋羹",
+    "status": "ok"
+  },
+  {
+    "inputPath": "dishes/vegetable_dish/鸡蛋花/鸡蛋花.md",
+    "outputId": "htc_87306e5fc358",
+    "name": "鸡蛋花",
+    "status": "ok"
+  }
+]

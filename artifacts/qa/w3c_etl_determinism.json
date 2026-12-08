@@ -1,0 +1,54 @@
+{
+  "method": "两次 run_etl.py --out 独立目录 + 与已交付 artifacts 逐字节比较",
+  "artifacts": {
+    "howtocook_recipes.json": {
+      "bytes": 1283106,
+      "sha256": "5f71d42def231159c5732496a477882b04b2a87218fa8e689d6f76015938ffce",
+      "a_eq_b": true,
+      "a_eq_delivered": true
+    },
+    "howtocook_file_map.json": {
+      "bytes": 60565,
+      "sha256": "8a88a46cf4650a99854f48d15f4335e2189d6746dbf3042bbe3f2f1dcddff5d9",
+      "a_eq_b": true,
+      "a_eq_delivered": true
+    },
+    "howtocook_anomalies.json": {
+      "bytes": 230549,
+      "sha256": "4be47c2465cf50b92544a55c0542fe57f67cf62a0d44610b766d7eb8b8bafb27",
+      "a_eq_b": true,
+      "a_eq_delivered": true
+    },
+    "howtocook_parse_report.json": {
+      "bytes": 2057,
+      "sha256": "3c3ef2f71717c30c2efdb321ff4f81f54e79febecc35802f32fada5e54376a19",
+      "a_eq_b": true,
+      "a_eq_delivered": true
+    },
+    "sqlite_schema.json": {
+      "bytes": 21569,
+      "sha256": "4d0c3bdc011a83b720d22f1a62ee79bca4ab3e2c52d223f08ac639630d1599a9",
+      "a_eq_b": true,
+      "a_eq_delivered": true
+    },
+    "sqlite_sample_recipes.json": {
+      "bytes": 28374,
+      "sha256": "c1b9c87f3f69372732e109118c478a28d03555878dcb1505c2ee515772ffa749",
+      "a_eq_b": true,
+      "a_eq_delivered": true
+    },
+    "sqlite_sample_recipes.md": {
+      "bytes": 14716,
+      "sha256": "68ded60ca2d0dd75feb47399905c2c84ae70a1e2786b06df2a80c351faa715a0",
+      "a_eq_b": true,
+      "a_eq_delivered": true
+    },
+    "sqlite_corpus_signals.json": {
+      "bytes": 2729,
+      "sha256": "f3dd975c46edf257509283be5f643c93c9d1fb0f9e0d6b84f08e65ed804b29bf",
+      "a_eq_b": true,
+      "a_eq_delivered": true
+    }
+  },
+  "all_equal": true
+}
