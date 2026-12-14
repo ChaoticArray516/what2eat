@@ -5,9 +5,11 @@
     "amount_vague": 2,
     "compound_ingredient_line": 45,
     "cooktime_missing": 12,
+    "duration_ambiguous": 280,
     "empty_step": 3,
     "equipment_removed": 282,
     "external_link_removed": 102,
+    "heat_level_ambiguous": 65,
     "image_removed": 352,
     "ingredient_formula_amount": 85,
     "ingredient_identity_lost": 2,
@@ -391,19 +393,1702 @@
       "detail": "dishes/vegetable_dish/凉拌油麦菜.md"
     },
     {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/咖喱炒蟹.md",
+      "detail": "将螃蟹切口朝下，轻轻放入锅中，煎 20 秒，这一步主要是封住蟹黄，蟹肉。然后翻面，每面煎 10 秒。煎完将螃蟹取出备用",
+      "sourceLine": 39
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/微波葱姜黑鳕鱼.md",
+      "detail": "封好密封袋，放入微波炉中，中火（800 瓦）微波至*不透明且容易散开*时（约 3.5-5 分钟），从袋中取出鱼片。",
+      "sourceLine": 46
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/混合烤鱼/烤鱼.md",
+      "detail": "煮 5-6 分钟，美味即成。",
+      "sourceLine": 79
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/白灼虾/白灼虾.md",
+      "detail": "锅内倒入料酒，盖上锅盖，中火 1 分钟，小火 5 分钟，关火 5 分钟。",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/红烧鱼.md",
+      "detail": "3-4 分钟后，加入盐、小米椒、蚝油（味精、鸡精等），然后继续盖上锅盖，后续继续要翻身",
+      "sourceLine": 58
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/红烧鱼.md",
+      "detail": "当锅内汤汁收汁到鱼的脊背线上的鱼鳍下面一点点的时候（或者汤汁不多的时候），转小火，加入香菜，葱花，然后盖上锅盖 20 秒，关火",
+      "sourceLine": 59
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/红烧鱼头.md",
+      "detail": "将腌制好的鱼头倒入锅中，翻炒 2-3 分钟。",
+      "sourceLine": 65
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/葱烧海参/葱烧海参.md",
+      "detail": "放入葱白，调*小火*，注意不要让葱白变焦。大概煎 3-5 分钟即可。",
+      "sourceLine": 35
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/葱烧海参/葱烧海参.md",
+      "detail": "倒入调好的料汁，炒香，等待 1 - 2 分钟 。",
+      "sourceLine": 37
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/蒜香黄油虾/蒜香黄油虾.md",
+      "detail": "油热后放入大虾，每面煎 1-1.5 分钟至变色，取出备用",
+      "sourceLine": 39
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/酱炖蟹.md",
+      "detail": "上锅蒸 10-12 分钟",
+      "sourceLine": 48
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/阳朔啤酒鱼/阳朔啤酒鱼.md",
+      "detail": "放入煎好的鱼，大火烧开后转中小火，盖上锅盖焖煮 15-20 分钟",
+      "sourceLine": 59
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/阳朔啤酒鱼/阳朔啤酒鱼.md",
+      "detail": "开盖，放入青椒红椒块，继续煮 3-5 分钟",
+      "sourceLine": 60
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/香煎翘嘴鱼/香煎翘嘴鱼.md",
+      "detail": "背面煎约 1 分钟后，翻面煎约 1-2 分钟，煎至两面金黄",
+      "sourceLine": 54
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/香煎翘嘴鱼/香煎翘嘴鱼.md",
+      "detail": "此时改中大火，煮 5-10 分钟，后放入青椒断，白糖，鸡精，十三香，陈醋",
+      "sourceLine": 57
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/香煎翘嘴鱼/香煎翘嘴鱼.md",
+      "detail": "改小火 2-5 分钟，放入葱，香菜，即可出锅",
+      "sourceLine": 58
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/鲤鱼炖白菜/鲤鱼炖白菜.md",
+      "detail": "把鱼放锅里煎（3 分钟）每（30 秒）需要翻面",
+      "sourceLine": 50
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/鲤鱼炖白菜/鲤鱼炖白菜.md",
+      "detail": "大火炖 15-20 分钟，汤汁快干时添加 “盐” 即可出锅",
+      "sourceLine": 52
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/aquatic/鳊鱼炖豆腐/鳊鱼炖豆腐.md",
+      "detail": "小火烧 10-15 分钟，然后大火收点汁，即可出锅",
+      "sourceLine": 61
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/微波炉蒸蛋.md",
+      "detail": "放入微波炉中加热： 700W：1 分 30 秒 → 视情况再加热 20-30 秒至表面刚凝。 600W：约 1 分 40 秒–2 分 10 秒。 800W：约 1 分 10 秒–1 分 40 秒。",
+      "sourceLine": 34
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/微波炉蛋糕.md",
+      "detail": "加入以下食材，注意不要超过容器的 3/4 挖半个鸡蛋大的黄油放进容器, 在微波炉加热 15 秒至融化 将巧克力/香蕉 融化/搅碎成 颗粒/糊状 打入一个鸡蛋并打散搅和 15g 白（红）糖（甜党可以多加些） （见附 4） 加入 1g 盐 (如",
+      "sourceLine": 39
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/意式香肠北非蛋.md",
+      "detail": "将洋葱丁和甜椒丝加入锅中与肉一起翻炒，持续翻炒 4 - 5 分钟，直到蔬菜变软，洋葱呈半透明状。",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/意式香肠北非蛋.md",
+      "detail": "倒入百味来拿坡里意面酱，搅拌均匀。将火调至中低火，保持微沸炖煮 2 - 3 分钟。（如果酱汁看起来太稠，可以加入 15ml 水）。",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/意式香肠北非蛋.md",
+      "detail": "盖上平底锅的盖子，利用蒸汽焖熟蛋白。等待 3 - 5 分钟。注意：请频繁检查状态。当蛋白变得不透明且凝固，但轻轻摇晃平底锅时蛋黄仍能晃动（溏心状态）时即可结束这一步。",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/水煮玉米.md",
+      "detail": "水煮开之后转至小火，加盖继续煮 15-20 分钟，玉米煮久点没事。",
+      "sourceLine": 28
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/溏心蛋.md",
+      "detail": "关火，盖上盖子，让鸡蛋静置。 想要中央有流动的蛋黄，需静置 6 分钟 若想要完全煮熟的易碎蛋黄，需静置 10 分钟",
+      "sourceLine": 26
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/煎饺.md",
+      "detail": "等待 8 - 10 分钟",
+      "sourceLine": 28
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/煎饺.md",
+      "detail": "1 - 2 分钟夹出一个饺子观察底部，若出现金黄色脆皮立即取出",
+      "sourceLine": 32
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/燕麦鸡蛋饼.md",
+      "detail": "小火加热两到三分钟。如想要加入蔬菜，可以在加热过程中加入碎菜叶。",
+      "sourceLine": 30
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/牛奶燕麦.md",
+      "detail": "关火，装盘 烹饪基本 3 分钟 搞定，做完菜品都是常温，极易入口，一般每次 2 分钟吃完。 > 🥑 水果蔬菜，苏打饼干搭配食用更佳",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/茶叶蛋.md",
+      "detail": "大火煮开之后，转中小火煮 15 分钟 > 中火煮15 分钟之后，捞出料渣，鸡蛋再浸泡一会口感更佳",
+      "sourceLine": 44
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/breakfast/韩国麻药鸡蛋.md",
+      "detail": "放入冰箱冷藏等待 1 - 2 小时，让鸡蛋充分入味。",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/condiment/山西炒西红柿酱.md",
+      "detail": "将全部葱花和蒜片放入热油中，等待约 1～3 秒，随后立即倒入全部西红柿块及保留的汁水。西红柿中的水分接触热油时可能发生飞溅，倒入时注意避让。",
+      "sourceLine": 62
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/condiment/简易版炒糖色.md",
+      "detail": "开始搅拌 要一直一直一直搅拌，变成棕褐色，此时转为小火 再变稀，变红茶色，再变成酱红色后起小泡泡，准备好执行下面的操作1or操作2 小泡泡会逐渐消失，之后会出现大泡泡，大泡泡出现时糖色完成 需要在此时快速进行下一步操作（无论哪种操作都一定要",
+      "sourceLine": 33
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/condiment/糖醋汁.md",
+      "detail": "根据各菜肴的不同，烹制 5-10 分钟",
+      "sourceLine": 29
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/戚风蛋糕/戚风蛋糕.md",
+      "detail": "烘烤总时间：6 寸蛋糕 30-35 分钟，8 寸蛋糕 50 分钟。根据自己烤箱特性灵活调整，一般不超过 $\\pm 5$ 分钟。（最后几分钟时可在烤箱前观察）",
+      "sourceLine": 95
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/戚风蛋糕/戚风蛋糕.md",
+      "detail": "第二阶段上色：打开炸锅，撤掉锡纸。将温度调高至 150°C，继续烘烤 10–15 分钟",
+      "sourceLine": 116
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/无厨师机蜂蜜面包/无厨师机蜂蜜面包.md",
+      "detail": "开始发面，使用保鲜膜覆盖容器，普通气温(10 - 20°)放置 1 - 2 小时，稍长时间对效果影响不大。",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/无厨师机蜂蜜面包/无厨师机蜂蜜面包.md",
+      "detail": "烤箱 180°(355°F), 18 - 20 分钟。",
+      "sourceLine": 51
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/炸鲜奶/炸鲜奶.md",
+      "detail": "保持小火加热并不断搅拌约 3 - 5 分钟，直至奶糊浓稠，刮过锅底后留下的纹路能保持 3 秒不消失",
+      "sourceLine": 39
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/炸鲜奶/炸鲜奶.md",
+      "detail": "将奶条分 2 - 3 批放入油中，每批炸约 60 - 90 秒；期间翻动 1 - 2 次，使各面受热均匀",
+      "sourceLine": 46
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/烤箱版巴斯克芝士蛋糕/烤箱版巴斯克芝士蛋糕.md",
+      "detail": "烤箱 220°(425°F)，20 - 25 分钟（本人一般 20 或者 22 分钟）。",
+      "sourceLine": 35
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/胡萝卜甜糕.md",
+      "detail": "放入胡萝卜丝，翻炒 3-5 分钟，直至*胡萝卜丝变软且散发香味*",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/胡萝卜甜糕.md",
+      "detail": "持续翻搅 25-30 分钟，直至*牛奶几乎完全被胡萝卜吸收蒸发*（这是最关键的步骤，需要耐心且不断搅拌防止糊底）",
+      "sourceLine": 44
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/胡萝卜甜糕.md",
+      "detail": "加糖后会重新出水，继续中小火翻炒 5-8 分钟，直至*水分再次蒸发*",
+      "sourceLine": 46
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/胡萝卜甜糕.md",
+      "detail": "在另一个小锅中，用少量酥油将腰果、杏仁片和葡萄干分别炸至*金黄*（约 1 分钟），注意葡萄干会膨胀",
+      "sourceLine": 48
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/芋泥雪媚娘/芋泥雪媚娘.md",
+      "detail": "将中火蒸完半小时的糯米牛奶混合物（果冻状）趁热加入黄油 30g，将黄油揉至面团完全吸收，然后放冰箱冷藏一小时",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/dessert/龟苓膏/龟苓膏.md",
+      "detail": "快速将液体倒入模具中，自然冷却凝固。建议冷藏 1~2 小时后食用，口感更佳。 ---",
+      "sourceLine": 38
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/drink/印度奶茶.md",
+      "detail": "小火煮 2-3 分钟，期间可以将锅提起倒回（反复提拉 3-4 次），使茶汤与牛奶充分融合",
+      "sourceLine": 48
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/drink/奇异果菠菜特调/奇异果菠菜特调.md",
+      "detail": "启动搅拌机，搅拌约 4 个 15 秒（每 15 秒停下看状态）",
+      "sourceLine": 37
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/drink/奶茶.md",
+      "detail": "等待 20 - 30 分钟。",
+      "sourceLine": 26
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/drink/耙耙柑茶/耙耙柑茶.md",
+      "detail": "正式调配 选择一个杯子，建议使用容量在大约 300 毫升的透明玻璃杯 取出耙耙柑的肉瓣，并将外皮剥去，取得果肉 取 130 克果肉和 130 毫升茉莉绿茶放入搅拌机中 倒入 10 克蔗糖糖浆（可选，如果喜甜可放） 封盖启动搅拌机，搅拌 20",
+      "sourceLine": 38
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/drink/酒酿醪糟/酒酿醪糟.md",
+      "detail": "向糯米饭中加入 600g 清水帮助酒曲翻拌均匀。静置 2-3 分钟后发现糯米饭吸饱水分。这次加水可以让酒酿首次发酵便汤汁丰富",
+      "sourceLine": 29
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/drink/酒酿醪糟/酒酿醪糟.md",
+      "detail": "放置于 28 ～ 32°C 环境下发酵 24 ～ 48 小时。发酵期间不可剧烈摇晃或移动",
+      "sourceLine": 32
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/drink/酒酿醪糟/酒酿醪糟.md",
+      "detail": "酒酿会一直持续发酵。如果想停止发酵，可以上锅蒸 10 分钟杀菌，或放入冰箱冷藏",
+      "sourceLine": 37
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/drink/酒酿醪糟/酒酿醪糟.md",
+      "detail": "将 800g 糯米淘洗干净，倒入清水中浸泡 6 ～ 8 小时（冬季建议泡 8 ～ 10 小时），泡至米粒饱满",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/drink/酒酿醪糟/酒酿醪糟.md",
+      "detail": "沥干糯米，放入蒸布中，隔水蒸 40 ～ 60 分钟。每 20 分钟打开锅盖翻动一次确保蒸熟均匀",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/乡村啤酒鸭.md",
+      "detail": "加鸭肉翻炒 4 分钟 2 分钟后加入所有的香料 3 分钟的时候加入所有的料头（生姜，大蒜，小米辣）",
+      "sourceLine": 66
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/乡村啤酒鸭.md",
+      "detail": "烧鸭肉 30 分钟 10 分钟的时候加 盐 （3 克） 生抽( 10 ml ) 老抽( 5 ml) 20 分钟 加入所有的辅料 （青椒和红椒段） 29 分钟加入 蒜苗段 和 大葱段 翻炒 1 分钟",
+      "sourceLine": 72
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/凉拌鸡丝/凉拌鸡丝.md",
+      "detail": "继续煮 5-7 分钟，如果是非冷冻肉煮 5 分钟，冷冻肉煮 7 分钟",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/卤菜/卤菜.md",
+      "detail": "牛腱子放入锅中焯水 2-3 分钟，捞出并用热水冲洗干净表面的浮沫",
+      "sourceLine": 73
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/卤菜/卤菜.md",
+      "detail": "盖上高压锅盖，上汽后继续烹饪 25-30 分钟",
+      "sourceLine": 75
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/台式卤肉饭/台式卤肉饭.md",
+      "detail": "呛入米酒 25 ml ，水加到淹过猪肉，加入白胡椒粉、五香粉、八角、香叶、水煮蛋，沸腾后转小火卤 1 小时。 注意: 不同酱油的咸淡不一，卤的时候务必试味道，太甜加酱油，太咸加点糖或水调整。 小火炖煮过程中，每隔 15 分钟 搅拌检查一次，",
+      "sourceLine": 60
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/咖喱肥牛/咖喱肥牛.md",
+      "detail": "加入肥牛卷以及牛奶，盖上锅盖再小火煮 2-3 分钟即可出锅（用勺子搅拌食材，注意力度，避免肥牛卷破碎）",
+      "sourceLine": 44
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/商芝肉.md",
+      "detail": "商芝入沸水锅中煮软捞出，去除老茎、杂质，淘洗干净，切成 3 cm 长的段，放入碗中,加酱油（5 克）、精盐（1 克）、熟猪油（10 克）拌匀，盖在肉片上，另将鸡汤（100 克）放入一小碗中，加酱油（5 克）、精盐（0.5 克）、料酒（15 ",
+      "sourceLine": 52
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/啤酒鸭/啤酒鸭.md",
+      "detail": "倒入啤酒，没过鸭肉，加入盐、鸡精，然后中火将鸭子烧 30 分钟（牙口不好的话可以再多烧 5 分钟）。",
+      "sourceLine": 55
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/回锅肉/回锅肉.md",
+      "detail": "开中火，辣椒放过锅中干煸 30-45 秒后取出",
+      "sourceLine": 71
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+      "detail": "上色煎制： 迅速加入彻底脱水的 750g 排骨，转中大火翻炒。煎制约 2-3 分钟，至排骨两面微微金黄，且均匀裹满焦糖色。",
+      "sourceLine": 72
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+      "detail": "加入土豆： 40 分钟后打开锅盖，将泡在水里的 300g 土豆捞出沥干，下入锅中。重新盖上锅盖，继续小火焖煮 15-20 分钟，直到用筷子能轻松扎透土豆块。",
+      "sourceLine": 79
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+      "detail": "调味收汁： 打开锅盖，加入 3g 盐（此时可尝一下汤汁，根据个人口味酌情微调）。转大火开始翻炒收汁，大约需要 3-5 分钟。直到汤汁变得浓稠，均匀地挂在排骨和土豆上即可关火。",
+      "sourceLine": 80
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/奥尔良风味烤鸡腿/奥尔良风味烤鸡腿.md",
+      "detail": "将整个锅放入冰箱冷藏层冷藏 2 - 4 小时，时间越长越入味。",
+      "sourceLine": 34
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/奥尔良风味烤鸡腿/奥尔良风味烤鸡腿.md",
+      "detail": "放入烤箱上层，按照如下参数烘烤： _上层 60 ℃, 下层 60 ℃, 上下层烘烤, 15-20 分钟定时_",
+      "sourceLine": 43
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/孜然牛肉.md",
+      "detail": "大🔥炒 1 分钟后关火再翻炒 30 秒保证受热均匀即可出锅",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+      "detail": "第一步：焯水 清洗后的鸡肝放入锅内，加入凉水淹没鸡肝，并放入 100g 切段的大葱、70g 切片的姜和 30ml 料酒 开大火，待水沸腾调至中火并撇去浮沫后等待5-10分钟 关火，捞出过凉水并清洗干净 清洗干净后切片，备用",
+      "sourceLine": 47
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+      "detail": "第二步：炒制 开中火。锅内加入 30ml 食用油，等待 10 秒使油升温 加入 50g 切片的大葱和 50g 切丁的姜，翻炒爆香 爆香后加入切片的鸡肝，翻炒至微微发黄 加入蒜苗，翻炒 30 秒，断生后调至为小火 加入调味料 食用盐 5g 鸡",
+      "sourceLine": 54
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/小酥肉.md",
+      "detail": "将裹好粉的肉条用筷子夹入油锅中，捋成自己喜欢的形状，炸 3~5 分钟定型。目测颜色微黄，用锅铲翻动感受倒略微有些硬了就可以。具体时间受肉块大小、油温、裹粉程度影响。",
+      "sourceLine": 84
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/尖叫牛蛙/尖叫牛蛙.md",
+      "detail": "加大火力，大火收汁半分钟，加入青红辣椒圈，再煮 10 秒准备起锅",
+      "sourceLine": 62
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/巴基斯坦牛肉咖喱/巴基斯坦牛肉咖喱.md",
+      "detail": "倒入番茄蓉，持续搅拌 2-3 分钟，等待它越变越红",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/广式萝卜牛腩/广式萝卜牛腩.md",
+      "detail": "牛腩整块焯水，加入 2 片姜和一把葱结，等水开之后煮 5-10 分钟，然后捞出切件",
+      "sourceLine": 56
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/徽派红烧肉/徽派红烧肉.md",
+      "detail": "锅中加入 150 ml 食用油，倒入五花肉，煎炸 2 分钟 后，加入盐，翻炒五花肉，2 分钟 后出锅",
+      "sourceLine": 44
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/意式烤鸡.md",
+      "detail": "放入预热至 180 度的烤箱中，烤 30-40 分钟或至熟",
+      "sourceLine": 36
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+      "detail": "准备工作: 香菇提前浸泡 2 - 3 小时至变软。腐竹提前浸泡 30 分钟至变软",
+      "sourceLine": 56
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+      "detail": "放入冷却好的羊腩，用筷子搅拌大约 2 - 5 分钟直至出现金黄色",
+      "sourceLine": 66
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+      "detail": "如果要吃萝卜土豆，则削皮切成 2cm 厚片倒入锅中煮 10 - 15 分钟（或煮至想要吃的口感），如果是高压锅则在加压煮 5 分钟",
+      "sourceLine": 87
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/梅菜扣肉/梅菜扣肉.md",
+      "detail": "起锅烧油，加入五花肉，中火油炸直至两面金黄色（3-5 分钟）",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/洋葱炒猪肉.md",
+      "detail": "原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀",
+      "sourceLine": 43
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/淄博烧烤/淄博烧烤.md",
+      "detail": "继续烤制约 2 - 3 分钟，至*两面焦黄、边缘微焦*后取下",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/清蒸鳜鱼/清蒸鳜鱼.md",
+      "detail": "炒制过程： 锅里加水，水量大一些，水热后放入鳜鱼，盖上锅盖，大火蒸制 8 - 10 分钟，蒸鱼四字窍门：汽大火足 蒸鱼过程，另起一个过热油，油需要烧到冒烟 蒸制结束后，倒掉蒸鱼的水，去除姜片，放上葱丝，浇上热油 在倒入生抽或蒸鱼豉油即可上桌",
+      "sourceLine": 43
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md",
+      "detail": "加盖中火煮沸，转小火慢顿 30 分钟，慢炖期间，间隔 10 分钟搅拌一次防止粘锅",
+      "sourceLine": 50
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/湘祁米夫鸭/湘祁米夫鸭.md",
+      "detail": "翻炒鸭肉和米粉有湿感，铲出入碗中，高压锅放水蒸 20-25 分钟",
+      "sourceLine": 48
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/烤鸡翅.md",
+      "detail": "将烤盘放入烤箱中层，烤 15-20 分钟",
+      "sourceLine": 39
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/烤鸡翅.md",
+      "detail": "取出烤盘，将鸡翅翻面，再烤 15-20 分钟，直到熟透",
+      "sourceLine": 40
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+      "detail": "炒锅中加入冷水，放入全部羊排块，水沸腾后继续焯水 2 - 3 分钟，捞出备用。",
+      "sourceLine": 52
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+      "detail": "加入饮用水没过所有食材。如果使用高压锅，上汽后压 30 分钟。如果使用普通锅，炖煮 80 分钟。",
+      "sourceLine": 54
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+      "detail": "中大火煎 6 - 7 分钟，直至羊排中的油脂被煎出，*表面呈金黄酥脆状态*。",
+      "sourceLine": 56
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/牛排/牛排.md",
+      "detail": "从冰箱中取出牛排解冻。 如果牛排处于冰冻状态，需提前一晚转移至冷藏室，并在烹饪前半小时放置在常温中。 请勿将牛排置于水中或加热解冻。",
+      "sourceLine": 49
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/牛排/牛排.md",
+      "detail": "将炉灶打开高火（见附录对于火力大小的说明），同时锅中加入橄榄油，热锅 15-30 秒。",
+      "sourceLine": 66
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/牛排/牛排.md",
+      "detail": "如果您使用了土豆作为配菜，可以将土豆放入碗中，然后放进微波炉加热 10 分钟，或者放入开水煮 3-5 分钟。",
+      "sourceLine": 69
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/牛排/牛排.md",
+      "detail": "单面煎制 1.5 分钟（这个时间适用于 2-3cm 厚大约的牛排。如果您的牛排更薄，考虑将这个时间缩短为 1 分钟。如果您的牛排更厚，考虑将这个时间增加至 2-2.5 分钟。）",
+      "sourceLine": 70
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/牛排/牛排.md",
+      "detail": "翻面，再煎制 1.5 分钟。 对于西冷牛排和菲力牛排，您需要使用筷子或者锅铲将牛排竖起来，煎它的侧面约 30 秒。",
+      "sourceLine": 71
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/牛排/牛排.md",
+      "detail": "将香料和大蒜放置在牛排上，用汤匙舀起锅中的油，不断地淋在牛排上。这个过程持续 30 秒，随后将牛排翻面，再重复这个过程 30 秒。 您可以通过观察油淋在牛排表面时的状态来判断当前的火候。如果油淋在牛排上时冒泡并且油的颜色没有变成深褐色，则油",
+      "sourceLine": 77
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/牛排/牛排.md",
+      "detail": "将牛排盛出放在案板上，用锡箔纸包裹，等待 5-10 分钟。这个过程（称为醒肉）的作用是利用牛排自身的温度继续加热，锁住水分。",
+      "sourceLine": 83
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+      "detail": "将猪皮，剁成不超过 10cm 小块，用清水浸泡 12 小时，然后冷水下锅，加入姜 10g、料酒 50ml 后，汆烫 5-10 分钟，捞出放入冷水中",
+      "sourceLine": 26
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/猪肉烩酸菜.md",
+      "detail": "锅中加入油，开中火，放入姜蒜末爆香，放入五花肉和排骨。将五花肉和排骨煎至金黄，倒入 10 克五香粉和 15 克 生抽酱油，用铲子翻动 1 ～ 2 分钟。",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/猪肉烩酸菜.md",
+      "detail": "等待 1.5 ～ 2 小时，直至五花肉软烂 （可以用筷子轻松扎穿）",
+      "sourceLine": 48
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/田螺酿/田螺酿.md",
+      "detail": "大锅烧水，水开后放入田螺焯烫 1-2 分钟（时间不可太久，螺肉会老）",
+      "sourceLine": 65
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/田螺酿/田螺酿.md",
+      "detail": "开盖，放入剩余的新鲜薄荷叶和紫苏叶，再焖 2-3 分钟",
+      "sourceLine": 95
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/白菜猪肉炖粉条.md",
+      "detail": "加入白菜帮子，加入食用盐、生抽，炒一分钟（如果粘锅，烹入 10ml 水）",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/空气炸锅脆皮现腌炸鸡/空气炸锅脆皮现腌炸鸡.md",
+      "detail": "打开炸篮翻面，在鸡翅表面补喷或者刷薄油，再以 180°C 炸 6 分钟。",
+      "sourceLine": 70
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/空气炸锅脆皮现腌炸鸡/空气炸锅脆皮现腌炸鸡.md",
+      "detail": "如需要再以 200°C 炸 1-2 分钟补脆上色（可迭代进行，先炸 1 分钟观察再决定是否继续）。",
+      "sourceLine": 72
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/粉蒸肉.md",
+      "detail": "若未达到此状态，则继续加热 10 - 15 分钟，直至肉质软烂，油脂渗出",
+      "sourceLine": 55
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+      "detail": "排骨与姜片放入冷水中，大火加热至水沸腾、出现大量泡沫后转中火，待水持续沸腾时再转小火焯水 2–3 分钟，捞出备用。",
+      "sourceLine": 46
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+      "detail": "在锅中倒入足够量的食用油进行深炸（油量依据锅具大小而定，建议约 300 ml 供一般家庭使用），待油温升至约 170°C 后，下排骨炸制 3–5 分钟，直至表面略呈金黄色，捞出控油。",
+      "sourceLine": 48
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+      "detail": "将炸好的排骨倒入炒制糖水的锅中，迅速翻炒 30 秒后，依次加入香醋 5 ml、生抽 5 ml、蚝油 5 ml、鸡精 2 g、番茄酱 10 g、五香粉 0.5 g，再次翻炒 30 秒，使调料均匀裹覆排骨，然后加入开水至刚好没过排骨。",
+      "sourceLine": 50
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+      "detail": "用大火将锅中液体煮沸后，加入老抽 5 ml 进行上色，并快速收汁；若排骨块较大，可转小火焖煮 5–10 分钟以便更好地入味，切勿采用中火长时间炖煮 20 分钟，以免损伤口感。",
+      "sourceLine": 51
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧猪蹄/红烧猪蹄.md",
+      "detail": "把锅内的食材全部倒入高压锅中，高压锅中需要 15 分钟（如果同学没有高压锅，可放在锅中大火转小火熬制即可）",
+      "sourceLine": 52
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧肉/南派红烧肉.md",
+      "detail": "爆出香味后（约 5-10 秒内），先不要加开水，而是立刻将焯过水的五花肉倒入锅中大火翻炒，让肉块均匀裹上糖色并煸炒出油脂。待闻到肉香后，再倒入开水至没过全部肉，盖上锅盖，转中小火炖煮 50 分钟-60 分钟（高压锅则为 40 分钟）；",
+      "sourceLine": 54
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧肉/南派红烧肉.md",
+      "detail": "盖上锅盖煮至沸腾后，每隔 25 分钟打开盖子将浮在表面的油和沫捞出；",
+      "sourceLine": 56
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧肉/简易红烧肉.md",
+      "detail": "猪五花肉切大块（约 4.5cm ，冷冻半小时至一小时更好切）",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧鸡翅.md",
+      "detail": "如果鸡翅不新鲜，可在打完花刀之后用姜水泡 10-20 分钟。",
+      "sourceLine": 55
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧鸡翅.md",
+      "detail": "起锅开火，锅中加入清水没过所有鸡翅，冷水下锅放入处理好的鸡翅，加入 20ml 黄酒或料酒、2 片姜片（约 5g），开大火烧至沸腾，沸腾后保持大火继续煮 2-3 分钟，撇去浮沫。",
+      "sourceLine": 57
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧鸡翅.md",
+      "detail": "待油温至 5 成热，加入 15g 冰糖，开大火将冰糖熬至完全融化，冰糖融化变色后转小火，继续炒至冰糖呈枣红色，立即放入控干水分的鸡翅，快速翻炒 1-2 分钟，使每只鸡翅均匀裹上糖色。",
+      "sourceLine": 60
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧鸡翅.md",
+      "detail": "沿锅边淋入 15ml 料酒或黄酒，15ml 生抽，快速翻炒 10 秒。",
+      "sourceLine": 62
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧鸡翅.md",
+      "detail": "盖上锅盖，开中火烧煮 7-8 分钟。",
+      "sourceLine": 65
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/红烧鸡翅.md",
+      "detail": "转大火，保持不断翻炒，将汤汁烧至粘稠状态（约 1-2 分钟）。",
+      "sourceLine": 67
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/羊排焖面/羊排焖面.md",
+      "detail": "加入清水没过羊肉，大火煮沸之后，让其继续煮 10 分钟，之后小火炖煮 30 分钟。",
+      "sourceLine": 37
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/老妈蹄花/老妈蹄花.md",
+      "detail": "高压锅中放入猪蹄、当归、白芷、白胡椒粉、姜片，上汽后压三十分钟，放入白芸豆，再压十分钟，这个时候如果汤底是奶白色，那么恭喜是正确的（如果中途需要加水，只能加热水）",
+      "sourceLine": 51
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/老式锅包肉/老式锅包肉.md",
+      "detail": "炸制肉片： 第一次炸制： 锅中加入食用油，加热至 170℃（六成热）。 将肉片逐片放入油中，炸至表面定型，表面挂浆不粘筷子，肉上浮，颜色浅黄，约 30 秒（取决于肉片大小），捞出备用。 第二次炸制： 油温升至 200℃（七成热）。 将所有肉",
+      "sourceLine": 81
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/老式锅包肉/老式锅包肉.md",
+      "detail": "炒制： 锅中留 20ml 底油， 倒入调好的糖醋汁，大火加热至沸腾，熬至汤汁粘稠，约 30-60 秒。 可选：盛出 1/2 的糖醋汁，可以让后面翻炒更加方便 放入炸好的肉片、葱丝、蒜片、胡萝卜丝、香菜段，浇上前面盛出的糖醋汁，快速翻炒 3 ",
+      "sourceLine": 92
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/萝卜炖羊排.md",
+      "detail": "将剩余的葱姜料酒，花椒，冰糖，白芷（可选），盐放入锅中，盖锅等待上汽后计时，中火炖大约 15 分钟。 如没有高压锅，则放入普通锅中，炖大约 40 分钟到 1 小时。",
+      "sourceLine": 44
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/萝卜炖羊排.md",
+      "detail": "再开火，中火，高压锅上汽再炖 10 分钟，普通锅盖盖再炖 20 分钟",
+      "sourceLine": 49
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/葱烧鸡腿.md",
+      "detail": "等待 2-3 分钟让鸡腿丁底部煎出焦壳，再翻炒到所有面都变色、鸡肉完全断生。",
+      "sourceLine": 53
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/葱烧鸡腿.md",
+      "detail": "开盖，下入小葱段和 2g 熟白芝麻（可选），翻炒 5-10 秒即可关火出锅。",
+      "sourceLine": 57
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/虎皮肘子.md",
+      "detail": "在油炸过程中，使用锅铲或其他耐高温厨具将锅中的油均匀淋到猪肘未被浸没的部分，如果条件允许应以 3 分钟的间隔翻转猪肘，使其油炸均匀。",
+      "sourceLine": 78
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/虎皮肘子.md",
+      "detail": "等待肉汤沸腾，沸腾后等待 1-2 分钟关火，此时锅内的肉汤呈红棕色粘稠状",
+      "sourceLine": 103
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/西红柿土豆炖牛肉/西红柿土豆炖牛肉.md",
+      "detail": "备菜: 土豆去皮、切成 5cm 大块，备用 西红柿切十字花刀，开水烫后去皮，把中间的芯去掉，切 3cm 小块备用 葱切 4g 的葱花出来，剩下的掰成 5-8cm 大段 牛肉泡凉水半小时去血水，或凉水下锅煮至表面变白捞出，期间撇去浮末 洋葱切",
+      "sourceLine": 48
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/西红柿土豆炖牛肉/西红柿土豆炖牛肉.md",
+      "detail": "制作 全程中火 凉水没过牛肉，放入高压锅，放入葱段，姜片，放入 20g 料酒，上汽压 20 分钟 取出牛肉后，切 5cm 大块，挑出姜，汤盛到一个大碗里一会炖煮用 倒油，油四到五成热以后下花椒八角香叶，出香味之后糊之前挑出不用 下入牛肉，葱",
+      "sourceLine": 56
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/西红柿土豆炖牛肉/西红柿土豆炖牛肉.md",
+      "detail": "炖煮 中火开锅后，全程小火 出锅前 30-40 分钟 加土豆并调味 依据个人口味边尝边加糖盐，合适为止 筷子戳牛肉软烂后出锅！",
+      "sourceLine": 67
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/西红柿牛腩/西红柿牛腩.md",
+      "detail": "另起锅 2L 水烧开，加入 2cm 两段葱段、两片姜片、八角、料/黄酒 5-10ml，放入焯好的牛肉，盖盖炖制（砂锅 1 小时，高压锅炖肉模式 45 分钟），筷子能轻松插透就证明炖好了",
+      "sourceLine": 30
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/西红柿牛腩/西红柿牛腩.md",
+      "detail": "开锅后大火继续炒制 3-5 分钟",
+      "sourceLine": 37
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md",
+      "detail": "蒸制： 在蒸锅或电蒸炉中加入水 (500ml)，烧开。 将装有白鱔的盘子放入蒸锅，盖上锅盖。 用中大火蒸约 8-10 分钟 （视白鱔段大小调整时间），至白鱔熟透但不过老 （肉质变白，无血水）。",
+      "sourceLine": 67
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/辣椒炒肉.md",
+      "detail": "加入腌制好的猪肉倒入锅内翻炒 2 分钟，再加入干煸过的青椒翻炒 1 分钟。",
+      "sourceLine": 47
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/酱排骨/酱排骨.md",
+      "detail": "起锅烧热水，放入排骨、姜片、料酒，煮开后用勺子舀去白色油沫，2-3 分钟后出锅",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/酱排骨/酱排骨.md",
+      "detail": "大火煮 30 分钟，加入老抽上色，再煮 10 分钟",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/酱牛肉/酱牛肉.md",
+      "detail": "加盐后，继续小火 90 分钟（注：每 30 分钟确认水位线，要求至少达到牛肉面高度的 80%）",
+      "sourceLine": 53
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/青椒酿/青椒酿.md",
+      "detail": "转中小火，盖上锅盖焖煮 5-8 分钟，至汤汁浓稠、青椒变软",
+      "sourceLine": 80
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/青椒酿/青椒酿.md",
+      "detail": "虾滑易熟，焖煮时间可缩短至 4-5 分钟",
+      "sourceLine": 94
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/香干肉丝.md",
+      "detail": "2-3 分钟，看火大小，将青椒丝放入锅中混合，翻炒。",
+      "sourceLine": 50
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/香干肉丝.md",
+      "detail": "倒入淀粉与水的混合物勾芡，加入盐 3g，鸡精 2g，翻炒 2-3 分钟出锅。",
+      "sourceLine": 52
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.md",
+      "detail": "加入辣椒翻炒均匀（大约 1-2 分钟）",
+      "sourceLine": 53
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/鱼香茄子/鱼香茄子.md",
+      "detail": "锅中倒入 300ml 油，开小火（小火容易掌控），等油温七成热（小火大约 40 秒，有烟冒出）放入茄子炸两分钟，当茄子边缘微黄就捞出。多出的油可以盛出以后炒菜用。",
+      "sourceLine": 51
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/黄油鸡.md",
+      "detail": "翻炒 3-5 分钟，直至*酱汁颜色变深且油花浮出*",
+      "sourceLine": 97
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/黄油鸡.md",
+      "detail": "小火炖 10-12 分钟，使鸡肉完全熟透且吸收酱汁",
+      "sourceLine": 101
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/meat_dish/黄瓜炒肉.md",
+      "detail": "放入黄瓜，加入盐 2 克，大火翻炒均匀半分钟，出锅 如果无法保证大火，可能会有点生。可以考虑增加到 50 秒。",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/炸薯条/炸薯条.md",
+      "detail": "5~10 分钟时可以拿出锅体晃动使薯条受热均匀也防止粘连。",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/炸薯条/炸薯条.md",
+      "detail": "10 分钟~15 分钟时，拿出锅体，往已经干了的薯条表面喷 1 层面积为薯条表面积 2/3 的油。",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/牛油火锅底料.md",
+      "detail": "放入 (色拉油 || 菜籽油)、纯猪油，等待锅中油温下降到 五成热(150±10°C) 时放入 糍粑辣椒 持续翻炒 5-8 分钟。",
+      "sourceLine": 68
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/牛油火锅底料.md",
+      "detail": "转用 中小火 慢熬出味（约 25-30 分钟），过滤去渣。",
+      "sourceLine": 84
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/空气炸锅羊排/空气炸锅羊排.md",
+      "detail": "锡纸碗放上烤架，羊排放在烤架上，撒上罗勒碎，黄油或烧烤料放在羊排上，空气炸锅 180° 10 分钟",
+      "sourceLine": 33
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/空气炸锅羊排/空气炸锅羊排.md",
+      "detail": "羊排翻面，撒上罗勒碎，黄油（从锡纸碗里舀上来）或烧烤料放在羊排上，空气炸锅 180° 5 分钟（可以视个人喜好加一点时间，这里写的是不会焦的时间）",
+      "sourceLine": 34
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/速冻水饺.md",
+      "detail": "频率不需要太高，平均每 30 秒摇 3 秒，饺子浮起后不需要再做此步。",
+      "sourceLine": 26
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/速冻水饺.md",
+      "detail": "所有饺子浮起后（下饺子后约 8 分钟）用铲子或漏勺把饺子铲入盘或碗中，装盘后即可食用。",
+      "sourceLine": 28
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/速冻汤圆/速冻汤圆.md",
+      "detail": "如果没熟，再加热 1 分钟。",
+      "sourceLine": 28
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/速冻馄饨.md",
+      "detail": "将水倒入电饭煲中，按炖或煮的模式运行 35 分钟，此时揭开电饭煲应看到水为沸腾状态。",
+      "sourceLine": 30
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/semi-finished/速冻馄饨.md",
+      "detail": "盖上电饭煲，按同样炖或煮的模式运行 20 分钟。",
+      "sourceLine": 40
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/勾芡香菇汤/勾芡香菇汤.md",
+      "detail": "倒入开水 300ml ，调中火再煮 3-5 分钟",
+      "sourceLine": 36
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/小米粥.md",
+      "detail": "搅拌使得小米不会粘连锅底，继续用大火熬 6-10 分钟，注意用中间穿插搅拌几次。",
+      "sourceLine": 26
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/小米粥.md",
+      "detail": "改中火、文火熬 15-20 分钟，锅盖要错开一条缝，千万不能让小米油溜掉哟，中间继续搅拌几次，不要糊锅底",
+      "sourceLine": 27
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/排骨山药玉米汤/排骨山药玉米汤.md",
+      "detail": "翻炒排骨： 热锅，倒入 10ml 食用油，等待 10 秒让油温升高。 放入剩余大约 10g 姜片爆香。 放入全部准备好的排骨，保持中火翻炒大约 1 分钟，至排骨表面微焦。",
+      "sourceLine": 49
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/排骨苦瓜汤/排骨苦瓜汤.md",
+      "detail": "苦瓜中间切为两半，清除干净内部的种子和苦瓜瓤，切为 0.5 ± 0.3 cm 的苦瓜条，洗净 使用汤锅进行烹饪 汤锅倒入水 1100ml 和排骨，大火 等待水沸腾后将苦瓜和虾皮下锅转小火，放等待 120~240 分钟（在 120 分钟之后可",
+      "sourceLine": 36
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/昂刺鱼豆腐汤/昂刺鱼豆腐汤.md",
+      "detail": "煎鱼前，先用生姜片擦一下锅防止粘锅，倒入油（油量为 15ml * 鱼的条数 ），烧热后放入鱼煎 2~3 分钟，期间需要晃动一下鱼，防止粘底，且需要翻一次身",
+      "sourceLine": 37
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/玉米排骨汤/玉米排骨汤.md",
+      "detail": "先下入玉米，放入胡椒粉，盖盖小火炖二十分钟，然后放入胡萝卜，盖盖继续小火炖四十分钟",
+      "sourceLine": 54
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/紫菜蛋花汤.md",
+      "detail": "紫菜烧开后 3 分钟，将打好的蛋液徐徐倒入锅内，30 秒既可起锅。",
+      "sourceLine": 31
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/羊肉汤/羊肉汤.md",
+      "detail": "5 分钟后，加入白胡椒粉、盐，继续煮沸 5 分钟",
+      "sourceLine": 44
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/腊八粥.md",
+      "detail": "将步骤 1 中准备好的盛有绿豆、红豆、花生、黄豆、豌豆、红腰豆的玻璃碗中的水分分离倒出，其余原料倒入粥锅中，加入 1 升饮用水（或漫过食材 1 拇指块），大火煮沸，煮沸后合上锅盖，小火煮 30 分钟。",
+      "sourceLine": 69
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/菌菇炖乳鸽/菌菇炖乳鸽.md",
+      "detail": "把乳鸽放到高压缩或者瓦罐中、倒入的水要没过乳鸽，放入生姜 20 g，玉米 200 g、菌菇 100 g 注意：高压锅 30 分钟，瓦罐需在水烧开后转小火慢炖 40-60 分钟",
+      "sourceLine": 34
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+      "detail": "再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟",
+      "sourceLine": 36
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/凉粉/凉粉.md",
+      "detail": "将煮好的淀粉倒入容器中冷藏 2-4 小时。",
+      "sourceLine": 63
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/利提巧卡.md",
+      "detail": "将利提放在烤盘上，烤 25-30 分钟，期间翻面一次，直至*表面金棕色且有裂纹*",
+      "sourceLine": 88
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/利提巧卡.md",
+      "detail": "将茄子、番茄、土豆放在明火上直接烤，或放入 200°C 烤箱烤 20-25 分钟，直至*外皮焦黑、内部完全软烂*",
+      "sourceLine": 94
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/印度烤饼.md",
+      "detail": "揉面 8-10 分钟",
+      "sourceLine": 51
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/印度烤饼.md",
+      "detail": "烤 1-2 分钟，直至*底面出现金棕色斑点且面饼开始鼓泡*",
+      "sourceLine": 72
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/印度烤饼.md",
+      "detail": "翻面，继续烤 1-2 分钟",
+      "sourceLine": 73
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/印度烤饼.md",
+      "detail": "烤 3-5 分钟，直至*表面金黄且鼓起*",
+      "sourceLine": 81
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/印度焖饭.md",
+      "detail": "放入洋葱薄片，翻炒至*深金棕色且酥脆*（约 12-15 分钟，需耐心）",
+      "sourceLine": 84
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/印度焖饭.md",
+      "detail": "放入米饭，大火煮 5-6 分钟，直至*米粒约七成熟*（外部软、芯部仍有硬度）",
+      "sourceLine": 92
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/印度焖饭.md",
+      "detail": "然后转最小火，焖 25-30 分钟",
+      "sourceLine": 107
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/咸肉菜饭.md",
+      "detail": "如果加入冬笋，切薄片后冷水下锅煮 10 分钟去涩味",
+      "sourceLine": 38
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "detail": "首先，将酵母和 *30℃ 的温水* 用刮刀或厨具混合均匀，静置 5 分钟。之后与面粉混合，搅拌均匀。此时的酵头应该是特别粘稠的面糊。",
+      "sourceLine": 86
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "detail": "用布盖上面糊，将面糊放置到温暖的地方进行发酵，时长为 45 ~ 60 分钟。",
+      "sourceLine": 90
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "detail": "用手掌下部推开面团，然后对折再次推开，直至表面没有干粉结块。这时的面团还不是很光滑。 >如果在此过程中使用面板，可能会有少部分的粘连，这时可以用刮板或者刀将其铲下。 > >如果的面团成型但却比较硬，那么说明水分过少。这时可以在表面用湿润的手",
+      "sourceLine": 125
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "detail": "使用喷壶将至少是当前面团三倍大的容器内喷上一层植物油（也可用手涂抹均匀），将面团放入并盖上布，发酵 1 小时。 >如发酵发生问题，请参阅酵头制作下对于发酵失败的解决方法。 > >发酵后的面团表面应当是有粘性的。如果没有，可在表面用湿润的手或",
+      "sourceLine": 133
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "detail": "在托盘或模具内，发酵 30 ~ 45 分钟 。 >如发酵发生问题，请参阅酵头制作下对于发酵失败的解决方法。",
+      "sourceLine": 146
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "detail": "放入烤箱，上下火 180℃ 烤制 30 分钟，然后调 165 ℃ 再烤 10 分钟。 >不同的烤箱的温度不一样。在烤制过程中，观察面包，如果 30 分钟后没有明显的变色，那么温度过低。这时提高 5 ~ 10 ℃ 或多烘烤 5 ~ 10 分钟",
+      "sourceLine": 159
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.md",
+      "detail": "6 分钟后，用毛巾或隔热手套取出碗，可以看见米饭已经八分熟",
+      "sourceLine": 43
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.md",
+      "detail": "取出腊肠饭，放入 青菜碗，高火 4-5 分钟",
+      "sourceLine": 45
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.md",
+      "detail": "在腊肠饭上摆好青菜，磕入鸡蛋，看个人喜好继续高火 40-60 秒",
+      "sourceLine": 46
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/意式肉酱面/意式肉酱面.md",
+      "detail": "锅中加水，烧开后放入意面（等待 6 - 12 分钟）",
+      "sourceLine": 32
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/扬州炒饭/扬州炒饭.md",
+      "detail": "将午餐肉，青豆，胡萝卜，玉米粒，虾倒入锅中翻炒 1-2 分钟，装盘备用",
+      "sourceLine": 52
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/扬州炒饭/扬州炒饭.md",
+      "detail": "调至小火（如果油温过高可以关火 1-2 分钟），放入米饭，用铲子快速砸击米饭并翻炒，保证米饭均匀沾到油且粒粒分明",
+      "sourceLine": 55
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/扬州炒饭/扬州炒饭.md",
+      "detail": "转大火，倒入其他所有备用配料，快速翻炒 1-2 分钟",
+      "sourceLine": 57
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/披萨饼皮/披萨饼皮.md",
+      "detail": "用差不多三倍大面团的容器装好，密封，冰箱冷藏（4 度） 等待 8~12 小时，一般晚上做第二天就可以用",
+      "sourceLine": 57
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/日式咖喱饭/日式咖喱饭.md",
+      "detail": "微波炉：单人份高火 2-3 分钟",
+      "sourceLine": 64
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md",
+      "detail": "关小火，加入 250g 水（或出汁），开回大火加热等待 3 分钟",
+      "sourceLine": 48
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md",
+      "detail": "微波炉：单人份高火 2-3 分钟",
+      "sourceLine": 59
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/汤面.md",
+      "detail": "将较难煮熟的食材放入锅中（比如半熟肉类、香菇类、等最先放入锅中）。为保证煮熟，可在沸腾后计时 10 分钟，特别难熟的大块食材可追加 5 分钟。",
+      "sourceLine": 31
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/汤面.md",
+      "detail": "将面食放入锅中，适当搅拌确保面和汤充分接触，使液面保持轻微沸腾，煮 5 分钟。加入面后液面易产生白色泡沫，可适当抬起锅盖通气或者撤下锅盖。",
+      "sourceLine": 32
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/汤面.md",
+      "detail": "将易于煮熟的食材如青菜类放入锅中，适当搅拌以充分浸没，煮 2-5 分钟",
+      "sourceLine": 33
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/滕州菜煎饼.md",
+      "detail": "开中小火加热 2 分钟至底部微黄，用锅铲将整张菜煎饼翻面，继续加热 2 分钟至另一面微黄、油润",
+      "sourceLine": 57
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/炒意大利面/炒意大利面.md",
+      "detail": "待水烧开，下入面条，中火煮 15 - 20 分钟（这个面通常比较硬，捞起来之前最好尝一下，中心如果有一点硬，需要继续煮）",
+      "sourceLine": 28
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/炒意大利面/炒意大利面.md",
+      "detail": "热锅倒入食用油，待油温中热，下入面条翻炒一分钟（如果太干，加入少量水）",
+      "sourceLine": 30
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/烙饼/烙饼.md",
+      "detail": "大火烙一分钟，打开盖子，将饼翻个面再烙一分钟",
+      "sourceLine": 32
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/照烧鸡腿饭.md",
+      "detail": "蔬菜焯水 1-2 分钟煮熟捞起",
+      "sourceLine": 58
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/照烧鸡腿饭.md",
+      "detail": "加入调好的酱汁，盖好盖子中小火（在燃气灶上使用小火）焖 5-10 分钟熟透，酱汁浓稠起泡即可",
+      "sourceLine": 61
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/煮泡面加蛋.md",
+      "detail": "等待约 3 至 4 分钟，即可",
+      "sourceLine": 33
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/米饭/煮锅蒸米饭.md",
+      "detail": "盖上锅盖，转小火加热 10-15 分钟（根据对软糯程度的喜好），中途切勿打开锅盖",
+      "sourceLine": 27
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/米饭/电饭煲蒸米饭.md",
+      "detail": "将米在电饭煲中闷 10-15 分钟。",
+      "sourceLine": 32
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/红芸豆拌饭.md",
+      "detail": "使用高压锅：放入红芸豆和 600ml 水，盖好锅盖，大火上气后转中火，压 15-20 分钟，直至*豆子用手指可轻松压碎*",
+      "sourceLine": 68
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/红芸豆拌饭.md",
+      "detail": "使用普通锅：放入红芸豆和足量水，大火煮沸后转中火，煮 60-90 分钟，直至豆子完全软烂",
+      "sourceLine": 69
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/红芸豆拌饭.md",
+      "detail": "放入切碎的洋葱，翻炒至*金棕色*（约 6-8 分钟）",
+      "sourceLine": 76
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/红芸豆拌饭.md",
+      "detail": "大火煮沸后转小火，炖 15-20 分钟",
+      "sourceLine": 83
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/茄子肉煎饼/茄子肉煎饼.md",
+      "detail": "用筷子或勺子把裹了面糊的茄片、肉片放入锅中，先煎至两面金黄，再煎3-6分钟（煎的过程中，食用油会变少，可再添加食用油）",
+      "sourceLine": 55
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/葱油拌面.md",
+      "detail": "保持小火，耐心煸炒约 15-20 分钟，直至葱段变得焦黄酥脆。",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/葱油拌面.md",
+      "detail": "放入 面条，根据面条包装说明，煮至熟透（通常 3-8 分钟，以包装说明为准）。",
+      "sourceLine": 49
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/蛋包饭.md",
+      "detail": "先放入洋葱丁翻炒 1 分钟，出香味后加入胡萝卜、玉米粒、青豆继续翻炒 2 分钟",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/螺蛳粉.md",
+      "detail": "下米粉，煮 3-5 分钟，期间用筷子搅拌，防止米粉粘在一起",
+      "sourceLine": 38
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/豆角焖面/豆角焖面.md",
+      "detail": "加入上述定量的食用油，手持锅柄，离灶 5cm 处，摇晃锅，使食用油充分挂满锅的三分之二（自下而上）。 > ps：不粘锅请忽略上述操作，静待3-5秒油热即可。",
+      "sourceLine": 60
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/豆角焖面/豆角焖面.md",
+      "detail": "放入全部的姜和全部的葱段，翻炒爆香 5 秒（注意！此时有油飞溅的危险，建议带上手套或做好防护措施）。",
+      "sourceLine": 64
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/酱拌荞麦面/酱拌荞麦面.md",
+      "detail": "荞麦面下冷水煮熟，8-10 分钟 后捞出沥干备用",
+      "sourceLine": 27
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/陕西油泼面/陕西油泼面.md",
+      "detail": "放入面条，用筷子轻轻搅动防止粘连，煮至面条浮起后再煮 1-2 分钟",
+      "sourceLine": 48
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/韭菜盒子.md",
+      "detail": "热锅，加入食用油，放入包好的韭菜盒子，煎至两面金黄，约 3-4 分钟。",
+      "sourceLine": 36
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/鲜肉烧卖.md",
+      "detail": "大火蒸 8-10 分钟即可",
+      "sourceLine": 70
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/鹰嘴豆炸饼.md",
+      "detail": "大火煮沸后转中火，煮 25-30 分钟，直至*鹰嘴豆用手指可以轻松压碎*",
+      "sourceLine": 77
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/鹰嘴豆炸饼.md",
+      "detail": "放入切碎的洋葱，翻炒至*金棕色*（约 6-8 分钟）",
+      "sourceLine": 83
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/鹰嘴豆炸饼.md",
+      "detail": "大火煮沸后转小火，炖 15-20 分钟，期间可用铲子背面压碎一些鹰嘴豆使汤汁变稠",
+      "sourceLine": 90
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/staple/鹰嘴豆炸饼.md",
+      "detail": "炸 1-2 分钟，翻面炸至*两面金黄*",
+      "sourceLine": 107
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/template/示例菜/示例菜.md",
+      "detail": "加水没过所有食材，沸腾后，将火调小然后等待 15 - 20 分钟",
+      "sourceLine": 65
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/乾隆白菜/乾隆白菜.md",
+      "detail": "撒上熟白芝麻，装盘即可食用；若时间充裕，可静置 5 分钟待其入味后再食用",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/凉拌木耳/凉拌木耳.md",
+      "detail": "起锅烧水，水开后放入木耳, 大火煮 1.5-2 分钟。",
+      "sourceLine": 39
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/凉拌豆腐.md",
+      "detail": "放入 豆腐 块，煮 1-2 分钟，以去除豆腥味并使豆腐口感更紧实。",
+      "sourceLine": 39
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/凉拌金针菇.md",
+      "detail": "放入 金针菇，煮 1-2 分钟，至金针菇变软。",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/印度土豆花菜.md",
+      "detail": "放入切碎的洋葱，翻炒至*洋葱变透明微黄*（约 3-4 分钟）",
+      "sourceLine": 56
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/印度土豆花菜.md",
+      "detail": "加入切碎的番茄，翻炒至*番茄软烂*（约 2-3 分钟）",
+      "sourceLine": 58
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/印度土豆花菜.md",
+      "detail": "盖上锅盖，转中小火，焖 12-15 分钟，期间每 3-4 分钟打开翻炒一次防止粘锅",
+      "sourceLine": 63
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/印度葫芦丸子.md",
+      "detail": "将丸子分批放入油中，炸 4-5 分钟，直至*表面金黄酥脆*",
+      "sourceLine": 70
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/印度葫芦丸子.md",
+      "detail": "放入切碎的洋葱，翻炒至*洋葱变成金棕色*（约 5-7 分钟）",
+      "sourceLine": 76
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/印度葫芦丸子.md",
+      "detail": "将炸好的丸子轻轻放入酱汁中，小火炖 3-5 分钟，使丸子吸收酱汁",
+      "sourceLine": 82
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/地三鲜/地三鲜.md",
+      "detail": "尽可能除去青椒表面的水分，避免后续炸的时候炸水。考虑使用厨房纸或风干半小时。",
+      "sourceLine": 43
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/地三鲜/地三鲜.md",
+      "detail": "加入土豆，煎炸大约 3-4 分钟，以显示金黄色、筷子能轻松扎透为准。",
+      "sourceLine": 50
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/地三鲜/地三鲜.md",
+      "detail": "加入茄子，煎炸大约 2-3 分钟，待其到大约 7 分熟，以茄子变软、边缘微焦且吐出多余油脂为准。",
+      "sourceLine": 52
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/手撕包菜/手撕包菜.md",
+      "detail": "锅中加入 30 ml 食用油，倒入包菜翻炒，大火翻炒 1 分钟 后，加入 3 g 盐 ，继续翻炒 2 分钟 后取出备用",
+      "sourceLine": 47
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/拔丝土豆/拔丝土豆.md",
+      "detail": "起锅烧油，放入土豆块，缓缓翻滚煎炸 5-7 分钟 ，直至筷子可以插进土豆",
+      "sourceLine": 32
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/椒盐玉米/椒盐玉米.md",
+      "detail": "玉米粒都是剥好的，直接解冻即可，温水泡 15 分钟或者灶上开水煮 5 分钟。",
+      "sourceLine": 30
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/榄菜肉末四季豆/榄菜肉末四季豆.md",
+      "detail": "如果家里没有晾油瓶的话，也可以不用滑锅，放入油之后，直接加入肉末开始煸炒，小火煸炒两分钟，炒出猪油。",
+      "sourceLine": 34
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/洋葱炒鸡蛋/洋葱炒鸡蛋.md",
+      "detail": "起锅烧油，倒入鸡蛋，一面煎炸 30-45 S ，翻面继续翻炒，反复 2-3 分钟 后散上料酒出锅",
+      "sourceLine": 32
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/清炒花菜.md",
+      "detail": "放入 花菜 朵，煮 2-3 分钟，至花菜颜色变浅，口感稍微软化。",
+      "sourceLine": 32
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/清蒸南瓜.md",
+      "detail": "盖上锅盖，保持大火蒸 15-20 分钟，直至南瓜变软，可以用筷子轻松穿透。",
+      "sourceLine": 30
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/炒土豆和胡萝卜蒸菜.md",
+      "detail": "把弄散了混合好的，土豆和胡萝卜丝，使用电蒸锅蒸5分钟/蒸锅在上气后大火蒸5分钟",
+      "sourceLine": 39
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/炒土豆和胡萝卜蒸菜.md",
+      "detail": "开大火后 15 秒先道友加葱翻炒，把葱炒香/炒 40 秒,加入混合的土豆和胡萝卜丝翻炒",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/炒茄子.md",
+      "detail": "如果打算放肉末，先用 10 ml（如果是纯瘦肉，用 15 ml）油中火炒至变色（约 1 分钟），然后盛出备用。",
+      "sourceLine": 43
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/炒青菜.md",
+      "detail": "中火或大火热锅后，锅内放入 10-15ml 食用油。再等待 30 秒让油温升高。",
+      "sourceLine": 30
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/炒青菜.md",
+      "detail": "倒入计算好的清水，水位应当完全浸润或即将没过青菜，加入食盐 （2g * 份数），继续翻炒约 1 分钟。",
+      "sourceLine": 33
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/烤茄子/烤茄子.md",
+      "detail": "将茄子放入烤箱中层或者上层，烤制 12-15 分钟 （茄子表面有褶皱，且能按压 0.3-0.5cm 的深度即可）",
+      "sourceLine": 38
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/烤茄子/烤茄子.md",
+      "detail": "再次将茄子放入烤箱，将烤箱温度设置为 200℃ ，烤制 4-7 分钟",
+      "sourceLine": 42
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/白灼菜心/白灼菜心.md",
+      "detail": "将菜心根茎在沸水中烫 1 分钟，直到根茎颜色变成深绿。再将整个菜心放到锅中烫熟 1 分钟，捞起来码入盘中",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/糖拌西红柿/糖拌西红柿.md",
+      "detail": "用筷子插入西红柿的菊花，在燃气上转动烤 10 秒（或用开水冲 30 秒），直到西红柿皮卷边",
+      "sourceLine": 29
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/素炒豆角.md",
+      "detail": "转中小火，盖上锅盖焖制 8-10 分钟",
+      "sourceLine": 43
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/红烧茄子.md",
+      "detail": "加入（份数 * 5）g 的油，放入大蒜、葱花，翻炒 15 秒，放入青辣椒块翻炒 30 秒，放入西红柿翻炒 30 秒。",
+      "sourceLine": 50
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/芹菜拌茶树菇/芹菜拌茶树菇.md",
+      "detail": "（如果是芹菜苗这一步略过）将切好的芹菜条放入锅中焯水，大约 20 秒放入芹菜叶,5 秒后关火全部捞出过凉水，备用",
+      "sourceLine": 41
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/蒜蓉空心菜/蒜蓉空心菜.md",
+      "detail": "放入蒜末，小火炒 10 到 15 秒煸香",
+      "sourceLine": 33
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/蒜蓉空心菜/蒜蓉空心菜.md",
+      "detail": "接着不需使用筷子，而是使用铲子快速翻炒已软化的空心菜 15 - 20 秒，使之受热更均匀，撒入盐 2 g ，白糖 3 g，生抽 8 ml。",
+      "sourceLine": 35
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/蒜蓉西兰花.md",
+      "detail": "放入 西兰花，保持大火 煮 2-3 分钟，至 西兰花 颜色变翠绿，口感变软。",
+      "sourceLine": 34
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/西红柿炒鸡蛋.md",
+      "detail": "加入 西红柿块，锅铲拍打并翻炒 20 秒，或至西红柿软烂",
+      "sourceLine": 49
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+      "detail": "倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后等待 4 - 5 分钟",
+      "sourceLine": 37
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/话梅煮毛豆/话梅煮毛豆.md",
+      "detail": "加入开水，倒入毛豆、话梅，水煮 20-30 分钟",
+      "sourceLine": 26
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/鸡蛋羹/微波炉鸡蛋羹.md",
+      "detail": "将此碗及内容物放入微波炉中，容器表面覆盖保鲜膜或以可微波瓷盘加盖（注意：不得密封，必须留有涨缩量）加热 2 分钟(500W)。",
+      "sourceLine": 37
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/鸡蛋羹/微波炉鸡蛋羹.md",
+      "detail": "小心地取下保鲜膜或其他覆盖物，然后继续加热 2 分钟。",
+      "sourceLine": 38
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.md",
+      "detail": "开中火蒸10 分钟, 10 分钟之后关火再闷上5 分钟。",
+      "sourceLine": 52
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.md",
+      "detail": "开大火蒸5 分钟，要保持锅中水一直处于沸腾状态，否则要延长时间。每隔2 分钟开盖一次释放水蒸气，开盖过晚蛋羹容易变成蜂窝状；开盖太早/频繁蒸的时间需要久一些。",
+      "sourceLine": 53
+    },
+    {
+      "code": "duration_ambiguous",
+      "path": "dishes/vegetable_dish/鸡蛋花/鸡蛋花.md",
+      "detail": "使用筷子或搅拌器，顺着一个方向搅打蛋液，直至蛋清与蛋黄完全混合均匀，颜色一致。（此过程约需 1 - 2 分钟）",
+      "sourceLine": 30
+    },
+    {
       "code": "empty_step",
       "path": "dishes/aquatic/油焖大虾/油焖大虾.md",
-      "detail": "dishes/aquatic/油焖大虾/油焖大虾.md :: step 9"
+      "detail": "dishes/aquatic/油焖大虾/油焖大虾.md :: step 9",
+      "sourceLine": 48
     },
     {
       "code": "empty_step",
       "path": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md",
-      "detail": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md :: step 4"
+      "detail": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md :: step 4",
+      "sourceLine": 36
     },
     {
       "code": "empty_step",
       "path": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md",
-      "detail": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md :: step 5"
+      "detail": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md :: step 5",
+      "sourceLine": 37
     },
     {
       "code": "equipment_removed",
@@ -2606,6 +4291,396 @@
       "code": "external_link_removed",
       "path": "dishes/vegetable_dish/金钱蛋.md",
       "detail": "dishes/vegetable_dish/金钱蛋.md"
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/aquatic/油焖大虾/油焖大虾.md",
+      "detail": "大火烧开转小火盖盖子闷（中途不能再加汤水，不要开盖）",
+      "sourceLine": 43
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/aquatic/白灼虾/白灼虾.md",
+      "detail": "锅内倒入料酒，盖上锅盖，中火 1 分钟，小火 5 分钟，关火 5 分钟。",
+      "sourceLine": 45
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/aquatic/糖醋鲤鱼/糖醋鲤鱼.md",
+      "detail": "开大火将锅烧热，然后倒入之前准备的料汁，大火烧开，转小火",
+      "sourceLine": 62
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/aquatic/葱油桂鱼/葱油桂鱼.md",
+      "detail": "在铁锅中倒入 15g 植物油，用中小火慢熬 5 分钟，不要用大火，否则油会挥发很快",
+      "sourceLine": 64
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/aquatic/阳朔啤酒鱼/阳朔啤酒鱼.md",
+      "detail": "放入煎好的鱼，大火烧开后转中小火，盖上锅盖焖煮 15-20 分钟",
+      "sourceLine": 59
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/aquatic/香煎翘嘴鱼/香煎翘嘴鱼.md",
+      "detail": "开大火将锅烧热，迅速改小火，锅中放油，尽量保持整个锅表面有油，将鱼沿锅边划入锅内（先煎鱼背面）",
+      "sourceLine": 52
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/aquatic/鳊鱼炖豆腐/鳊鱼炖豆腐.md",
+      "detail": "大火烧开后，放入老豆腐，豆腐贴在锅边，加入食盐，转小火",
+      "sourceLine": 60
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/aquatic/鳊鱼炖豆腐/鳊鱼炖豆腐.md",
+      "detail": "小火烧 10-15 分钟，然后大火收点汁，即可出锅",
+      "sourceLine": 61
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/breakfast/茶叶蛋.md",
+      "detail": "大火煮开之后，转中小火煮 15 分钟 > 中火煮15 分钟之后，捞出料渣，鸡蛋再浸泡一会口感更佳",
+      "sourceLine": 44
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/condiment/山西炒西红柿酱.md",
+      "detail": "持续翻炒并按压西红柿，直到大部分果肉明显软化，较大的块状逐渐散开，锅中开始出现连续的酱汁。根据锅内状态将火力调整为中火或中小火。汁水充足时保持中火；酱汁逐渐浓稠时可以调整为中小火。无需刻意使用最小火，应保持酱汁能够继续受热、缓慢翻滚的状态。",
+      "sourceLine": 66
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/condiment/山西炒西红柿酱.md",
+      "detail": "继续使用中火或中小火翻炒，使生抽和食盐均匀混合，并继续按压尚未完全软化的西红柿块。此时西红柿应基本失去明显的硬质块状，逐渐形成具有一定流动性的浓稠酱汁。",
+      "sourceLine": 74
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/condiment/简易版炒糖色.md",
+      "detail": "再向锅中倒入 100ml 油，与第一步间隔越短越好，此时锅为大火中火都可以，着急的话可以大火",
+      "sourceLine": 30
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/dessert/胡萝卜甜糕.md",
+      "detail": "大火煮沸后转中小火，保持*缓慢沸腾*状态",
+      "sourceLine": 43
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/drink/冬瓜茶.md",
+      "detail": "煮冬瓜： 此时冬瓜出了很多水, 倒入锅中 大火煮开，然后转中小火慢慢熬制 1~2 个小时，中途多搅拌防止糊锅。",
+      "sourceLine": 30
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/drink/印度奶茶.md",
+      "detail": "大火煮沸后转小火，煮 2 分钟，让香料的味道充分释出",
+      "sourceLine": 44
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/drink/印度奶茶.md",
+      "detail": "中火加热，注意观察，当奶茶开始*冒泡上升*时立即转小火（牛奶极易溢出）",
+      "sourceLine": 47
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/drink/酸梅汤/酸梅汤.md",
+      "detail": "开中大火煮沸，盖盖，转小火煮 40 分钟，为头煎",
+      "sourceLine": 40
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/drink/酸梅汤/酸梅汤.md",
+      "detail": "药材重新装回锅内再 600 毫升的水，开大火煮沸，盖盖，转中火，再煮 20 分钟为二煎",
+      "sourceLine": 42
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/农家一碗香/农家一碗香.md",
+      "detail": "肥肉出现金黄色的时候，加大火力到中火，将瘦肉一起放入锅中翻炒。",
+      "sourceLine": 40
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/冷吃兔.md",
+      "detail": "开大火升高油温，油温 8 成热时下入兔肉，炸制过程转中小火，炸至兔肉微微焦黄时捞出兔肉。",
+      "sourceLine": 58
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/口水鸡/口水鸡.md",
+      "detail": "大火烧开后，转中小火 20 分钟关火",
+      "sourceLine": 47
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+      "detail": "加水长炖： 此时电热水壶已沸腾，直接加入 700ml 滚烫的开水（水量需没过排骨），大火烧开。随后盖上锅盖，转小火持续焖煮 40 分钟。",
+      "sourceLine": 78
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+      "detail": "干辣椒切段；起锅，大火烧热转小火；放入干辣椒焙干至微微发糊，捞起备用；花椒焙干至有香味，捞起备用",
+      "sourceLine": 69
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+      "detail": "第一步：焯水 清洗后的鸡肝放入锅内，加入凉水淹没鸡肝，并放入 100g 切段的大葱、70g 切片的姜和 30ml 料酒 开大火，待水沸腾调至中火并撇去浮沫后等待5-10分钟 关火，捞出过凉水并清洗干净 清洗干净后切片，备用",
+      "sourceLine": 47
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+      "detail": "第二步：炒制 开中火。锅内加入 30ml 食用油，等待 10 秒使油升温 加入 50g 切片的大葱和 50g 切丁的姜，翻炒爆香 爆香后加入切片的鸡肝，翻炒至微微发黄 加入蒜苗，翻炒 30 秒，断生后调至为小火 加入调味料 食用盐 5g 鸡",
+      "sourceLine": 54
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/小酥肉.md",
+      "detail": "大火将温加热至 150° 后，转小火保持温度。",
+      "sourceLine": 83
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/新疆大盘鸡/新疆大盘鸡.md",
+      "detail": "调至中火，将水烧开，调制中小火慢炖入味",
+      "sourceLine": 39
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/水煮肉片.md",
+      "detail": "加入 800 毫升清水（根据实际情况选择），大火烧开，转小火调味，加入食用盐 2.5g，鸡精 1.5g，1g 白砂糖提鲜，1g 胡椒粉，5g 水淀粉（根据实际情况选择）将汤汁收浓稠一点。",
+      "sourceLine": 73
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/水煮肉片.md",
+      "detail": "汤汁开后，开小火将腌制好的肉片分开依次下锅，然后开中火将肉片烫熟，用锅铲轻轻推动一下避免粘连，待汤汁烧开，肉片熟后捞出放入碗中配菜上，再将原汤倒入（不超过菜品）。",
+      "sourceLine": 74
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md",
+      "detail": "热锅加入油，加入冰糖小火搅拌至焦糖色即可，加入切好的五花肉，中火翻炒上色",
+      "sourceLine": 48
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md",
+      "detail": "加盖中火煮沸，转小火慢顿 30 分钟，慢炖期间，间隔 10 分钟搅拌一次防止粘锅",
+      "sourceLine": 50
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md",
+      "detail": "小火慢炖汤汁剩三分之一的时，调成中火收汁出锅。",
+      "sourceLine": 51
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+      "detail": "锅内加入 4kg 水，放入猪皮，葱 10g，姜片 10g，八角 10g，花椒 5g，大火烧开后，小火煲煮 90 分钟至猪皮软烂",
+      "sourceLine": 29
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/猪肉烩酸菜.md",
+      "detail": "倒入纯净水至刚好没过食材，加入 2 颗大料，转大火，直到锅中水沸腾。转中火，盖锅盖焖煮。",
+      "sourceLine": 47
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/猪肉烩酸菜.md",
+      "detail": "掀开锅盖，开大火收汤，翻动锅中食材直至锅中剩余水分只覆盖锅底，转小火，准备调味。",
+      "sourceLine": 49
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+      "detail": "排骨与姜片放入冷水中，大火加热至水沸腾、出现大量泡沫后转中火，待水持续沸腾时再转小火焯水 2–3 分钟，捞出备用。",
+      "sourceLine": 46
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+      "detail": "用大火将锅中液体煮沸后，加入老抽 5 ml 进行上色，并快速收汁；若排骨块较大，可转小火焖煮 5–10 分钟以便更好地入味，切勿采用中火长时间炖煮 20 分钟，以免损伤口感。",
+      "sourceLine": 51
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/红烧猪蹄/红烧猪蹄.md",
+      "detail": "把锅内的食材全部倒入高压锅中，高压锅中需要 15 分钟（如果同学没有高压锅，可放在锅中大火转小火熬制即可）",
+      "sourceLine": 52
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/红烧肉/南派红烧肉.md",
+      "detail": "爆出香味后（约 5-10 秒内），先不要加开水，而是立刻将焯过水的五花肉倒入锅中大火翻炒，让肉块均匀裹上糖色并煸炒出油脂。待闻到肉香后，再倒入开水至没过全部肉，盖上锅盖，转中小火炖煮 50 分钟-60 分钟（高压锅则为 40 分钟）；",
+      "sourceLine": 54
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/红烧鸡翅.md",
+      "detail": "待油温至 5 成热，加入 15g 冰糖，开大火将冰糖熬至完全融化，冰糖融化变色后转小火，继续炒至冰糖呈枣红色，立即放入控干水分的鸡翅，快速翻炒 1-2 分钟，使每只鸡翅均匀裹上糖色。",
+      "sourceLine": 60
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/羊排焖面/羊排焖面.md",
+      "detail": "加入清水没过羊肉，大火煮沸之后，让其继续煮 10 分钟，之后小火炖煮 30 分钟。",
+      "sourceLine": 37
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/西红柿土豆炖牛肉/西红柿土豆炖牛肉.md",
+      "detail": "炖煮 中火开锅后，全程小火 出锅前 30-40 分钟 加土豆并调味 依据个人口味边尝边加糖盐，合适为止 筷子戳牛肉软烂后出锅！",
+      "sourceLine": 67
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/酱牛肉/酱牛肉.md",
+      "detail": "水开之后，大火转为小火，持续加热 90 分钟，加盐",
+      "sourceLine": 52
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/麻婆豆腐/麻婆豆腐.md",
+      "detail": "开大火，水沸腾后立马转入中火，等待大约 10 分钟",
+      "sourceLine": 51
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/meat_dish/黄油鸡.md",
+      "detail": "大火煮沸后转中火，煮 15 分钟，直至*所有材料完全软烂*",
+      "sourceLine": 88
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/soup/山药南瓜炖鸡汤.md",
+      "detail": "将焯好的鸡肉、山药、板栗、姜片放入锅中，加水没过食材，大火烧开后转小火炖 30 分钟",
+      "sourceLine": 38
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/soup/排骨山药玉米汤/排骨山药玉米汤.md",
+      "detail": "炖煮过程： 在锅中一次性加入 1500ml - 2000ml 饮用水。 放入全部准备好的胡萝卜、玉米和山药。 大火烧开后转小火，盖上锅盖，慢炖 40 分钟。",
+      "sourceLine": 53
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/soup/排骨苦瓜汤/排骨苦瓜汤.md",
+      "detail": "苦瓜中间切为两半，清除干净内部的种子和苦瓜瓤，切为 0.5 ± 0.3 cm 的苦瓜条，洗净 使用汤锅进行烹饪 汤锅倒入水 1100ml 和排骨，大火 等待水沸腾后将苦瓜和虾皮下锅转小火，放等待 120~240 分钟（在 120 分钟之后可",
+      "sourceLine": 36
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/soup/昂刺鱼豆腐汤/昂刺鱼豆腐汤.md",
+      "detail": "待鱼全部煎好之后，倒入开水、5ml 料酒、姜片，小火转至大火，盖上锅盖、大火煮 10 分钟（水要稍微多一些，后面会蒸发掉一些）",
+      "sourceLine": 38
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/soup/腊八粥.md",
+      "detail": "将步骤 1 中准备好的盛有绿豆、红豆、花生、黄豆、豌豆、红腰豆的玻璃碗中的水分分离倒出，其余原料倒入粥锅中，加入 1 升饮用水（或漫过食材 1 拇指块），大火煮沸，煮沸后合上锅盖，小火煮 30 分钟。",
+      "sourceLine": 69
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/soup/黄瓜皮蛋汤.md",
+      "detail": "小火炒至皮蛋和大蒜表面有些焦黄，加入水，转大火烧开",
+      "sourceLine": 39
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/凉粉/凉粉.md",
+      "detail": "往锅中倒入 600g 水，大火煮开后转为小火。",
+      "sourceLine": 51
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/手工水饺.md",
+      "detail": "大火烧开水后放入饺子，调至中火",
+      "sourceLine": 71
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md",
+      "detail": "关小火，加入 250g 水（或出汁），开回大火加热等待 3 分钟",
+      "sourceLine": 48
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/汤面.md",
+      "detail": "先大火将水加热至沸腾，后调至中火",
+      "sourceLine": 30
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/照烧鸡腿饭.md",
+      "detail": "加入调好的酱汁，盖好盖子中小火（在燃气灶上使用小火）焖 5-10 分钟熟透，酱汁浓稠起泡即可",
+      "sourceLine": 61
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/红芸豆拌饭.md",
+      "detail": "使用高压锅：放入红芸豆和 600ml 水，盖好锅盖，大火上气后转中火，压 15-20 分钟，直至*豆子用手指可轻松压碎*",
+      "sourceLine": 68
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/红芸豆拌饭.md",
+      "detail": "使用普通锅：放入红芸豆和足量水，大火煮沸后转中火，煮 60-90 分钟，直至豆子完全软烂",
+      "sourceLine": 69
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/红芸豆拌饭.md",
+      "detail": "大火煮沸后转小火，炖 15-20 分钟",
+      "sourceLine": 83
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/鹰嘴豆炸饼.md",
+      "detail": "大火煮沸后转中火，煮 25-30 分钟，直至*鹰嘴豆用手指可以轻松压碎*",
+      "sourceLine": 77
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/staple/鹰嘴豆炸饼.md",
+      "detail": "大火煮沸后转小火，炖 15-20 分钟，期间可用铲子背面压碎一些鹰嘴豆使汤汁变稠",
+      "sourceLine": 90
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/vegetable_dish/炒青菜.md",
+      "detail": "中火或大火热锅后，锅内放入 10-15ml 食用油。再等待 30 秒让油温升高。",
+      "sourceLine": 30
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/vegetable_dish/红烧茄子.md",
+      "detail": "开大火，热锅，加入 500 毫升的油，当能看到锅里的油冒出一丝烟时，调至小火，将茄块用筷子夹入到油锅，待所有的茄块下锅之后，调至中火，直到茄块变金黄色时捞出，将油倒出。",
+      "sourceLine": 49
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/vegetable_dish/葱煎豆腐.md",
+      "detail": "倒入豆腐，翻炒，加入盐与鸡精，中火翻炒 1 分钟后倒入 10 ML 水，大火收汁。",
+      "sourceLine": 41
+    },
+    {
+      "code": "heat_level_ambiguous",
+      "path": "dishes/vegetable_dish/金钱蛋.md",
+      "detail": "鸡蛋冷水下锅，大火煮开转小火煮 8 分钟",
+      "sourceLine": 43
     },
     {
       "code": "image_removed",
@@ -9269,257 +11344,308 @@
     {
       "code": "prose_without_step",
       "path": "dishes/aquatic/红烧鲤鱼.md",
-      "detail": "dishes/aquatic/红烧鲤鱼.md :: 注：下文所述的鱼是购买时卖家简易处理后的，已刮鱼鳞已去内脏。"
+      "detail": "dishes/aquatic/红烧鲤鱼.md :: 注：下文所述的鱼是购买时卖家简易处理后的，已刮鱼鳞已去内脏。",
+      "sourceLine": 29
     },
     {
       "code": "prose_without_step",
       "path": "dishes/condiment/简易版炒糖色.md",
-      "detail": "dishes/condiment/简易版炒糖色.md :: **要求**：在开火前，必须将 400ml 开水和所有准备好的葱姜蒜辅料放置在灶台手边，确保 1 秒内可以拿取。"
+      "detail": "dishes/condiment/简易版炒糖色.md :: ⚠️ **高能预警与预处理**：",
+      "sourceLine": 25
     },
     {
       "code": "prose_without_step",
       "path": "dishes/condiment/简易版炒糖色.md",
-      "detail": "dishes/condiment/简易版炒糖色.md :: ⚠️ **高能预警与预处理**："
+      "detail": "dishes/condiment/简易版炒糖色.md :: 炒糖色的最后一步（加水/加料）为连续且必须快速响应的操作。一旦糖色到达临界点，几秒钟的迟疑就会导致发苦。",
+      "sourceLine": 26
     },
     {
       "code": "prose_without_step",
       "path": "dishes/condiment/简易版炒糖色.md",
-      "detail": "dishes/condiment/简易版炒糖色.md :: 炒糖色的最后一步（加水/加料）为连续且必须快速响应的操作。一旦糖色到达临界点，几秒钟的迟疑就会导致发苦。"
+      "detail": "dishes/condiment/简易版炒糖色.md :: **要求**：在开火前，必须将 400ml 开水和所有准备好的葱姜蒜辅料放置在灶台手边，确保 1 秒内可以拿取。",
+      "sourceLine": 27
     },
     {
       "code": "prose_without_step",
       "path": "dishes/dessert/戚风蛋糕/戚风蛋糕.md",
-      "detail": "dishes/dessert/戚风蛋糕/戚风蛋糕.md :: 空气炸锅热风循环极强且离发热管极近，直接使用烤箱温度会导致顶部焦糊而内部夹生。请严格遵守以下降温与遮盖流程："
+      "detail": "dishes/dessert/戚风蛋糕/戚风蛋糕.md :: 空气炸锅热风循环极强且离发热管极近，直接使用烤箱温度会导致顶部焦糊而内部夹生。请严格遵守以下降温与遮盖流程：",
+      "sourceLine": 111
     },
     {
       "code": "prose_without_step",
       "path": "dishes/drink/可乐桶.md",
-      "detail": "dishes/drink/可乐桶.md :: 柠檬的处理"
+      "detail": "dishes/drink/可乐桶.md :: 柠檬的处理",
+      "sourceLine": 33
     },
     {
       "code": "prose_without_step",
       "path": "dishes/drink/海边落日/海边落日.md",
-      "detail": "dishes/drink/海边落日/海边落日.md :: 柠檬的处理"
+      "detail": "dishes/drink/海边落日/海边落日.md :: 柠檬的处理",
+      "sourceLine": 46
     },
     {
       "code": "prose_without_step",
       "path": "dishes/drink/金汤力/金汤力.md",
-      "detail": "dishes/drink/金汤力/金汤力.md :: 柠檬的处理"
+      "detail": "dishes/drink/金汤力/金汤力.md :: 柠檬的处理",
+      "sourceLine": 34
     },
     {
       "code": "prose_without_step",
       "path": "dishes/drink/金菲士/金菲士.md",
-      "detail": "dishes/drink/金菲士/金菲士.md :: 柠檬的处理"
+      "detail": "dishes/drink/金菲士/金菲士.md :: 柠檬的处理",
+      "sourceLine": 37
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/卤菜/卤菜.md",
-      "detail": "dishes/meat_dish/卤菜/卤菜.md :: 建议在此之前查看炒糖色教程"
+      "detail": "dishes/meat_dish/卤菜/卤菜.md :: 建议在此之前查看炒糖色教程",
+      "sourceLine": 56
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/回锅肉/回锅肉.md",
-      "detail": "dishes/meat_dish/回锅肉/回锅肉.md :: 注意，此步骤**操作要迅速，小心糊锅**"
+      "detail": "dishes/meat_dish/回锅肉/回锅肉.md :: 注意，此步骤**操作要迅速，小心糊锅**",
+      "sourceLine": 59
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
-      "detail": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md :: 相较于简单版本，这里更加推荐使用二荆条与生花生。并且加入了莴笋陪衬花生的香脆与鸡肉的松软"
+      "detail": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md :: 相较于简单版本，这里更加推荐使用二荆条与生花生。并且加入了莴笋陪衬花生的香脆与鸡肉的松软",
+      "sourceLine": 78
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/无骨鸡爪/无骨鸡爪.md",
-      "detail": "dishes/meat_dish/无骨鸡爪/无骨鸡爪.md :: 这一步可以省略，此步骤大约花费 2 小时"
+      "detail": "dishes/meat_dish/无骨鸡爪/无骨鸡爪.md :: 这一步可以省略，此步骤大约花费 2 小时",
+      "sourceLine": 63
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ```"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 所谓\"酿\"，就是找一个中空的管状食材作为容器，把调好味的肉馅塞进去，再煎或焖熟。",
+      "sourceLine": 36
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ```text"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 以两道已收录的酿菜为例：",
+      "sourceLine": 38
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: └── ... 万物皆可酿"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 将\"容器\"与\"馅料\"解耦，二者独立变化、自由组合：",
+      "sourceLine": 56
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: └── 混合馅 implements MeatFilling  // 猪肉 + 虾滑，猪肉 + 螺肉..."
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ```text",
+      "sourceLine": 58
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 冬瓜酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 抽象层（Abstract Wrapper）：管状物（CylindricalContainer）",
+      "sourceLine": 59
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 南瓜花酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 青椒酿 extends CylindricalContainer",
+      "sourceLine": 60
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 柚子酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 苦瓜酿 extends CylindricalContainer",
+      "sourceLine": 61
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 猪肉馅 implements MeatFilling"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 茄子酿 extends CylindricalContainer",
+      "sourceLine": 62
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 番茄酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 螺蛳酿 extends CylindricalContainer",
+      "sourceLine": 63
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 笋酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 豆腐酿 extends CylindricalContainer",
+      "sourceLine": 64
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 苦瓜酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 香菇酿 extends CylindricalContainer",
+      "sourceLine": 65
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 茄子酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 南瓜花酿 extends CylindricalContainer",
+      "sourceLine": 66
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 蒜酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 柚子酿 extends CylindricalContainer",
+      "sourceLine": 67
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 虾滑馅 implements MeatFilling"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 笋酿 extends CylindricalContainer",
+      "sourceLine": 68
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 蛋酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 冬瓜酿 extends CylindricalContainer",
+      "sourceLine": 69
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 螺蛳酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 香芋酿 extends CylindricalContainer",
+      "sourceLine": 70
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 豆腐酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 蒜酿 extends CylindricalContainer",
+      "sourceLine": 71
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 豆芽酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 番茄酿 extends CylindricalContainer",
+      "sourceLine": 72
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 青椒酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 豆芽酿 extends CylindricalContainer",
+      "sourceLine": 73
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 香芋酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 蛋酿 extends CylindricalContainer",
+      "sourceLine": 74
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 香菇酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 香菌酿 extends CylindricalContainer",
+      "sourceLine": 75
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 香菌酿 extends CylindricalContainer"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: └── ... 万物皆可酿",
+      "sourceLine": 76
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 鱼肉馅 implements MeatFilling"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 实现层（Filling Implementation）：肉馅（MeatFilling）",
+      "sourceLine": 78
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 以两道已收录的酿菜为例："
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 猪肉馅 implements MeatFilling",
+      "sourceLine": 79
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 实现层（Filling Implementation）：肉馅（MeatFilling）"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 虾滑馅 implements MeatFilling",
+      "sourceLine": 80
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 将\"容器\"与\"馅料\"解耦，二者独立变化、自由组合："
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ├── 鱼肉馅 implements MeatFilling",
+      "sourceLine": 81
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 所谓\"酿\"，就是找一个中空的管状食材作为容器，把调好味的肉馅塞进去，再煎或焖熟。"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: └── 混合馅 implements MeatFilling  // 猪肉 + 虾滑，猪肉 + 螺肉...",
+      "sourceLine": 82
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 抽象层（Abstract Wrapper）：管状物（CylindricalContainer）"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: ```",
+      "sourceLine": 83
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
-      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 换一个 wrapper 就是一道新菜，换一种 filling 又是一个变体。"
+      "detail": "dishes/meat_dish/桂林十八酿/桂林十八酿.md :: 换一个 wrapper 就是一道新菜，换一种 filling 又是一个变体。",
+      "sourceLine": 85
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/牛排/牛排.md",
-      "detail": "dishes/meat_dish/牛排/牛排.md :: 注：本过程适用于制作 2-3cm 厚、5-7 成熟的牛排。如果您喜欢不同的熟度，考虑将前半部分煎制时间在此基础上增加或缩短 20-30%。"
+      "detail": "dishes/meat_dish/牛排/牛排.md :: 注：本过程适用于制作 2-3cm 厚、5-7 成熟的牛排。如果您喜欢不同的熟度，考虑将前半部分煎制时间在此基础上增加或缩短 20-30%。",
+      "sourceLine": 64
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/红烧肉/南派红烧肉.md",
-      "detail": "dishes/meat_dish/红烧肉/南派红烧肉.md :: 建议在此之前查看炒糖色教程"
+      "detail": "dishes/meat_dish/红烧肉/南派红烧肉.md :: 建议在此之前查看炒糖色教程",
+      "sourceLine": 38
     },
     {
       "code": "prose_without_step",
       "path": "dishes/meat_dish/青椒酿/青椒酿.md",
-      "detail": "dishes/meat_dish/青椒酿/青椒酿.md :: 虾滑酿青椒在广西也很常见，属于正统吃法，非邪修~"
+      "detail": "dishes/meat_dish/青椒酿/青椒酿.md :: 虾滑酿青椒在广西也很常见，属于正统吃法，非邪修~",
+      "sourceLine": 87
     },
     {
       "code": "prose_without_step",
       "path": "dishes/staple/印度烤饼.md",
-      "detail": "dishes/staple/印度烤饼.md :: **方法一：平底锅（推荐）**"
+      "detail": "dishes/staple/印度烤饼.md :: **方法一：平底锅（推荐）**",
+      "sourceLine": 67
     },
     {
       "code": "prose_without_step",
       "path": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
-      "detail": "dishes/staple/基础牛奶面包/基础牛奶面包.md :: 有了酵头，那就成功一半了！"
+      "detail": "dishes/staple/基础牛奶面包/基础牛奶面包.md :: 酵头是预发酵的产物，通过预发酵，不仅可以提升成功率，而且更长的发酵时间会让面包的风味更好。如果有条件，酵头应该发酵 4 天以达到最佳风味。但对新手来说， 30 分钟的发酵的酵头所呈现的成品就已经很可观了。接下来制作酵头。",
+      "sourceLine": 82
     },
     {
       "code": "prose_without_step",
       "path": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
-      "detail": "dishes/staple/基础牛奶面包/基础牛奶面包.md :: 酵头是预发酵的产物，通过预发酵，不仅可以提升成功率，而且更长的发酵时间会让面包的风味更好。如果有条件，酵头应该发酵 4 天以达到最佳风味。但对新手来说， 30 分钟的发酵的酵头所呈现的成品就已经很可观了。接下来制作酵头。"
+      "detail": "dishes/staple/基础牛奶面包/基础牛奶面包.md :: 有了酵头，那就成功一半了！",
+      "sourceLine": 115
     },
     {
       "code": "prose_without_step",
       "path": "dishes/staple/日式咖喱饭/日式咖喱饭.md",
-      "detail": "dishes/staple/日式咖喱饭/日式咖喱饭.md :: 冷藏的咖喱每次取出需要吃的份量，加热后盖在米饭上。"
+      "detail": "dishes/staple/日式咖喱饭/日式咖喱饭.md :: 冷藏的咖喱每次取出需要吃的份量，加热后盖在米饭上。",
+      "sourceLine": 62
     },
     {
       "code": "prose_without_step",
       "path": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md",
-      "detail": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md :: 冷藏的牛丼每次取出需要吃的份量，加热后盖在米饭上。"
+      "detail": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md :: 冷藏的牛丼每次取出需要吃的份量，加热后盖在米饭上。",
+      "sourceLine": 57
     },
     {
       "code": "prose_without_step",
       "path": "dishes/staple/西红柿鸡蛋挂面/西红柿鸡蛋挂面.md",
-      "detail": "dishes/staple/西红柿鸡蛋挂面/西红柿鸡蛋挂面.md :: 食材预处理很重要，无论做什么菜提前进行处理，在菜肴制作过程中才不会慌乱，并且制作是个很舒心的过程，这……可能就是为什么后厨需要一个单独的打荷岗位吧"
+      "detail": "dishes/staple/西红柿鸡蛋挂面/西红柿鸡蛋挂面.md :: 食材预处理很重要，无论做什么菜提前进行处理，在菜肴制作过程中才不会慌乱，并且制作是个很舒心的过程，这……可能就是为什么后厨需要一个单独的打荷岗位吧",
+      "sourceLine": 43
     },
     {
       "code": "servings_missing",

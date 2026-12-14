@@ -13,7 +13,7 @@
     "template": 1
   },
   "coverage": {
-    "ingredients": 3621,
+    "ingredients": 3622,
     "steps": 3553,
     "recipesWithSteps": 375,
     "recipesWithIngredients": 375
@@ -59,15 +59,106 @@
     "调料": 10,
     "饮品": 23
   },
+  "teachingCoverage": {
+    "targetPercent": 85,
+    "recipeTotal": 374,
+    "recipeLevel": {
+      "recipeId": {
+        "count": 374,
+        "total": 374,
+        "percent": 100.0,
+        "targetPercent": 85,
+        "meetsTarget": true
+      },
+      "eatMode": {
+        "count": 374,
+        "total": 374,
+        "percent": 100.0,
+        "targetPercent": 85,
+        "meetsTarget": true
+      },
+      "prepSteps": {
+        "count": 252,
+        "total": 374,
+        "percent": 67.38,
+        "targetPercent": 85,
+        "meetsTarget": false
+      },
+      "cookSteps": {
+        "count": 374,
+        "total": 374,
+        "percent": 100.0,
+        "targetPercent": 85,
+        "meetsTarget": true
+      },
+      "heatLevel": {
+        "count": 198,
+        "total": 374,
+        "percent": 52.94,
+        "targetPercent": 85,
+        "meetsTarget": false
+      },
+      "durationMin": {
+        "count": 251,
+        "total": 374,
+        "percent": 67.11,
+        "targetPercent": 85,
+        "meetsTarget": false
+      },
+      "cookwareHint": {
+        "count": 120,
+        "total": 374,
+        "percent": 32.09,
+        "targetPercent": 85,
+        "meetsTarget": false
+      },
+      "pitfallTips": {
+        "count": 230,
+        "total": 374,
+        "percent": 61.5,
+        "targetPercent": 85,
+        "meetsTarget": false
+      }
+    },
+    "stepLevel": {
+      "cookStepsTotal": 2985,
+      "heatLevel": {
+        "count": 382,
+        "total": 2985,
+        "percent": 12.8,
+        "targetPercent": 85,
+        "meetsTarget": false
+      },
+      "durationMin": {
+        "count": 523,
+        "total": 2985,
+        "percent": 17.52,
+        "targetPercent": 85,
+        "meetsTarget": false
+      }
+    }
+  },
+  "detailSamplePaths": [
+    "dishes/vegetable_dish/蒜蓉空心菜/蒜蓉空心菜.md",
+    "dishes/meat_dish/红烧肉/南派红烧肉.md",
+    "dishes/aquatic/咖喱炒蟹.md",
+    "dishes/meat_dish/血浆鸭/血浆鸭.md",
+    "dishes/staple/米饭/电饭煲蒸米饭.md",
+    "dishes/drink/柠檬水/柠檬水.md",
+    "dishes/dessert/戚风蛋糕/戚风蛋糕.md",
+    "dishes/soup/米粥.md"
+  ],
   "anomalyCounts": {
     "abnormal_unit": 3,
     "amount_unit_missing": 1,
     "amount_vague": 2,
     "compound_ingredient_line": 45,
     "cooktime_missing": 12,
+    "duration_ambiguous": 280,
     "empty_step": 3,
     "equipment_removed": 282,
     "external_link_removed": 102,
+    "heat_level_ambiguous": 65,
     "image_removed": 352,
     "ingredient_formula_amount": 85,
     "ingredient_identity_lost": 2,

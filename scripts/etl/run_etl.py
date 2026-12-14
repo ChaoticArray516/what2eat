@@ -1,4 +1,4 @@
-"""Wave 2 / DEV-1-01~03 统一入口。
+"""HowToCook 与 SQLite 本地 ETL 统一入口。
 
 用法（项目根目录）：
     python workspace/scripts/etl/run_etl.py
@@ -21,7 +21,7 @@ import sqlite_sample as sql  # noqa: E402
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="What2Eat 菜谱 ETL（Wave 2 DEV-1-01~03）")
+    parser = argparse.ArgumentParser(description="What2Eat 菜谱 ETL")
     parser.add_argument("--source", type=Path, default=paths.HOWTOCOOK_DIR, help="HowToCook 源目录")
     parser.add_argument("--out", type=Path, default=paths.ARTIFACTS_DIR, help="产物目录")
     parser.add_argument("--sqlite", type=Path, default=paths.SQLITE_PATH, help="recipe.sqlite 路径")

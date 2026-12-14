@@ -1,6 +1,6 @@
 """HowToCook Markdown → 规范化菜谱 JSON。
 
-设计约束（见 prompts/chat/02_stage1_recipe_etl.md 与 workspace/AGENT.md）：
+设计约束（见 prompts/chat/02_stage1_recipe_etl.md 与 workspace/AGENTS.md）：
 - 只读源目录，不下载图片，输出不携带任何图片地址或外链。
 - 同一输入必须产出同一字节输出：不写时间戳，不用随机数，排序稳定。
 - 无法可靠解析的字段置 null 并写入异常报告；不猜测、不代签原创度。
@@ -148,6 +148,40 @@ DURATION_RE = re.compile(    r"(?P<val>\d+(?:\.\d+)?|十[一二三四五六七�
     r"\s*(?P<unit>分钟|小时|钟头)"
 )
 TOTAL_TIME_HINTS = ("全程", "总共", "一共", "总计", "合计", "大约需要", "大约只需", "预计", "耗时", "从备菜")
+
+HEAT_RE = re.compile(r"中大火|中小火|大火|中火|小火|微火")
+STEP_DURATION_RE = re.compile(
+    r"(?P<val>\d+(?:\.\d+)?|十[一二三四五六七八九]?|[零一二两三四五六七八九十]|半)"
+    rf"(?:\s*(?P<sep>{RANGE_CLASS})\s*(?P<val2>\d+(?:\.\d+)?|[零一二两三四五六七八九十]))?"
+    r"\s*(?P<unit>秒钟|秒|分钟|小时|钟头)"
+)
+DURATION_CONDITION_RE = re.compile(r"如果|若|或者|或|每隔|分别")
+PREP_SECTION_RE = re.compile(r"备菜|预处理|准备|腌制")
+PREP_SECTION_ACTION_RE = re.compile(r"备用|待用|混合|分离|浸泡|冷藏|发酵|和面|擀|搅拌|称重")
+PREP_ACTION_RE = re.compile(
+    r"切段|切片|切块|切丝|切丁|切末|切碎|切成|拍散|拍碎|拍裂|拍扁|洗净|去皮|"
+    r"去籽|去骨|去壳|剁成|剁碎|改刀|解冻|沥干|控干|泡发|腌制|拌匀|预备包"
+)
+COOK_ACTION_RE = re.compile(
+    r"焯水|预热|下锅|起锅|翻炒|爆炒|煸炒|煎|炸|煮|蒸|烤|烧|焖|炖|熬|加热|收汁|出锅|出炉|保温"
+)
+COOKWARE_RE = re.compile(
+    r"空气炸锅|不粘锅|平底锅|高压锅|电饭煲|电饭锅|电饼铛|微波炉|烤箱|"
+    r"炒锅|煎锅|汤锅|蒸锅|炖锅|奶锅|砂锅|铝锅"
+)
+TIP_RE = re.compile(r"注意|否则|不然|防止|避免|切记|不要|不可|容易|(?<!不)粘锅|糊底|去腥|油温|危险|飞溅|烫手|漫出")
+TIP_SKIP_RE = re.compile(r"Issue|Pull request|遵循本指南|做法参考")
+
+DETAIL_SAMPLE_PATHS = (
+    "dishes/vegetable_dish/蒜蓉空心菜/蒜蓉空心菜.md",
+    "dishes/meat_dish/红烧肉/南派红烧肉.md",
+    "dishes/aquatic/咖喱炒蟹.md",
+    "dishes/meat_dish/血浆鸭/血浆鸭.md",
+    "dishes/staple/米饭/电饭煲蒸米饭.md",
+    "dishes/drink/柠檬水/柠檬水.md",
+    "dishes/dessert/戚风蛋糕/戚风蛋糕.md",
+    "dishes/soup/米粥.md",
+)
 
 SERVINGS_RE = re.compile(r"(\d+)\s*(?:[-–—~〜至]\s*(\d+))?\s*个?\s*人")
 STAR_RE = re.compile(r"预估烹饪难度\s*[:：]\s*(★+)")
@@ -534,6 +568,8 @@ PURE_QUANTITY_NAME_RE = re.compile(
 
 
 def _is_unusable_name(name):
+    if name == "高度白酒":
+        return False
     if not name:
         return True
     if name in FUNCTION_NAMES:
@@ -1459,12 +1495,13 @@ def _ingredient(parsed, group, issues, existing, raw_line="", line=None):
     return record
 
 
-def parse_steps(body):
+def _parse_step_records(body, line_offset=0):
     steps = []
     issues = []
     section = None
     current = None
-    for line in body.splitlines():
+    for index, line in enumerate(body.splitlines()):
+        source_line = line_offset + index if line_offset else index + 1
         heading = re.match(r"^#{3,}\s+(.+?)\s*$", line)
         if heading:
             section = heading.group(1).strip()
@@ -1477,13 +1514,14 @@ def parse_steps(body):
                 "subs": [],
                 "section": section,
                 "number": int(numbered.group(2)),
+                "sourceLine": source_line,
             }
             steps.append(current)
             continue
         bullet = re.match(r"^(\s*)[-*+]\s+(.*)$", line)
         if bullet:
             if current is None:
-                issues.append({"code": "bullet_without_step", "detail": line.strip()})
+                issues.append({"code": "bullet_without_step", "detail": line.strip(), "sourceLine": source_line})
             else:
                 current["subs"].append(bullet.group(2).strip())
             continue
@@ -1491,7 +1529,7 @@ def parse_steps(body):
         if not prose:
             continue
         if current is None:
-            issues.append({"code": "prose_without_step", "detail": prose})
+            issues.append({"code": "prose_without_step", "detail": prose, "sourceLine": source_line})
         else:
             current["subs"].append(prose)
 
@@ -1501,12 +1539,100 @@ def parse_steps(body):
         text = " ".join(p.strip() for p in pieces if p.strip())
         text = strip_emphasis(re.sub(r"\s+", " ", text)).strip()
         if not text:
-            issues.append({"code": "empty_step", "detail": f"step {step['number']}"})
+            issues.append({
+                "code": "empty_step",
+                "detail": f"step {step['number']}",
+                "sourceLine": step["sourceLine"],
+            })
             continue
-        rendered.append(text)
+        rendered.append({**step, "text": text, "subs": []})
     if not rendered:
         issues.append({"code": "empty_steps", "detail": "操作章节没有可用步骤"})
     return rendered, issues, [s["section"] for s in steps if s["section"]]
+
+
+def parse_steps(body):
+    rendered, issues, sections = _parse_step_records(body)
+    return [step["text"] for step in rendered], issues, sections
+
+
+def _is_prep_step(step):
+    text = step["text"]
+    if COOK_ACTION_RE.search(text):
+        return False
+    if PREP_ACTION_RE.search(text):
+        return True
+    return bool(
+        step.get("section")
+        and PREP_SECTION_RE.search(step["section"])
+        and PREP_SECTION_ACTION_RE.search(text)
+    )
+
+
+def _heat_level(text):
+    matches = list(dict.fromkeys(match.group(0) for match in HEAT_RE.finditer(text)))
+    if len(matches) == 1:
+        return matches[0], False
+    return None, len(matches) > 1
+
+
+def _step_duration(text):
+    matches = list(STEP_DURATION_RE.finditer(text))
+    if not matches:
+        return None, None, False
+    raw = "；".join(match.group(0).strip() for match in matches)
+    ambiguous = (
+        len(matches) != 1
+        or matches[0].group("val2") is not None
+        or bool(DURATION_CONDITION_RE.search(text))
+    )
+    if ambiguous:
+        return None, raw, True
+    match = matches[0]
+    value = _to_number(match.group("val"))
+    if value is None:
+        return None, raw, True
+    if match.group("unit") in ("小时", "钟头"):
+        value *= 60
+    elif match.group("unit") in ("秒", "秒钟"):
+        value /= 60
+    return _tidy(value), raw, False
+
+
+def _cook_step(step):
+    heat, heat_ambiguous = _heat_level(step["text"])
+    duration, duration_raw, duration_ambiguous = _step_duration(step["text"])
+    result = {"text": step["text"], "heatLevel": heat, "durationMin": duration}
+    if duration_raw:
+        result["durationRaw"] = duration_raw
+    issues = []
+    if heat_ambiguous:
+        issues.append(_issue("heat_level_ambiguous", step["text"], step["sourceLine"]))
+    if duration_ambiguous:
+        issues.append(_issue("duration_ambiguous", step["text"], step["sourceLine"]))
+    return result, issues
+
+
+def _cookware_hint(*bodies):
+    text = "\n".join(body for body in bodies if body)
+    matches = [match.group(0) for match in COOKWARE_RE.finditer(text)]
+    unique = list(dict.fromkeys(matches))
+    return " / ".join(unique) if unique else None
+
+
+def _pitfall_tips(additional_body, step_records):
+    candidates = []
+    for line in additional_body.splitlines():
+        text = re.sub(r"^\s*(?:[-*+]|\d+[.)])\s*", "", line).strip()
+        if text:
+            candidates.append(text)
+    candidates.extend(step["text"] for step in step_records)
+    tips = []
+    for candidate in candidates:
+        text = strip_emphasis(re.sub(r"\s+", " ", candidate)).strip()
+        if TIP_RE.search(text) and not TIP_SKIP_RE.search(text) and text not in tips:
+            tips.append(text)
+    return tips
 
 
 # ---------------------------------------------------------------- 字段推断
@@ -1672,13 +1798,27 @@ def parse_recipe(text, rel_path, commit="58c1b9a"):
     if not ingredients:
         issues.append({"code": "no_ingredients", "detail": rel_path})
 
-    steps, step_issues, step_sections = parse_steps(sections.get("操作", ""))
+    step_records, step_issues, step_sections = _parse_step_records(
+        sections.get("操作", ""), line_offset=starts.get("操作", 0)
+    )
     for issue in step_issues:
         issues.append({**issue, "detail": f"{rel_path} :: {issue['detail']}"})
 
+    prep_records = [step for step in step_records if _is_prep_step(step)]
+    cook_records = [step for step in step_records if not _is_prep_step(step)]
+    prep_steps = [step["text"] for step in prep_records]
+    cook_steps = []
+    for step in cook_records:
+        cook_step, cook_issues = _cook_step(step)
+        cook_steps.append(cook_step)
+        issues.extend(cook_issues)
+
     digest = hashlib.sha1(rel_path.replace("\\", "/").encode("utf-8")).hexdigest()[:12]
+    recipe_id = f"htc_{digest}"
     record = {
-        "id": f"htc_{digest}",
+        "id": recipe_id,
+        "recipeId": recipe_id,
+        "eatMode": "home_cook",
         "source": SOURCE_NAME,
         "sourceCommit": commit,
         "sourcePath": rel_path.replace("\\", "/"),
@@ -1697,10 +1837,17 @@ def parse_recipe(text, rel_path, commit="58c1b9a"):
         "tags": [],
         "ingredients": ingredients,
         "ingredientSource": ingredient_source,
-        "steps": steps,
+        "steps": [step["text"] for step in step_records],
+        "prepSteps": prep_steps,
+        "cookSteps": cook_steps,
+        "cookwareHint": _cookware_hint(required_body, sections.get("操作", "")),
+        "pitfallTips": _pitfall_tips(sections.get("附加内容", ""), step_records),
         "images": [],
         "isTemplate": source_category == "template",
-        "derivedFields": ["difficulty", "cookTimeMin", "category"],
+        "derivedFields": [
+            "difficulty", "cookTimeMin", "category", "recipeId", "eatMode",
+            "prepSteps", "cookSteps", "cookwareHint", "pitfallTips",
+        ],
         "pendingFields": ["normName", "aisle", "tags"],
     }
     if step_sections:
@@ -1712,6 +1859,113 @@ def _write_json(path: Path, payload):
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     path.write_text(text, encoding="utf-8")
+
+
+def _coverage_entry(count, total):
+    percent = round(count * 100 / total, 2) if total else 0
+    return {
+        "count": count,
+        "total": total,
+        "percent": percent,
+        "targetPercent": 85,
+        "meetsTarget": percent >= 85,
+    }
+
+
+def _teaching_coverage(records):
+    usable = [record for record in records if not record["isTemplate"]]
+    recipe_checks = {
+        "recipeId": lambda record: bool(record["recipeId"]),
+        "eatMode": lambda record: record["eatMode"] == "home_cook",
+        "prepSteps": lambda record: bool(record["prepSteps"]),
+        "cookSteps": lambda record: bool(record["cookSteps"]),
+        "heatLevel": lambda record: any(step["heatLevel"] for step in record["cookSteps"]),
+        "durationMin": lambda record: any(step["durationMin"] is not None for step in record["cookSteps"]),
+        "cookwareHint": lambda record: bool(record["cookwareHint"]),
+        "pitfallTips": lambda record: bool(record["pitfallTips"]),
+    }
+    recipe_level = {
+        field: _coverage_entry(sum(1 for record in usable if check(record)), len(usable))
+        for field, check in recipe_checks.items()
+    }
+    cook_steps = [step for record in usable for step in record["cookSteps"]]
+    return {
+        "targetPercent": 85,
+        "recipeTotal": len(usable),
+        "recipeLevel": recipe_level,
+        "stepLevel": {
+            "cookStepsTotal": len(cook_steps),
+            "heatLevel": _coverage_entry(
+                sum(1 for step in cook_steps if step["heatLevel"]), len(cook_steps)
+            ),
+            "durationMin": _coverage_entry(
+                sum(1 for step in cook_steps if step["durationMin"] is not None), len(cook_steps)
+            ),
+        },
+    }
+
+
+def _detail_sample_records(records):
+    by_path = {record["sourcePath"]: record for record in records if not record["isTemplate"]}
+    return [by_path[path] for path in DETAIL_SAMPLE_PATHS if path in by_path]
+
+
+def _render_detail_samples(records):
+    samples = _detail_sample_records(records)
+    lines = [
+        "# 核心菜谱详情人工验收样本",
+        "",
+        "> 本文件由 ETL 按固定源路径生成。字段来自原文确定性抽取；空值表示未可靠抽取或不适用。",
+        "> 人工核对菜名、配料、备菜顺序、火候、时长、锅具与提示后，才可验收 Gate 1-dev。",
+        "",
+        f"样本数：{len(samples)}。",
+        "",
+    ]
+    for index, record in enumerate(samples, 1):
+        lines.extend([
+            f"## {index}. {record['name']}",
+            "",
+            f"- recipeId：`{record['recipeId']}`",
+            f"- 源路径：`{record['sourcePath']}`",
+            f"- eatMode：`{record['eatMode']}`；分类：{record['category'] or '未分类'}",
+            f"- 锅具：{record['cookwareHint'] or '未可靠抽取或不适用'}",
+            "",
+            "### 配料",
+            "",
+        ])
+        for item in record["ingredients"]:
+            amount = item["amountRaw"] or "用量待核"
+            lines.append(f"- {item['name']}：{amount}")
+        lines.extend(["", "### 备菜 / 腌制", ""])
+        lines.extend(f"- {text}" for text in record["prepSteps"])
+        if not record["prepSteps"]:
+            lines.append("- 未可靠抽取或不适用")
+        lines.extend(["", "### 烹饪步骤", ""])
+        for step_index, step in enumerate(record["cookSteps"], 1):
+            heat = step["heatLevel"] or "火候未可靠抽取"
+            duration = (
+                f"{step['durationMin']} 分钟"
+                if step["durationMin"] is not None
+                else "时长未可靠抽取"
+            )
+            raw = f"；时长原文：{step['durationRaw']}" if step.get("durationRaw") else ""
+            lines.append(f"{step_index}. {step['text']}（{heat}；{duration}{raw}）")
+        if not record["cookSteps"]:
+            lines.append("- 无可用烹饪步骤")
+        lines.extend(["", "### 防翻车提示", ""])
+        lines.extend(f"- {text}" for text in record["pitfallTips"])
+        if not record["pitfallTips"]:
+            lines.append("- 未可靠抽取或不适用")
+        lines.extend([
+            "",
+            "### 人工验收",
+            "",
+            "- [ ] 菜名、配料与原文一致，缺量没有被猜测补齐",
+            "- [ ] 备菜与烹饪拆分顺序正确，没有丢步骤或错配",
+            "- [ ] 火候、时长、锅具与提示均有原文依据",
+            "",
+        ])
+    return "\n".join(lines)
 
 
 def build_dataset(source_root, out_dir, commit="58c1b9a"):
@@ -1837,6 +2091,8 @@ def build_dataset(source_root, out_dir, commit="58c1b9a"):
             "nameOnlyIngredients": name_only,
         },
         "byCategory": dict(sorted(by_category.items())),
+        "teachingCoverage": _teaching_coverage(records),
+        "detailSamplePaths": [record["sourcePath"] for record in _detail_sample_records(records)],
         "anomalyCounts": dict(sorted(counts.items())),
         "failedFiles": failed,
     }
@@ -1845,4 +2101,7 @@ def build_dataset(source_root, out_dir, commit="58c1b9a"):
     _write_json(out_dir / "howtocook_file_map.json", file_map)
     _write_json(out_dir / "howtocook_anomalies.json", {"counts": dict(sorted(counts.items())), "items": anomalies})
     _write_json(out_dir / "howtocook_parse_report.json", report)
+    (out_dir / "howtocook_detail_samples.md").write_text(
+        _render_detail_samples(records), encoding="utf-8"
+    )
     return report
