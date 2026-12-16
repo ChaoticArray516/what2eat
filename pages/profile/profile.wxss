@@ -242,6 +242,21 @@ page {
   margin-left: 16rpx;
   font-weight: 600;
 }
+.benefits-card {
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+}
+.benefit-line {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--c-line);
+}
+.benefit-line:last-child {
+  border-bottom: 0;
+}
+.benefit-line .setting-desc {
+  display: block;
+  margin-top: 6rpx;
+}
 /* 「喜欢开发者」（官方 reward 组件，基础库 3.17.5+）跟在「危险操作」下面、版本号上面，跟页面一起滚。
    theme 用 transparent：白底会把整个卡片范围涂成一块白，只需要那个红按钮露出来。
    组件自己上下各带一大截内边距，透明后就成了一片纯留白，用负 margin 收掉大半。

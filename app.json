@@ -2,6 +2,8 @@
   "pages": [
     "pages/index/index",
     "pages/dishes/dishes",
+    "pages/shopping-list/index",
+    "pages/plan/index",
     "pages/records/records",
     "pages/profile/profile",
     "pages/dish-form/dish-form",
@@ -25,6 +27,9 @@
   "permission": {
     "scope.userLocation": {
       "desc": "用于记录这顿饭在哪家店吃的，方便下次找到这家店"
+    },
+    "scope.addPhoneCalendar": {
+      "desc": "仅在你主动点击写入日历时，添加买菜提醒"
     }
   },
   "style": "v2",
@@ -62,10 +67,10 @@
         "selectedIconPath": "images/tabbar/dishes-active.png"
       },
       {
-        "pagePath": "pages/records/records",
-        "text": "记录",
-        "iconPath": "images/tabbar/records.png",
-        "selectedIconPath": "images/tabbar/records-active.png"
+        "pagePath": "pages/shopping-list/index",
+        "text": "清单",
+        "iconPath": "images/tabbar/list.png",
+        "selectedIconPath": "images/tabbar/list-active.png"
       },
       {
         "pagePath": "pages/profile/profile",

@@ -1,0 +1,185 @@
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.page-scroll {
+  flex: 1;
+  overflow: hidden;
+}
+.plan-page {
+  padding-bottom: 220rpx;
+}
+.eyebrow {
+  color: var(--c-brand);
+  font-size: 21rpx;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+}
+.headline {
+  margin-top: 12rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.summary {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+.generate-card {
+  margin-top: 28rpx;
+  padding: 28rpx;
+}
+.generate-copy {
+  color: var(--c-text-2);
+  font-size: 27rpx;
+  font-weight: 600;
+}
+.generate-btn {
+  min-height: 88rpx;
+  margin-top: 22rpx;
+}
+.unlock-note {
+  margin-top: 16rpx;
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+.notice {
+  margin-top: 24rpx;
+  padding: 22rpx 24rpx;
+  background: var(--c-brand-soft);
+  color: #8c402c;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+.empty-card {
+  margin-top: 32rpx;
+  padding: 64rpx 32rpx;
+  text-align: center;
+}
+.empty-title {
+  margin-bottom: 16rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+  margin-top: 28rpx;
+}
+.day-card {
+  padding: 26rpx;
+}
+.day-title {
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid var(--c-line);
+  font-size: 31rpx;
+  font-weight: 800;
+}
+.meal-block {
+  padding-top: 22rpx;
+}
+.meal-block + .meal-block {
+  margin-top: 22rpx;
+  border-top: 1rpx solid var(--c-line);
+}
+.meal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+.meal-title {
+  color: var(--c-text-3);
+  font-size: 25rpx;
+  font-weight: 700;
+}
+.replace-btn {
+  flex: none;
+  min-width: 144rpx;
+  min-height: 88rpx;
+  padding: 0 20rpx;
+  background: var(--c-fill);
+  color: var(--c-brand-dark);
+  border-radius: 20rpx;
+  font-size: 23rpx;
+}
+.dish-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  min-height: 104rpx;
+  padding: 20rpx 4rpx;
+}
+.dish-role {
+  flex: none;
+  width: 104rpx;
+  padding: 8rpx 10rpx;
+  box-sizing: border-box;
+  background: var(--c-brand-soft);
+  color: var(--c-brand-dark);
+  border-radius: 12rpx;
+  font-size: 20rpx;
+  text-align: center;
+}
+.dish-role.side {
+  background: #e5f2e8;
+  color: #276b40;
+}
+.dish-copy {
+  flex: 1;
+  min-width: 0;
+}
+.dish-name,
+.dish-meta {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.dish-name {
+  color: var(--c-text);
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.dish-meta {
+  margin-top: 7rpx;
+  color: var(--c-text-4);
+  font-size: 22rpx;
+}
+.dish-more {
+  flex: none;
+  color: var(--c-text-5);
+  font-size: 32rpx;
+}
+.import-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 18rpx 32rpx calc(18rpx + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  background: var(--c-surface);
+  border-top: 1rpx solid var(--c-line);
+}
+.import-btn {
+  width: 100%;
+  min-height: 92rpx;
+}
+@media (max-width: 340px) {
+  .page-pad {
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+  }
+  .day-card {
+    padding: 22rpx;
+  }
+  .dish-row {
+    gap: 12rpx;
+  }
+  .dish-role {
+    width: 96rpx;
+  }
+}

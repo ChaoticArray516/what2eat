@@ -171,10 +171,13 @@ page {
 .empty text {
   font-size: 23rpx;
 }
+.empty-secondary {
+  display: block;
+}
 .page-pad {
   padding-bottom: 210rpx;
 }
-/* 「我的 / 推荐」分段控件：整块浅底槽，选中项浮上来一块白 */
+/* 「我的 / 推荐 / 跟做」分段控件：整块浅底槽，选中项浮上来一块白 */
 .seg {
   display: flex;
   margin: -6rpx 0 22rpx;
@@ -248,7 +251,23 @@ page {
   color: #a8a49b;
   font-weight: 500;
 }
-/* 触底加载提示：只在推荐态出现，数量说清楚比一句「加载中」有用 */
+.follow-emoji {
+  background: var(--c-brand-soft);
+}
+.follow-icon {
+  padding: 16rpx;
+  box-sizing: border-box;
+}
+.follow-caption {
+  margin-top: 10rpx;
+  color: var(--c-text-4);
+  font-size: 21rpx;
+}
+.follow-card .arrow {
+  flex: none;
+  margin-left: 16rpx;
+}
+/* 触底加载提示：推荐与跟做列表共用，数量说清楚比一句「加载中」有用 */
 .list-more {
   padding: 28rpx 0 8rpx;
   text-align: center;

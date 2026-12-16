@@ -9,7 +9,7 @@
     <view class="today-mood"><image wx:if="{{checkedToday}}" class="today-mood-img" mode="aspectFit" src="{{todayMood.icon}}" /><text wx:else>🌤️</text></view>
     <view class="today-main">
       <view class="today-title">{{checkedToday ? '今天已签到 · ' + todayMood.label : '今天还没签到'}}</view>
-      <view class="today-diet">{{checkedToday ? (todayRecord.note || '今天还没写随笔') : '花十秒选个心情，写两句'}}</view>
+      <view class="today-diet">{{checkedToday ? (todayRecord.dishText || todayRecord.note || '今天还没写随笔') : '花十秒选个心情，写两句'}}</view>
     </view>
     <view class="today-action {{checkedToday ? '' : 'active'}}" aria-role="button" aria-label="{{checkedToday ? '修改今天的签到' : '今天签到'}}" bindtap="openToday">{{checkedToday ? '修改' : '签到'}}</view>
   </view>
@@ -50,6 +50,7 @@
           <text class="item-weekday">{{item.weekday}}</text>
           <text wx:if="{{item.isToday}}" class="item-today">今天</text>
         </view>
+        <view wx:if="{{item.dishText}}" class="item-dishes">{{item.dishText}}</view>
         <view wx:if="{{item.note}}" class="item-note">{{item.note}}</view>
       </view>
       <text class="item-mood-label">{{item.moodLabel}}</text>

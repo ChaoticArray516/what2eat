@@ -92,6 +92,15 @@
     </view>
   </view>
 
+  <view wx:if="{{fromShopping}}" class="shopping-reminder-card card">
+    <view class="section-title">买菜提醒快捷设置</view>
+    <view class="shopping-presets">
+      <button class="shopping-preset" data-value="previousDay" bindtap="applyShoppingPreset">提前一天 18:00</button>
+      <button class="shopping-preset" data-value="sameDay" bindtap="applyShoppingPreset">当天 09:00</button>
+    </view>
+    <view wx:if="{{ingredientsSummary}}" class="shopping-summary" user-select>{{ingredientsSummary}}</view>
+  </view>
+
   <view class="preview card"><text class="preview-icon">{{kind === 'anniversary' ? '🎉' : '⏰'}}</text><text class="preview-text">{{previewText}}</text></view>
 
   <view wx:if="{{pushPreview.length}}" class="notify-card card">
@@ -104,6 +113,7 @@
     <view class="notify-foot">模板是微信公共库的「日程提醒」（3 个关键词）：钟点跟在「提醒内容」里，日期单独占「日程时间」一行，右边小字是每行的来源。</view>
   </view>
 
+  <button wx:if="{{kind === 'reminder'}}" class="ghost-btn calendar-btn" bindtap="addToCalendar">写入手机系统日历</button>
   <button class="primary-btn save-btn" bindtap="save">{{kind === 'anniversary' ? (id ? '保存修改' : '创建纪念日') : (id ? '保存修改' : '创建提醒')}}</button>
   <button wx:if="{{id}}" class="ghost-btn delete-btn" bindtap="remove">{{kind === 'anniversary' ? '删除这个纪念日' : '删除这条提醒'}}</button>
 </view></scroll-view>

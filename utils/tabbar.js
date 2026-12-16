@@ -7,8 +7,8 @@
  */
 const LIST = [
   { pagePath: '/pages/index/index', text: '首页', icon: 'home' },
+  { pagePath: '/pages/shopping-list/index', text: '清单', icon: 'list' },
   { pagePath: '/pages/dishes/dishes', text: '菜谱', icon: 'dishes' },
-  { pagePath: '/pages/records/records', text: '记录', icon: 'records' },
   { pagePath: '/pages/profile/profile', text: '我的', icon: 'mine' }
 ]
 

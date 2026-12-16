@@ -35,10 +35,22 @@
     <view class="setting-row"><view><text class="setting-name">允许近期重复</text><text class="setting-desc">打开后最近吃过的也会出现，但概率更低</text></view><switch checked="{{settings.allowRepeat}}" color="#E85D3F" aria-label="允许近期重复" bindchange="repeatChange" /></view>
     <picker range="{{meals}}" value="{{mealIndex}}" bindchange="mealChange"><view class="setting-row"><view><text class="setting-name">默认餐次</text><text class="setting-desc">首页和记录页的默认值</text></view><text class="setting-value">{{settings.defaultMeal}} ›</text></view></picker>
   </view>
-  <view class="section-label">数据</view><view class="settings card">
+  <view class="section-label">更多工具</view><view class="settings card">
+    <view class="setting-row" aria-role="button" aria-label="一周菜单，7 天午晚餐计划" bindtap="openPlan"><view><text class="setting-name">一周菜单</text><text class="setting-desc">7 天午晚餐 · 单餐替换 · 导入清单</text></view><text class="setting-value">›</text></view>
+    <view class="setting-row" aria-role="button" aria-label="历史饮食记录" bindtap="openRecords"><view><text class="setting-name">历史记录</text><text class="setting-desc">回看你吃过的每一餐</text></view><text class="setting-value">›</text></view>
+    <view class="setting-row" aria-role="button" aria-label="签到与心情" bindtap="openCheckins"><view><text class="setting-name">签到与心情</text><text class="setting-desc">每天的心情和当天菜品</text></view><text class="setting-value">›</text></view>
+    <view class="setting-row" aria-role="button" aria-label="常吃门店" bindtap="openPlaces"><view><text class="setting-name">常吃门店</text><text class="setting-desc">按店名聚合的就餐记录</text></view><text class="setting-value">›</text></view>
     <view class="setting-row" aria-role="button" aria-label="饮食报告，最常吃、评分走势、口味偏好" bindtap="openReport"><view><text class="setting-name">饮食报告</text><text class="setting-desc">最常吃 · 评分走势 · 口味偏好</text></view><text class="setting-value">›</text></view>
+    <view class="setting-row" aria-role="button" aria-label="我的私房菜" bindtap="openDishes"><view><text class="setting-name">我的私房菜</text><text class="setting-desc">收藏、添加和投稿自己的菜</text></view><text class="setting-value">›</text></view>
+  </view>
+  <view class="section-label">数据</view><view class="settings card">
     <view class="setting-row" aria-role="button" aria-label="导出备份文件，本机已用 {{storageText}}" bindtap="exportData"><view><text class="setting-name">导出备份文件</text><text class="setting-desc">存成文件转发到微信 · 本机已用 {{storageText}}</text></view><text class="setting-value">›</text></view>
     <view class="setting-row" aria-role="button" aria-label="从聊天导入备份，只补充不覆盖" bindtap="importData"><view><text class="setting-name">从聊天导入备份</text><text class="setting-desc">选聊天里的 .json 文件，只补充不覆盖</text></view><text class="setting-value">›</text></view>
+  </view>
+  <view class="section-label">权益与订单</view><view class="settings card benefits-card">
+    <view class="benefit-line"><text class="setting-name">当前免费</text><text class="setting-desc">随机选菜、合并清单、签到、提醒和完整跟做</text></view>
+    <view class="benefit-line"><text class="setting-name">周计划</text><text class="setting-desc">本地生成与清单导入已接入；激励视频与 0.99 元权益将在后续版本提供</text></view>
+    <view class="benefit-line"><text class="setting-name">订单与恢复购买</text><text class="setting-desc">支付功能未开通，暂无订单</text></view>
   </view>
   <view class="section-label">反馈</view><view class="settings card">
     <view class="setting-row" aria-role="button" aria-label="意见反馈" bindtap="openFeedback"><view><text class="setting-name">意见反馈</text><text class="setting-desc">遇到问题、想要的功能，都可以说</text></view><text class="setting-value">›</text></view>

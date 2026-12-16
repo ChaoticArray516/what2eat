@@ -88,8 +88,23 @@ Page({
       }
     })
   },
+  openPlan() {
+    wx.navigateTo({ url: '/pages/plan/index' })
+  },
+  openRecords() {
+    wx.navigateTo({ url: '/pages/records/records' })
+  },
+  openPlaces() {
+    wx.navigateTo({ url: '/pages/places/places' })
+  },
   openReport() {
     wx.navigateTo({ url: '/pages/report/report' })
+  },
+  openCheckins() {
+    wx.navigateTo({ url: '/pages/checkins/checkins' })
+  },
+  openDishes() {
+    wx.switchTab({ url: '/pages/dishes/dishes' })
   },
   /**
    * 导出全部数据成文件，然后直接调起微信转发面板发给联系人（发给自己也行）。

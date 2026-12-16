@@ -1,0 +1,47 @@
+<navigation-bar title="一周菜单" color="#292824" background="#F7F4ED"></navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-pad plan-page">
+    <view class="eyebrow">WEEKLY PLAN</view>
+    <view class="headline">这一周，提前想好</view>
+    <view class="muted summary">{{rangeText || '7 天午晚餐，每餐一道主菜搭配素菜或汤'}}</view>
+
+    <view class="generate-card card">
+      <view class="generate-copy">本地搭配 · 全周菜品不重样</view>
+      <button class="primary-btn generate-btn" disabled="{{generating}}" bindtap="requestGenerate">{{generating ? '正在生成…' : plan ? '重新生成周计划' : '生成 7 天周计划'}}</button>
+      <view class="muted unlock-note">激励视频一次解锁与 0.99 元永久权益将在后续版本接入</view>
+    </view>
+
+    <view wx:if="{{notice}}" class="notice" role="status">{{notice}}</view>
+
+    <view wx:if="{{!plan}}" class="empty-card card">
+      <view class="empty-title">还没有一周菜单</view>
+      <view class="muted">生成后可单独替换某一餐，再一键导入现有买菜清单</view>
+    </view>
+
+    <view wx:else class="day-list">
+      <view wx:for="{{days}}" wx:key="date" class="day-card card">
+        <view class="day-title">{{item.label}}</view>
+        <view wx:for="{{item.meals}}" wx:for-item="meal" wx:key="mealType" class="meal-block">
+          <view class="meal-head">
+            <view class="meal-title">{{meal.mealType}}</view>
+            <button class="replace-btn" aria-label="替换{{item.label}}的{{meal.mealType}}" data-slot-id="{{meal.replaceSlotId}}" bindtap="replaceMeal">换这一餐</button>
+          </view>
+          <view class="dish-row" aria-role="button" aria-label="查看主菜 {{meal.main.name}}" data-key="{{meal.main.candidateKey}}" bindtap="openDish">
+            <view class="dish-role">主菜</view>
+            <view class="dish-copy"><text class="dish-name">{{meal.main.name}}</text><text class="dish-meta">{{meal.main.category}} · {{meal.main.cookTimeMin ? meal.main.cookTimeMin + ' 分钟' : '耗时待定'}}</text></view>
+            <text class="dish-more">›</text>
+          </view>
+          <view class="dish-row" aria-role="button" aria-label="查看配菜 {{meal.side.name}}" data-key="{{meal.side.candidateKey}}" bindtap="openDish">
+            <view class="dish-role side">素菜 / 汤</view>
+            <view class="dish-copy"><text class="dish-name">{{meal.side.name}}</text><text class="dish-meta">{{meal.side.category}} · {{meal.side.cookTimeMin ? meal.side.cookTimeMin + ' 分钟' : '耗时待定'}}</text></view>
+            <text class="dish-more">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<view wx:if="{{plan}}" class="import-bar">
+  <button class="primary-btn import-btn" disabled="{{importing}}" bindtap="importPlan">{{importing ? '正在导入…' : '一键导入买菜清单'}}</button>
+</view>

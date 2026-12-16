@@ -8,6 +8,6 @@
  * 注意：这里只有环境 ID（公开信息，会打进包里），
  * 不要往这个文件放密钥 / 私钥 / 商户号。
  */
-const CLOUD_ENV = 'cloud1-d7gua1dxyb865738c'
+const CLOUD_ENV = 'cloud1-d9gta3g0h8d63e54c'
 
 module.exports = { CLOUD_ENV }

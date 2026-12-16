@@ -1,0 +1,4179 @@
+{
+  "kind": "stage2a_development_distribution",
+  "dataVersion": "howtocook-58c1b9a-dev3",
+  "recipeCount": 374,
+  "uniqueRecipeIds": 374,
+  "emptyStepRecipes": 0,
+  "externalImageFields": 0,
+  "lightIndexBytes": 57651,
+  "lightIndexLimitBytes": 61440,
+  "maxDetailBytes": 18019,
+  "setDataBudgetBytes": 262144,
+  "withinMainPackageBudget": true,
+  "withinSetDataBudget": true,
+  "tagCoverage": {
+    "简单": {
+      "count": 104,
+      "percent": 27.81
+    },
+    "减脂": {
+      "count": 11,
+      "percent": 2.94
+    },
+    "下饭": {
+      "count": 86,
+      "percent": 22.99
+    },
+    "清淡": {
+      "count": 34,
+      "percent": 9.09
+    },
+    "两人食": {
+      "count": 64,
+      "percent": 17.11
+    }
+  },
+  "recipesWithoutTags": 153,
+  "unknownIngredientCount": 827,
+  "unknownIngredients": [
+    {
+      "recipeId": "htc_01fa71dc4fae",
+      "sourcePath": "dishes/vegetable_dish/凉拌豆腐.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_020bc77e4da8",
+      "sourcePath": "dishes/breakfast/微波炉蒸蛋.md",
+      "name": "温水"
+    },
+    {
+      "recipeId": "htc_020bc77e4da8",
+      "sourcePath": "dishes/breakfast/微波炉蒸蛋.md",
+      "name": "温水或高汤"
+    },
+    {
+      "recipeId": "htc_020bc77e4da8",
+      "sourcePath": "dishes/breakfast/微波炉蒸蛋.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_020bc77e4da8",
+      "sourcePath": "dishes/breakfast/微波炉蒸蛋.md",
+      "name": "香油 几滴"
+    },
+    {
+      "recipeId": "htc_020bc77e4da8",
+      "sourcePath": "dishes/breakfast/微波炉蒸蛋.md",
+      "name": "高汤"
+    },
+    {
+      "recipeId": "htc_02392a1588b3",
+      "sourcePath": "dishes/drink/Mojito莫吉托.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_02392a1588b3",
+      "sourcePath": "dishes/drink/Mojito莫吉托.md",
+      "name": "冰镇苏打水"
+    },
+    {
+      "recipeId": "htc_02392a1588b3",
+      "sourcePath": "dishes/drink/Mojito莫吉托.md",
+      "name": "研杵"
+    },
+    {
+      "recipeId": "htc_02392a1588b3",
+      "sourcePath": "dishes/drink/Mojito莫吉托.md",
+      "name": "蓝天原味伏特加"
+    },
+    {
+      "recipeId": "htc_02392a1588b3",
+      "sourcePath": "dishes/drink/Mojito莫吉托.md",
+      "name": "薄荷叶"
+    },
+    {
+      "recipeId": "htc_02392a1588b3",
+      "sourcePath": "dishes/drink/Mojito莫吉托.md",
+      "name": "金色朗姆酒"
+    },
+    {
+      "recipeId": "htc_02392a1588b3",
+      "sourcePath": "dishes/drink/Mojito莫吉托.md",
+      "name": "青柠"
+    },
+    {
+      "recipeId": "htc_0407d886d5b5",
+      "sourcePath": "dishes/condiment/蔗糖糖浆/蔗糖糖浆.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_0411f667ac68",
+      "sourcePath": "dishes/meat_dish/小炒肉.md",
+      "name": "豆豉"
+    },
+    {
+      "recipeId": "htc_04458db39a86",
+      "sourcePath": "dishes/drink/酸梅汤/酸梅汤.md",
+      "name": "乌枣"
+    },
+    {
+      "recipeId": "htc_04458db39a86",
+      "sourcePath": "dishes/drink/酸梅汤/酸梅汤.md",
+      "name": "乌梅"
+    },
+    {
+      "recipeId": "htc_04458db39a86",
+      "sourcePath": "dishes/drink/酸梅汤/酸梅汤.md",
+      "name": "山楂片"
+    },
+    {
+      "recipeId": "htc_04458db39a86",
+      "sourcePath": "dishes/drink/酸梅汤/酸梅汤.md",
+      "name": "干桂花"
+    },
+    {
+      "recipeId": "htc_04458db39a86",
+      "sourcePath": "dishes/drink/酸梅汤/酸梅汤.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_04458db39a86",
+      "sourcePath": "dishes/drink/酸梅汤/酸梅汤.md",
+      "name": "甘草"
+    },
+    {
+      "recipeId": "htc_04458db39a86",
+      "sourcePath": "dishes/drink/酸梅汤/酸梅汤.md",
+      "name": "红豆蔻"
+    },
+    {
+      "recipeId": "htc_04458db39a86",
+      "sourcePath": "dishes/drink/酸梅汤/酸梅汤.md",
+      "name": "陈皮"
+    },
+    {
+      "recipeId": "htc_04976b31a474",
+      "sourcePath": "dishes/vegetable_dish/清炒花菜.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_04b6ef5d8008",
+      "sourcePath": "dishes/meat_dish/小米辣炒肉.md",
+      "name": "花生油"
+    },
+    {
+      "recipeId": "htc_0639311b42b4",
+      "sourcePath": "dishes/meat_dish/意式烤鸡.md",
+      "name": "柠檬汁"
+    },
+    {
+      "recipeId": "htc_0639311b42b4",
+      "sourcePath": "dishes/meat_dish/意式烤鸡.md",
+      "name": "橄榄油"
+    },
+    {
+      "recipeId": "htc_0639311b42b4",
+      "sourcePath": "dishes/meat_dish/意式烤鸡.md",
+      "name": "欧芹"
+    },
+    {
+      "recipeId": "htc_079e4b16e939",
+      "sourcePath": "dishes/soup/羊肉汤/羊肉汤.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_079e4b16e939",
+      "sourcePath": "dishes/soup/羊肉汤/羊肉汤.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_07c30f957750",
+      "sourcePath": "dishes/vegetable_dish/炒土豆和胡萝卜蒸菜.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_0ada067ef006",
+      "sourcePath": "dishes/condiment/草莓酱/草莓酱.md",
+      "name": "草莓"
+    },
+    {
+      "recipeId": "htc_0b0c3d457208",
+      "sourcePath": "dishes/breakfast/美式炒蛋.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_0ea0e27bf43f",
+      "sourcePath": "dishes/dessert/无厨师机蜂蜜面包/无厨师机蜂蜜面包.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_0ea0e27bf43f",
+      "sourcePath": "dishes/dessert/无厨师机蜂蜜面包/无厨师机蜂蜜面包.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_0ea0e27bf43f",
+      "sourcePath": "dishes/dessert/无厨师机蜂蜜面包/无厨师机蜂蜜面包.md",
+      "name": "蜂蜜"
+    },
+    {
+      "recipeId": "htc_0ea0e27bf43f",
+      "sourcePath": "dishes/dessert/无厨师机蜂蜜面包/无厨师机蜂蜜面包.md",
+      "name": "酵母"
+    },
+    {
+      "recipeId": "htc_0ea0e27bf43f",
+      "sourcePath": "dishes/dessert/无厨师机蜂蜜面包/无厨师机蜂蜜面包.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_0ff1cc4891d5",
+      "sourcePath": "dishes/meat_dish/台式卤肉饭/台式卤肉饭.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_105077135d20",
+      "sourcePath": "dishes/dessert/英式司康/英式司康.md",
+      "name": "泡打粉"
+    },
+    {
+      "recipeId": "htc_13d63f896d39",
+      "sourcePath": "dishes/breakfast/韩国麻药鸡蛋.md",
+      "name": "味淋"
+    },
+    {
+      "recipeId": "htc_13d63f896d39",
+      "sourcePath": "dishes/breakfast/韩国麻药鸡蛋.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_13d63f896d39",
+      "sourcePath": "dishes/breakfast/韩国麻药鸡蛋.md",
+      "name": "芝麻油"
+    },
+    {
+      "recipeId": "htc_154935b0a191",
+      "sourcePath": "dishes/dessert/芋泥雪媚娘/芋泥雪媚娘.md",
+      "name": "紫薯粉"
+    },
+    {
+      "recipeId": "htc_154935b0a191",
+      "sourcePath": "dishes/dessert/芋泥雪媚娘/芋泥雪媚娘.md",
+      "name": "荔浦芋头"
+    },
+    {
+      "recipeId": "htc_154935b0a191",
+      "sourcePath": "dishes/dessert/芋泥雪媚娘/芋泥雪媚娘.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_19af89994341",
+      "sourcePath": "dishes/aquatic/红烧鱼头.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_1df3387e3d2a",
+      "sourcePath": "dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_1df3387e3d2a",
+      "sourcePath": "dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_1df3387e3d2a",
+      "sourcePath": "dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md",
+      "name": "白鱔"
+    },
+    {
+      "recipeId": "htc_1df3387e3d2a",
+      "sourcePath": "dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md",
+      "name": "豆豉"
+    },
+    {
+      "recipeId": "htc_1df3387e3d2a",
+      "sourcePath": "dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md",
+      "name": "麻油"
+    },
+    {
+      "recipeId": "htc_1ed6484c4bcd",
+      "sourcePath": "dishes/vegetable_dish/印度土豆花菜.md",
+      "name": "孜然籽"
+    },
+    {
+      "recipeId": "htc_1f2031dc3b52",
+      "sourcePath": "dishes/meat_dish/麻婆豆腐/麻婆豆腐.md",
+      "name": "香辣酱"
+    },
+    {
+      "recipeId": "htc_1f7c0031c794",
+      "sourcePath": "dishes/meat_dish/黄油鸡.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_1f7c0031c794",
+      "sourcePath": "dishes/meat_dish/黄油鸡.md",
+      "name": "小豆蔻粉"
+    },
+    {
+      "recipeId": "htc_1f7c0031c794",
+      "sourcePath": "dishes/meat_dish/黄油鸡.md",
+      "name": "干葫芦巴叶"
+    },
+    {
+      "recipeId": "htc_1f7c0031c794",
+      "sourcePath": "dishes/meat_dish/黄油鸡.md",
+      "name": "柠檬汁"
+    },
+    {
+      "recipeId": "htc_1f7c0031c794",
+      "sourcePath": "dishes/meat_dish/黄油鸡.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_1f7c0031c794",
+      "sourcePath": "dishes/meat_dish/黄油鸡.md",
+      "name": "腰果"
+    },
+    {
+      "recipeId": "htc_1f7c0031c794",
+      "sourcePath": "dishes/meat_dish/黄油鸡.md",
+      "name": "酸奶"
+    },
+    {
+      "recipeId": "htc_1f7c0031c794",
+      "sourcePath": "dishes/meat_dish/黄油鸡.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_232a003d6dd3",
+      "sourcePath": "dishes/vegetable_dish/烤茄子/烤茄子.md",
+      "name": "孜然"
+    },
+    {
+      "recipeId": "htc_239410cfc2c6",
+      "sourcePath": "dishes/breakfast/蛋煎糍粑.md",
+      "name": "糍粑"
+    },
+    {
+      "recipeId": "htc_242d84f6b510",
+      "sourcePath": "dishes/drink/菠萝咖啡特调/菠萝咖啡特调.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_242d84f6b510",
+      "sourcePath": "dishes/drink/菠萝咖啡特调/菠萝咖啡特调.md",
+      "name": "咖啡液"
+    },
+    {
+      "recipeId": "htc_242d84f6b510",
+      "sourcePath": "dishes/drink/菠萝咖啡特调/菠萝咖啡特调.md",
+      "name": "朗姆酒"
+    },
+    {
+      "recipeId": "htc_242d84f6b510",
+      "sourcePath": "dishes/drink/菠萝咖啡特调/菠萝咖啡特调.md",
+      "name": "苏打水"
+    },
+    {
+      "recipeId": "htc_242d84f6b510",
+      "sourcePath": "dishes/drink/菠萝咖啡特调/菠萝咖啡特调.md",
+      "name": "菠萝汁"
+    },
+    {
+      "recipeId": "htc_25eea1b587f8",
+      "sourcePath": "dishes/vegetable_dish/虎皮青椒/虎皮青椒.md",
+      "name": "最为合适"
+    },
+    {
+      "recipeId": "htc_25eea1b587f8",
+      "sourcePath": "dishes/vegetable_dish/虎皮青椒/虎皮青椒.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_2687aa4281c1",
+      "sourcePath": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md",
+      "name": "出汁"
+    },
+    {
+      "recipeId": "htc_2687aa4281c1",
+      "sourcePath": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md",
+      "name": "味淋"
+    },
+    {
+      "recipeId": "htc_2687aa4281c1",
+      "sourcePath": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md",
+      "name": "白芝麻"
+    },
+    {
+      "recipeId": "htc_26e53ac4c83e",
+      "sourcePath": "dishes/meat_dish/豉汁排骨.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_26e53ac4c83e",
+      "sourcePath": "dishes/meat_dish/豉汁排骨.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_26e53ac4c83e",
+      "sourcePath": "dishes/meat_dish/豉汁排骨.md",
+      "name": "白芝麻"
+    },
+    {
+      "recipeId": "htc_26e53ac4c83e",
+      "sourcePath": "dishes/meat_dish/豉汁排骨.md",
+      "name": "肋排"
+    },
+    {
+      "recipeId": "htc_26e53ac4c83e",
+      "sourcePath": "dishes/meat_dish/豉汁排骨.md",
+      "name": "阳江豆豉"
+    },
+    {
+      "recipeId": "htc_270f008e3a2c",
+      "sourcePath": "dishes/soup/朱雀汤/朱雀汤.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_270f008e3a2c",
+      "sourcePath": "dishes/soup/朱雀汤/朱雀汤.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_284863c40f63",
+      "sourcePath": "dishes/vegetable_dish/皮蛋豆腐.md",
+      "name": "花生碎"
+    },
+    {
+      "recipeId": "htc_284863c40f63",
+      "sourcePath": "dishes/vegetable_dish/皮蛋豆腐.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_28690a6b7378",
+      "sourcePath": "dishes/breakfast/苏格兰蛋/苏格兰蛋.md",
+      "name": "芝士"
+    },
+    {
+      "recipeId": "htc_28690a6b7378",
+      "sourcePath": "dishes/breakfast/苏格兰蛋/苏格兰蛋.md",
+      "name": "芝士片"
+    },
+    {
+      "recipeId": "htc_289a89162c03",
+      "sourcePath": "dishes/vegetable_dish/蒲烧茄子.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_289a89162c03",
+      "sourcePath": "dishes/vegetable_dish/蒲烧茄子.md",
+      "name": "蒲烧汁"
+    },
+    {
+      "recipeId": "htc_289a89162c03",
+      "sourcePath": "dishes/vegetable_dish/蒲烧茄子.md",
+      "name": "蜂蜜"
+    },
+    {
+      "recipeId": "htc_28aa40f71d72",
+      "sourcePath": "dishes/staple/火腿饭团/火腿饭团.md",
+      "name": "冷冻青豆"
+    },
+    {
+      "recipeId": "htc_28aa40f71d72",
+      "sourcePath": "dishes/staple/火腿饭团/火腿饭团.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_28aa40f71d72",
+      "sourcePath": "dishes/staple/火腿饭团/火腿饭团.md",
+      "name": "沙拉酱"
+    },
+    {
+      "recipeId": "htc_28aa40f71d72",
+      "sourcePath": "dishes/staple/火腿饭团/火腿饭团.md",
+      "name": "海苔碎"
+    },
+    {
+      "recipeId": "htc_297743528732",
+      "sourcePath": "dishes/meat_dish/老式锅包肉/老式锅包肉.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_297743528732",
+      "sourcePath": "dishes/meat_dish/老式锅包肉/老式锅包肉.md",
+      "name": "小苏打"
+    },
+    {
+      "recipeId": "htc_297743528732",
+      "sourcePath": "dishes/meat_dish/老式锅包肉/老式锅包肉.md",
+      "name": "白熟芝麻"
+    },
+    {
+      "recipeId": "htc_29bfc18dace1",
+      "sourcePath": "dishes/drink/长岛冰茶.md",
+      "name": "伏特加"
+    },
+    {
+      "recipeId": "htc_29bfc18dace1",
+      "sourcePath": "dishes/drink/长岛冰茶.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_29bfc18dace1",
+      "sourcePath": "dishes/drink/长岛冰茶.md",
+      "name": "可乐"
+    },
+    {
+      "recipeId": "htc_29bfc18dace1",
+      "sourcePath": "dishes/drink/长岛冰茶.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_29bfc18dace1",
+      "sourcePath": "dishes/drink/长岛冰茶.md",
+      "name": "柠檬汁"
+    },
+    {
+      "recipeId": "htc_29bfc18dace1",
+      "sourcePath": "dishes/drink/长岛冰茶.md",
+      "name": "橙味甜酒"
+    },
+    {
+      "recipeId": "htc_29bfc18dace1",
+      "sourcePath": "dishes/drink/长岛冰茶.md",
+      "name": "白朗姆酒"
+    },
+    {
+      "recipeId": "htc_29bfc18dace1",
+      "sourcePath": "dishes/drink/长岛冰茶.md",
+      "name": "金酒"
+    },
+    {
+      "recipeId": "htc_29bfc18dace1",
+      "sourcePath": "dishes/drink/长岛冰茶.md",
+      "name": "龙舌兰酒"
+    },
+    {
+      "recipeId": "htc_2a9d591366e4",
+      "sourcePath": "dishes/drink/耙耙柑茶/耙耙柑茶.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_2a9d591366e4",
+      "sourcePath": "dishes/drink/耙耙柑茶/耙耙柑茶.md",
+      "name": "耙耙柑"
+    },
+    {
+      "recipeId": "htc_2a9d591366e4",
+      "sourcePath": "dishes/drink/耙耙柑茶/耙耙柑茶.md",
+      "name": "茉莉绿茶"
+    },
+    {
+      "recipeId": "htc_2ac14644632e",
+      "sourcePath": "dishes/aquatic/芥末黄油罗氏虾/芥末黄油罗氏虾.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_2ac14644632e",
+      "sourcePath": "dishes/aquatic/芥末黄油罗氏虾/芥末黄油罗氏虾.md",
+      "name": "朗姆酒"
+    },
+    {
+      "recipeId": "htc_2ac14644632e",
+      "sourcePath": "dishes/aquatic/芥末黄油罗氏虾/芥末黄油罗氏虾.md",
+      "name": "朗姆酒或啤酒"
+    },
+    {
+      "recipeId": "htc_2ac14644632e",
+      "sourcePath": "dishes/aquatic/芥末黄油罗氏虾/芥末黄油罗氏虾.md",
+      "name": "芥末"
+    },
+    {
+      "recipeId": "htc_2ac14644632e",
+      "sourcePath": "dishes/aquatic/芥末黄油罗氏虾/芥末黄油罗氏虾.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_2d4aac871b64",
+      "sourcePath": "dishes/soup/玉米排骨汤/玉米排骨汤.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_2d4aac871b64",
+      "sourcePath": "dishes/soup/玉米排骨汤/玉米排骨汤.md",
+      "name": "胡箩卜"
+    },
+    {
+      "recipeId": "htc_2dd5bcc45385",
+      "sourcePath": "dishes/vegetable_dish/拔丝土豆/拔丝土豆.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_2dd5bcc45385",
+      "sourcePath": "dishes/vegetable_dish/拔丝土豆/拔丝土豆.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_2e0045d7a0ad",
+      "sourcePath": "dishes/breakfast/鸡蛋三明治.md",
+      "name": "吐司"
+    },
+    {
+      "recipeId": "htc_2e0045d7a0ad",
+      "sourcePath": "dishes/breakfast/鸡蛋三明治.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_2e65525db61d",
+      "sourcePath": "dishes/meat_dish/咕噜肉.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_2e65525db61d",
+      "sourcePath": "dishes/meat_dish/咕噜肉.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_2e65525db61d",
+      "sourcePath": "dishes/meat_dish/咕噜肉.md",
+      "name": "罐头菠萝片"
+    },
+    {
+      "recipeId": "htc_2e65525db61d",
+      "sourcePath": "dishes/meat_dish/咕噜肉.md",
+      "name": "茄汁"
+    },
+    {
+      "recipeId": "htc_2ee9dcd77135",
+      "sourcePath": "dishes/staple/陕西油泼面/陕西油泼面.md",
+      "name": "豆芽"
+    },
+    {
+      "recipeId": "htc_2f99e9b1c174",
+      "sourcePath": "dishes/drink/泰国手标红茶/泰国手标红茶.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_2f99e9b1c174",
+      "sourcePath": "dishes/drink/泰国手标红茶/泰国手标红茶.md",
+      "name": "炼乳"
+    },
+    {
+      "recipeId": "htc_2f99e9b1c174",
+      "sourcePath": "dishes/drink/泰国手标红茶/泰国手标红茶.md",
+      "name": "茶粉"
+    },
+    {
+      "recipeId": "htc_2fbe274de68f",
+      "sourcePath": "dishes/meat_dish/卤菜/卤菜.md",
+      "name": "南腐乳"
+    },
+    {
+      "recipeId": "htc_2fbe274de68f",
+      "sourcePath": "dishes/meat_dish/卤菜/卤菜.md",
+      "name": "卤料包"
+    },
+    {
+      "recipeId": "htc_2fbe274de68f",
+      "sourcePath": "dishes/meat_dish/卤菜/卤菜.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_2fbe274de68f",
+      "sourcePath": "dishes/meat_dish/卤菜/卤菜.md",
+      "name": "清水 足"
+    },
+    {
+      "recipeId": "htc_2fbe274de68f",
+      "sourcePath": "dishes/meat_dish/卤菜/卤菜.md",
+      "name": "黄豆酱"
+    },
+    {
+      "recipeId": "htc_2fcb0b963153",
+      "sourcePath": "dishes/aquatic/水煮鱼.md",
+      "name": "豆豉"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "丁香"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "小茴香"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "山奈"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "山楂"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "白芷"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "白蔻"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "白酒"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "砂仁"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "草果"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "荜拨"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "豆母子"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "豆瓣"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "豆鼓"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "陈皮"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "香果"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "香茅"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "香草"
+    },
+    {
+      "recipeId": "htc_3012e64d92be",
+      "sourcePath": "dishes/semi-finished/牛油火锅底料.md",
+      "name": "麦芽粉"
+    },
+    {
+      "recipeId": "htc_31c7d9d1e2dc",
+      "sourcePath": "dishes/meat_dish/巴基斯坦牛肉咖喱/巴基斯坦牛肉咖喱.md",
+      "name": "Masala 粉"
+    },
+    {
+      "recipeId": "htc_31c7d9d1e2dc",
+      "sourcePath": "dishes/meat_dish/巴基斯坦牛肉咖喱/巴基斯坦牛肉咖喱.md",
+      "name": "原味酸奶"
+    },
+    {
+      "recipeId": "htc_3223f7ee9025",
+      "sourcePath": "dishes/drink/杨枝甘露.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_3223f7ee9025",
+      "sourcePath": "dishes/drink/杨枝甘露.md",
+      "name": "切丝柳橙干"
+    },
+    {
+      "recipeId": "htc_3223f7ee9025",
+      "sourcePath": "dishes/drink/杨枝甘露.md",
+      "name": "切丝芒果干"
+    },
+    {
+      "recipeId": "htc_3223f7ee9025",
+      "sourcePath": "dishes/drink/杨枝甘露.md",
+      "name": "奇亚籽"
+    },
+    {
+      "recipeId": "htc_3223f7ee9025",
+      "sourcePath": "dishes/drink/杨枝甘露.md",
+      "name": "椰奶"
+    },
+    {
+      "recipeId": "htc_3223f7ee9025",
+      "sourcePath": "dishes/drink/杨枝甘露.md",
+      "name": "芒果"
+    },
+    {
+      "recipeId": "htc_3223f7ee9025",
+      "sourcePath": "dishes/drink/杨枝甘露.md",
+      "name": "葡萄柚"
+    },
+    {
+      "recipeId": "htc_347f1aaede01",
+      "sourcePath": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+      "name": "西葫芦"
+    },
+    {
+      "recipeId": "htc_35395867fdec",
+      "sourcePath": "dishes/vegetable_dish/蚝油三鲜菇/蚝油三鲜菇.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_35395867fdec",
+      "sourcePath": "dishes/vegetable_dish/蚝油三鲜菇/蚝油三鲜菇.md",
+      "name": "西蓝花"
+    },
+    {
+      "recipeId": "htc_3733a9a2b513",
+      "sourcePath": "dishes/vegetable_dish/陕北熬豆角.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_38ae884125d9",
+      "sourcePath": "dishes/staple/利提巧卡.md",
+      "name": "孜然籽"
+    },
+    {
+      "recipeId": "htc_38ae884125d9",
+      "sourcePath": "dishes/staple/利提巧卡.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_38ae884125d9",
+      "sourcePath": "dishes/staple/利提巧卡.md",
+      "name": "柠檬汁"
+    },
+    {
+      "recipeId": "htc_38ae884125d9",
+      "sourcePath": "dishes/staple/利提巧卡.md",
+      "name": "温水"
+    },
+    {
+      "recipeId": "htc_38ae884125d9",
+      "sourcePath": "dishes/staple/利提巧卡.md",
+      "name": "烤鹰嘴豆粉"
+    },
+    {
+      "recipeId": "htc_38ae884125d9",
+      "sourcePath": "dishes/staple/利提巧卡.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_38ae884125d9",
+      "sourcePath": "dishes/staple/利提巧卡.md",
+      "name": "芥末油"
+    },
+    {
+      "recipeId": "htc_38ae884125d9",
+      "sourcePath": "dishes/staple/利提巧卡.md",
+      "name": "芥末油"
+    },
+    {
+      "recipeId": "htc_38ae884125d9",
+      "sourcePath": "dishes/staple/利提巧卡.md",
+      "name": "酥油"
+    },
+    {
+      "recipeId": "htc_38de6ed230ae",
+      "sourcePath": "dishes/meat_dish/香煎五花肉/香煎五花肉.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_39de4a9a0f14",
+      "sourcePath": "dishes/staple/印度烤饼.md",
+      "name": "干酵母"
+    },
+    {
+      "recipeId": "htc_39de4a9a0f14",
+      "sourcePath": "dishes/staple/印度烤饼.md",
+      "name": "温水"
+    },
+    {
+      "recipeId": "htc_39de4a9a0f14",
+      "sourcePath": "dishes/staple/印度烤饼.md",
+      "name": "白芝麻"
+    },
+    {
+      "recipeId": "htc_39de4a9a0f14",
+      "sourcePath": "dishes/staple/印度烤饼.md",
+      "name": "酥油"
+    },
+    {
+      "recipeId": "htc_39de4a9a0f14",
+      "sourcePath": "dishes/staple/印度烤饼.md",
+      "name": "酥油或黄油"
+    },
+    {
+      "recipeId": "htc_39de4a9a0f14",
+      "sourcePath": "dishes/staple/印度烤饼.md",
+      "name": "酸奶"
+    },
+    {
+      "recipeId": "htc_39de4a9a0f14",
+      "sourcePath": "dishes/staple/印度烤饼.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_39de4a9a0f14",
+      "sourcePath": "dishes/staple/印度烤饼.md",
+      "name": "黑芝麻"
+    },
+    {
+      "recipeId": "htc_3a5d0700fd68",
+      "sourcePath": "dishes/meat_dish/徽派红烧肉/徽派红烧肉.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_3aac123e8667",
+      "sourcePath": "dishes/vegetable_dish/凉拌黄瓜.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_3bb19b1578ee",
+      "sourcePath": "dishes/staple/照烧鸡腿饭.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_3bb19b1578ee",
+      "sourcePath": "dishes/staple/照烧鸡腿饭.md",
+      "name": "蜂蜜"
+    },
+    {
+      "recipeId": "htc_3bb19b1578ee",
+      "sourcePath": "dishes/staple/照烧鸡腿饭.md",
+      "name": "西兰花"
+    },
+    {
+      "recipeId": "htc_3bc9a48b1e8b",
+      "sourcePath": "dishes/meat_dish/尖叫牛蛙/尖叫牛蛙.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_3bc9a48b1e8b",
+      "sourcePath": "dishes/meat_dish/尖叫牛蛙/尖叫牛蛙.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_3beb39edeea1",
+      "sourcePath": "dishes/meat_dish/可乐鸡翅.md",
+      "name": "可乐"
+    },
+    {
+      "recipeId": "htc_3beb39edeea1",
+      "sourcePath": "dishes/meat_dish/可乐鸡翅.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_3c0869ed018e",
+      "sourcePath": "dishes/soup/西红柿鸡蛋汤.md",
+      "name": "味素"
+    },
+    {
+      "recipeId": "htc_3c0869ed018e",
+      "sourcePath": "dishes/soup/西红柿鸡蛋汤.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_3c51d68b6ec2",
+      "sourcePath": "dishes/aquatic/白灼虾/白灼虾.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_3c892e3c9a8e",
+      "sourcePath": "dishes/condiment/炸串酱料.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_3c892e3c9a8e",
+      "sourcePath": "dishes/condiment/炸串酱料.md",
+      "name": "十三香"
+    },
+    {
+      "recipeId": "htc_3c892e3c9a8e",
+      "sourcePath": "dishes/condiment/炸串酱料.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_3c892e3c9a8e",
+      "sourcePath": "dishes/condiment/炸串酱料.md",
+      "name": "白芝麻"
+    },
+    {
+      "recipeId": "htc_3c892e3c9a8e",
+      "sourcePath": "dishes/condiment/炸串酱料.md",
+      "name": "麻辣鲜"
+    },
+    {
+      "recipeId": "htc_3dffe4e4b0ef",
+      "sourcePath": "dishes/aquatic/微波葱姜黑鳕鱼.md",
+      "name": "芝麻油"
+    },
+    {
+      "recipeId": "htc_3dffe4e4b0ef",
+      "sourcePath": "dishes/aquatic/微波葱姜黑鳕鱼.md",
+      "name": "花生油"
+    },
+    {
+      "recipeId": "htc_3e32843f3f74",
+      "sourcePath": "dishes/semi-finished/空气炸锅羊排/空气炸锅羊排.md",
+      "name": "烧烤料"
+    },
+    {
+      "recipeId": "htc_3e32843f3f74",
+      "sourcePath": "dishes/semi-finished/空气炸锅羊排/空气炸锅羊排.md",
+      "name": "罗勒碎"
+    },
+    {
+      "recipeId": "htc_3e32843f3f74",
+      "sourcePath": "dishes/semi-finished/空气炸锅羊排/空气炸锅羊排.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_3f39cb9726ac",
+      "sourcePath": "dishes/aquatic/阳朔啤酒鱼/阳朔啤酒鱼.md",
+      "name": "漓泉啤酒"
+    },
+    {
+      "recipeId": "htc_3fa794311eb6",
+      "sourcePath": "dishes/aquatic/红烧鲤鱼.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_412dfbf712f8",
+      "sourcePath": "dishes/staple/鲜肉烧卖.md",
+      "name": "冬笋"
+    },
+    {
+      "recipeId": "htc_412dfbf712f8",
+      "sourcePath": "dishes/staple/鲜肉烧卖.md",
+      "name": "复配食品增稠剂"
+    },
+    {
+      "recipeId": "htc_412dfbf712f8",
+      "sourcePath": "dishes/staple/鲜肉烧卖.md",
+      "name": "浓汤宝"
+    },
+    {
+      "recipeId": "htc_412dfbf712f8",
+      "sourcePath": "dishes/staple/鲜肉烧卖.md",
+      "name": "烧卖皮"
+    },
+    {
+      "recipeId": "htc_412dfbf712f8",
+      "sourcePath": "dishes/staple/鲜肉烧卖.md",
+      "name": "皮冻"
+    },
+    {
+      "recipeId": "htc_412dfbf712f8",
+      "sourcePath": "dishes/staple/鲜肉烧卖.md",
+      "name": "芝麻油"
+    },
+    {
+      "recipeId": "htc_412dfbf712f8",
+      "sourcePath": "dishes/staple/鲜肉烧卖.md",
+      "name": "高汤"
+    },
+    {
+      "recipeId": "htc_4166f6392f4b",
+      "sourcePath": "dishes/aquatic/油焖大虾/油焖大虾.md",
+      "name": "植物油"
+    },
+    {
+      "recipeId": "htc_4166f6392f4b",
+      "sourcePath": "dishes/aquatic/油焖大虾/油焖大虾.md",
+      "name": "黄酒"
+    },
+    {
+      "recipeId": "htc_4264bca8a97a",
+      "sourcePath": "dishes/soup/米粥.md",
+      "name": "植物油"
+    },
+    {
+      "recipeId": "htc_4264bca8a97a",
+      "sourcePath": "dishes/soup/米粥.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_4264bca8a97a",
+      "sourcePath": "dishes/soup/米粥.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_43ba1572fa6c",
+      "sourcePath": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_43ba1572fa6c",
+      "sourcePath": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+      "name": "孜然粒"
+    },
+    {
+      "recipeId": "htc_43ba1572fa6c",
+      "sourcePath": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_43ba1572fa6c",
+      "sourcePath": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+      "name": "烧烤撒料"
+    },
+    {
+      "recipeId": "htc_43ba1572fa6c",
+      "sourcePath": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+      "name": "白芝麻"
+    },
+    {
+      "recipeId": "htc_43ba1572fa6c",
+      "sourcePath": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+      "name": "白芷"
+    },
+    {
+      "recipeId": "htc_43d08ec8ddc3",
+      "sourcePath": "dishes/meat_dish/辣椒炒肉.md",
+      "name": "豆豉"
+    },
+    {
+      "recipeId": "htc_44bcda6a7bc4",
+      "sourcePath": "dishes/meat_dish/奥尔良风味烤鸡腿/奥尔良风味烤鸡腿.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_44bcda6a7bc4",
+      "sourcePath": "dishes/meat_dish/奥尔良风味烤鸡腿/奥尔良风味烤鸡腿.md",
+      "name": "豉油调味汁"
+    },
+    {
+      "recipeId": "htc_4569b89ce867",
+      "sourcePath": "dishes/meat_dish/啤酒鸭/啤酒鸭.md",
+      "name": "丁香"
+    },
+    {
+      "recipeId": "htc_4569b89ce867",
+      "sourcePath": "dishes/meat_dish/啤酒鸭/啤酒鸭.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_46b60d43e324",
+      "sourcePath": "dishes/soup/奶油蘑菇汤.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_46b60d43e324",
+      "sourcePath": "dishes/soup/奶油蘑菇汤.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_47860097d7ef",
+      "sourcePath": "dishes/staple/河南蒸面条/河南蒸面条.md",
+      "name": "十三香"
+    },
+    {
+      "recipeId": "htc_47860097d7ef",
+      "sourcePath": "dishes/staple/河南蒸面条/河南蒸面条.md",
+      "name": "麻油"
+    },
+    {
+      "recipeId": "htc_47c0d709775d",
+      "sourcePath": "dishes/soup/罗宋汤.md",
+      "name": "但风味欠佳"
+    },
+    {
+      "recipeId": "htc_47c0d709775d",
+      "sourcePath": "dishes/soup/罗宋汤.md",
+      "name": "植物油"
+    },
+    {
+      "recipeId": "htc_47c0d709775d",
+      "sourcePath": "dishes/soup/罗宋汤.md",
+      "name": "橄榄油"
+    },
+    {
+      "recipeId": "htc_47c0d709775d",
+      "sourcePath": "dishes/soup/罗宋汤.md",
+      "name": "欧芹"
+    },
+    {
+      "recipeId": "htc_47c0d709775d",
+      "sourcePath": "dishes/soup/罗宋汤.md",
+      "name": "红肠"
+    },
+    {
+      "recipeId": "htc_47c0d709775d",
+      "sourcePath": "dishes/soup/罗宋汤.md",
+      "name": "马铃薯"
+    },
+    {
+      "recipeId": "htc_4a3b42b20957",
+      "sourcePath": "dishes/dessert/魔芋蛋糕/魔芋蛋糕.md",
+      "name": "可可粉"
+    },
+    {
+      "recipeId": "htc_4a3b42b20957",
+      "sourcePath": "dishes/dessert/魔芋蛋糕/魔芋蛋糕.md",
+      "name": "塔塔粉"
+    },
+    {
+      "recipeId": "htc_4a3b42b20957",
+      "sourcePath": "dishes/dessert/魔芋蛋糕/魔芋蛋糕.md",
+      "name": "魔芋粉"
+    },
+    {
+      "recipeId": "htc_4c0c6b77cfa1",
+      "sourcePath": "dishes/meat_dish/香干肉丝.md",
+      "name": "香干"
+    },
+    {
+      "recipeId": "htc_4c8499166693",
+      "sourcePath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "name": "奶制品"
+    },
+    {
+      "recipeId": "htc_4c8499166693",
+      "sourcePath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "name": "奶粉"
+    },
+    {
+      "recipeId": "htc_4c8499166693",
+      "sourcePath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "name": "温水"
+    },
+    {
+      "recipeId": "htc_4c8499166693",
+      "sourcePath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "name": "炼乳"
+    },
+    {
+      "recipeId": "htc_4c8499166693",
+      "sourcePath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "name": "谷朊粉"
+    },
+    {
+      "recipeId": "htc_4c8499166693",
+      "sourcePath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "name": "酵母"
+    },
+    {
+      "recipeId": "htc_4c8499166693",
+      "sourcePath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "name": "香草精"
+    },
+    {
+      "recipeId": "htc_4c8499166693",
+      "sourcePath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "name": "高筋"
+    },
+    {
+      "recipeId": "htc_4c8499166693",
+      "sourcePath": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_4feef2b6bda4",
+      "sourcePath": "dishes/soup/排骨苦瓜汤/排骨苦瓜汤.md",
+      "name": "苦瓜"
+    },
+    {
+      "recipeId": "htc_50c919b54815",
+      "sourcePath": "dishes/soup/金针菇汤.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_51365fafb239",
+      "sourcePath": "dishes/soup/白萝卜丝清汤.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_51365fafb239",
+      "sourcePath": "dishes/soup/白萝卜丝清汤.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_5217365b8ac8",
+      "sourcePath": "dishes/meat_dish/广式萝卜牛腩/广式萝卜牛腩.md",
+      "name": "南乳"
+    },
+    {
+      "recipeId": "htc_5217365b8ac8",
+      "sourcePath": "dishes/meat_dish/广式萝卜牛腩/广式萝卜牛腩.md",
+      "name": "柱侯酱"
+    },
+    {
+      "recipeId": "htc_5217365b8ac8",
+      "sourcePath": "dishes/meat_dish/广式萝卜牛腩/广式萝卜牛腩.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_526e9afbbfde",
+      "sourcePath": "dishes/aquatic/清蒸生蚝.md",
+      "name": "生蚝"
+    },
+    {
+      "recipeId": "htc_526e9afbbfde",
+      "sourcePath": "dishes/aquatic/清蒸生蚝.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_52777547816b",
+      "sourcePath": "dishes/meat_dish/西红柿牛腩/西红柿牛腩.md",
+      "name": "黄酒"
+    },
+    {
+      "recipeId": "htc_531caddc5429",
+      "sourcePath": "dishes/condiment/蒜香酱油.md",
+      "name": "白芝麻"
+    },
+    {
+      "recipeId": "htc_531caddc5429",
+      "sourcePath": "dishes/condiment/蒜香酱油.md",
+      "name": "花生油"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "去壳核桃"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "栗子"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "桂圆"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "红枣"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "红腰豆"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "红豆"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "绿豆"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "花生"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "莲子"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "葡萄干"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "豌豆"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_5387590c7eb5",
+      "sourcePath": "dishes/soup/腊八粥.md",
+      "name": "黄豆"
+    },
+    {
+      "recipeId": "htc_539a654696b0",
+      "sourcePath": "dishes/vegetable_dish/西红柿豆腐汤羹/西红柿豆腐汤羹.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_548db4ea9458",
+      "sourcePath": "dishes/vegetable_dish/炒青菜.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_5578610a923f",
+      "sourcePath": "dishes/semi-finished/空气炸锅鸡翅中/空气炸锅鸡翅中.md",
+      "name": "云南单山蘸水"
+    },
+    {
+      "recipeId": "htc_5578610a923f",
+      "sourcePath": "dishes/semi-finished/空气炸锅鸡翅中/空气炸锅鸡翅中.md",
+      "name": "罗勒碎"
+    },
+    {
+      "recipeId": "htc_564590e1db24",
+      "sourcePath": "dishes/vegetable_dish/印度葫芦丸子.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_564590e1db24",
+      "sourcePath": "dishes/vegetable_dish/印度葫芦丸子.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_564590e1db24",
+      "sourcePath": "dishes/vegetable_dish/印度葫芦丸子.md",
+      "name": "瓠瓜"
+    },
+    {
+      "recipeId": "htc_564590e1db24",
+      "sourcePath": "dishes/vegetable_dish/印度葫芦丸子.md",
+      "name": "鹰嘴豆粉"
+    },
+    {
+      "recipeId": "htc_5b51dc7ebf7a",
+      "sourcePath": "dishes/breakfast/金枪鱼酱三明治.md",
+      "name": "方形吐司片"
+    },
+    {
+      "recipeId": "htc_5b51dc7ebf7a",
+      "sourcePath": "dishes/breakfast/金枪鱼酱三明治.md",
+      "name": "芝士片"
+    },
+    {
+      "recipeId": "htc_5ba06c920e44",
+      "sourcePath": "dishes/vegetable_dish/话梅煮毛豆/话梅煮毛豆.md",
+      "name": "毛豆"
+    },
+    {
+      "recipeId": "htc_5ba06c920e44",
+      "sourcePath": "dishes/vegetable_dish/话梅煮毛豆/话梅煮毛豆.md",
+      "name": "话梅"
+    },
+    {
+      "recipeId": "htc_5bccdbe166bf",
+      "sourcePath": "dishes/meat_dish/番茄红酱.md",
+      "name": "干罗勒"
+    },
+    {
+      "recipeId": "htc_5bccdbe166bf",
+      "sourcePath": "dishes/meat_dish/番茄红酱.md",
+      "name": "橄榄油"
+    },
+    {
+      "recipeId": "htc_5bccdbe166bf",
+      "sourcePath": "dishes/meat_dish/番茄红酱.md",
+      "name": "百里香"
+    },
+    {
+      "recipeId": "htc_5c775f2d8b49",
+      "sourcePath": "dishes/semi-finished/半成品意面.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_5cbe9ba1332d",
+      "sourcePath": "dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_5d31809dfcb9",
+      "sourcePath": "dishes/meat_dish/甜辣烤全翅.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_5d31809dfcb9",
+      "sourcePath": "dishes/meat_dish/甜辣烤全翅.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_60353451628d",
+      "sourcePath": "dishes/vegetable_dish/凉拌油麦菜.md",
+      "name": "芝麻酱"
+    },
+    {
+      "recipeId": "htc_60353451628d",
+      "sourcePath": "dishes/vegetable_dish/凉拌油麦菜.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_62f5c5eabd04",
+      "sourcePath": "dishes/meat_dish/黔式腊肠娃娃菜/黔式腊肠娃娃菜.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_6370b72f37a3",
+      "sourcePath": "dishes/breakfast/温泉蛋/温泉蛋.md",
+      "name": "大小计算"
+    },
+    {
+      "recipeId": "htc_657d98c341fe",
+      "sourcePath": "dishes/vegetable_dish/乾隆白菜/乾隆白菜.md",
+      "name": "熟白芝麻"
+    },
+    {
+      "recipeId": "htc_657d98c341fe",
+      "sourcePath": "dishes/vegetable_dish/乾隆白菜/乾隆白菜.md",
+      "name": "芝麻酱"
+    },
+    {
+      "recipeId": "htc_657d98c341fe",
+      "sourcePath": "dishes/vegetable_dish/乾隆白菜/乾隆白菜.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_6710f9710c3d",
+      "sourcePath": "dishes/drink/可乐桶.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_6710f9710c3d",
+      "sourcePath": "dishes/drink/可乐桶.md",
+      "name": "威士忌"
+    },
+    {
+      "recipeId": "htc_6710f9710c3d",
+      "sourcePath": "dishes/drink/可乐桶.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_679b9968ea62",
+      "sourcePath": "dishes/staple/肉蛋盖饭.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_68fc1cccb487",
+      "sourcePath": "dishes/soup/勾芡香菇汤/勾芡香菇汤.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_68fc1cccb487",
+      "sourcePath": "dishes/soup/勾芡香菇汤/勾芡香菇汤.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_69237b3baf8d",
+      "sourcePath": "dishes/aquatic/酱炖蟹.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_6957d64c17f8",
+      "sourcePath": "dishes/breakfast/煎饺.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_6a79ae365358",
+      "sourcePath": "dishes/vegetable_dish/干锅花菜/干锅花菜.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_6c194eb325ce",
+      "sourcePath": "dishes/staple/热干面.md",
+      "name": "芝麻酱"
+    },
+    {
+      "recipeId": "htc_6c9759e1044c",
+      "sourcePath": "dishes/meat_dish/田螺酿/田螺酿.md",
+      "name": "大田螺"
+    },
+    {
+      "recipeId": "htc_6c9759e1044c",
+      "sourcePath": "dishes/meat_dish/田螺酿/田螺酿.md",
+      "name": "新鲜薄荷叶"
+    },
+    {
+      "recipeId": "htc_6c9759e1044c",
+      "sourcePath": "dishes/meat_dish/田螺酿/田螺酿.md",
+      "name": "桂林三花酒"
+    },
+    {
+      "recipeId": "htc_6c9759e1044c",
+      "sourcePath": "dishes/meat_dish/田螺酿/田螺酿.md",
+      "name": "紫苏叶"
+    },
+    {
+      "recipeId": "htc_6c9759e1044c",
+      "sourcePath": "dishes/meat_dish/田螺酿/田螺酿.md",
+      "name": "调味汤汁"
+    },
+    {
+      "recipeId": "htc_6c9759e1044c",
+      "sourcePath": "dishes/meat_dish/田螺酿/田螺酿.md",
+      "name": "酸笋"
+    },
+    {
+      "recipeId": "htc_6d14e4e180d7",
+      "sourcePath": "dishes/aquatic/鳊鱼炖豆腐/鳊鱼炖豆腐.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_6d14e4e180d7",
+      "sourcePath": "dishes/aquatic/鳊鱼炖豆腐/鳊鱼炖豆腐.md",
+      "name": "热水"
+    },
+    {
+      "recipeId": "htc_6d3ff5d873ca",
+      "sourcePath": "dishes/meat_dish/无骨鸡爪/无骨鸡爪.md",
+      "name": "中辣"
+    },
+    {
+      "recipeId": "htc_6d3ff5d873ca",
+      "sourcePath": "dishes/meat_dish/无骨鸡爪/无骨鸡爪.md",
+      "name": "大辣"
+    },
+    {
+      "recipeId": "htc_6d3ff5d873ca",
+      "sourcePath": "dishes/meat_dish/无骨鸡爪/无骨鸡爪.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_6d678fb93fb1",
+      "sourcePath": "dishes/aquatic/响油鳝丝.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_6e25f917b0d8",
+      "sourcePath": "dishes/staple/电饭煲三文鱼炊饭/电饭煲三文鱼炊饭.md",
+      "name": "人"
+    },
+    {
+      "recipeId": "htc_6e25f917b0d8",
+      "sourcePath": "dishes/staple/电饭煲三文鱼炊饭/电饭煲三文鱼炊饭.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_70560f17ca59",
+      "sourcePath": "dishes/vegetable_dish/凉拌木耳/凉拌木耳.md",
+      "name": "芥末"
+    },
+    {
+      "recipeId": "htc_70560f17ca59",
+      "sourcePath": "dishes/vegetable_dish/凉拌木耳/凉拌木耳.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_705d072906e1",
+      "sourcePath": "dishes/meat_dish/酱牛肉/酱牛肉.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_705d072906e1",
+      "sourcePath": "dishes/meat_dish/酱牛肉/酱牛肉.md",
+      "name": "黄豆酱"
+    },
+    {
+      "recipeId": "htc_706f2cbbc1dd",
+      "sourcePath": "dishes/staple/韭菜盒子.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_70a79a2b0a49",
+      "sourcePath": "dishes/staple/炒凉粉/炒凉粉.md",
+      "name": "凉粉"
+    },
+    {
+      "recipeId": "htc_70a79a2b0a49",
+      "sourcePath": "dishes/staple/炒凉粉/炒凉粉.md",
+      "name": "十三香"
+    },
+    {
+      "recipeId": "htc_70a79a2b0a49",
+      "sourcePath": "dishes/staple/炒凉粉/炒凉粉.md",
+      "name": "矿泉水"
+    },
+    {
+      "recipeId": "htc_71b42d24776c",
+      "sourcePath": "dishes/meat_dish/西红柿土豆炖牛肉/西红柿土豆炖牛肉.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_71e85dbb4788",
+      "sourcePath": "dishes/condiment/油酥.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_74e70e50a074",
+      "sourcePath": "dishes/drink/奶茶.md",
+      "name": "奶粉"
+    },
+    {
+      "recipeId": "htc_74e70e50a074",
+      "sourcePath": "dishes/drink/奶茶.md",
+      "name": "淡奶"
+    },
+    {
+      "recipeId": "htc_74e70e50a074",
+      "sourcePath": "dishes/drink/奶茶.md",
+      "name": "袋泡红茶"
+    },
+    {
+      "recipeId": "htc_75592f15e63a",
+      "sourcePath": "dishes/aquatic/葱油桂鱼/葱油桂鱼.md",
+      "name": "植物油"
+    },
+    {
+      "recipeId": "htc_75592f15e63a",
+      "sourcePath": "dishes/aquatic/葱油桂鱼/葱油桂鱼.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_75de1cf0c86d",
+      "sourcePath": "dishes/meat_dish/芥末罗氏虾/芥末罗氏虾.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_75de1cf0c86d",
+      "sourcePath": "dishes/meat_dish/芥末罗氏虾/芥末罗氏虾.md",
+      "name": "青芥末"
+    },
+    {
+      "recipeId": "htc_75de1cf0c86d",
+      "sourcePath": "dishes/meat_dish/芥末罗氏虾/芥末罗氏虾.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_7768f76aa9be",
+      "sourcePath": "dishes/soup/紫菜蛋花汤.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_7768f76aa9be",
+      "sourcePath": "dishes/soup/紫菜蛋花汤.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_779cffd00175",
+      "sourcePath": "dishes/staple/米饭/煮锅蒸米饭.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_77d1318fbc91",
+      "sourcePath": "dishes/staple/中式馅饼/中式馅饼.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_77d1318fbc91",
+      "sourcePath": "dishes/staple/中式馅饼/中式馅饼.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_7807ba14b447",
+      "sourcePath": "dishes/meat_dish/凉拌鸡丝/凉拌鸡丝.md",
+      "name": "凉白开水"
+    },
+    {
+      "recipeId": "htc_7807ba14b447",
+      "sourcePath": "dishes/meat_dish/凉拌鸡丝/凉拌鸡丝.md",
+      "name": "麻油"
+    },
+    {
+      "recipeId": "htc_790767718c73",
+      "sourcePath": "dishes/vegetable_dish/松仁玉米.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_790767718c73",
+      "sourcePath": "dishes/vegetable_dish/松仁玉米.md",
+      "name": "熟松子仁"
+    },
+    {
+      "recipeId": "htc_79b8a410c369",
+      "sourcePath": "dishes/semi-finished/炸薯条/炸薯条.md",
+      "name": "半成品薯条"
+    },
+    {
+      "recipeId": "htc_7a8689008b62",
+      "sourcePath": "dishes/staple/螺蛳粉.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_7a8689008b62",
+      "sourcePath": "dishes/staple/螺蛳粉.md",
+      "name": "汤料包"
+    },
+    {
+      "recipeId": "htc_7a8689008b62",
+      "sourcePath": "dishes/staple/螺蛳粉.md",
+      "name": "花生包"
+    },
+    {
+      "recipeId": "htc_7a8689008b62",
+      "sourcePath": "dishes/staple/螺蛳粉.md",
+      "name": "袋装螺蛳粉"
+    },
+    {
+      "recipeId": "htc_7a8689008b62",
+      "sourcePath": "dishes/staple/螺蛳粉.md",
+      "name": "豆皮包"
+    },
+    {
+      "recipeId": "htc_7a8689008b62",
+      "sourcePath": "dishes/staple/螺蛳粉.md",
+      "name": "酸笋包"
+    },
+    {
+      "recipeId": "htc_7b51dc73802a",
+      "sourcePath": "dishes/meat_dish/梅菜扣肉/梅菜扣肉.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_7b555da761f9",
+      "sourcePath": "dishes/vegetable_dish/素炒豆角.md",
+      "name": "耗油"
+    },
+    {
+      "recipeId": "htc_7c50fda76e4b",
+      "sourcePath": "dishes/meat_dish/萝卜炖羊排.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_7c50fda76e4b",
+      "sourcePath": "dishes/meat_dish/萝卜炖羊排.md",
+      "name": "白芷"
+    },
+    {
+      "recipeId": "htc_7c50fda76e4b",
+      "sourcePath": "dishes/meat_dish/萝卜炖羊排.md",
+      "name": "黄酒"
+    },
+    {
+      "recipeId": "htc_7d4015ae045b",
+      "sourcePath": "dishes/meat_dish/牛排/牛排.md",
+      "name": "口蘑"
+    },
+    {
+      "recipeId": "htc_7d4015ae045b",
+      "sourcePath": "dishes/meat_dish/牛排/牛排.md",
+      "name": "橄榄油"
+    },
+    {
+      "recipeId": "htc_7d4015ae045b",
+      "sourcePath": "dishes/meat_dish/牛排/牛排.md",
+      "name": "百里香"
+    },
+    {
+      "recipeId": "htc_7d4015ae045b",
+      "sourcePath": "dishes/meat_dish/牛排/牛排.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_7d40ae3d44f4",
+      "sourcePath": "dishes/meat_dish/粉蒸肉.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_7d56d2aaff8a",
+      "sourcePath": "dishes/meat_dish/香菇滑鸡/香菇滑鸡.md",
+      "name": "温水"
+    },
+    {
+      "recipeId": "htc_7d56d2aaff8a",
+      "sourcePath": "dishes/meat_dish/香菇滑鸡/香菇滑鸡.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_7de10c2138b5",
+      "sourcePath": "dishes/dessert/玛格丽特饼干/玛格丽特饼干.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_7e1165f7e843",
+      "sourcePath": "dishes/staple/滕州菜煎饼.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_7e1165f7e843",
+      "sourcePath": "dishes/staple/滕州菜煎饼.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_7e1165f7e843",
+      "sourcePath": "dishes/staple/滕州菜煎饼.md",
+      "name": "粉条"
+    },
+    {
+      "recipeId": "htc_7e1165f7e843",
+      "sourcePath": "dishes/staple/滕州菜煎饼.md",
+      "name": "鏊子"
+    },
+    {
+      "recipeId": "htc_7e694885abb6",
+      "sourcePath": "dishes/meat_dish/孜然牛肉.md",
+      "name": "孜然"
+    },
+    {
+      "recipeId": "htc_7e694885abb6",
+      "sourcePath": "dishes/meat_dish/孜然牛肉.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_7f54ca2b42c3",
+      "sourcePath": "dishes/meat_dish/椒盐排条.md",
+      "name": "吉士粉"
+    },
+    {
+      "recipeId": "htc_7f54ca2b42c3",
+      "sourcePath": "dishes/meat_dish/椒盐排条.md",
+      "name": "大排"
+    },
+    {
+      "recipeId": "htc_7f54ca2b42c3",
+      "sourcePath": "dishes/meat_dish/椒盐排条.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_7f54ca2b42c3",
+      "sourcePath": "dishes/meat_dish/椒盐排条.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_7fc1a7b0a247",
+      "sourcePath": "dishes/vegetable_dish/蒜蓉西兰花.md",
+      "name": "西兰花"
+    },
+    {
+      "recipeId": "htc_7fcb527f362a",
+      "sourcePath": "dishes/aquatic/鲤鱼炖白菜/鲤鱼炖白菜.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_80867c3bdfd8",
+      "sourcePath": "dishes/meat_dish/奶酪培根通心粉/奶酪培根通心粉.md",
+      "name": "通心粉"
+    },
+    {
+      "recipeId": "htc_80867c3bdfd8",
+      "sourcePath": "dishes/meat_dish/奶酪培根通心粉/奶酪培根通心粉.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_8167278f4eba",
+      "sourcePath": "dishes/condiment/山西炒西红柿酱.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_8167278f4eba",
+      "sourcePath": "dishes/condiment/山西炒西红柿酱.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_817effcdb21c",
+      "sourcePath": "dishes/staple/老友猪肉粉/老友猪肉粉.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_817effcdb21c",
+      "sourcePath": "dishes/staple/老友猪肉粉/老友猪肉粉.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_817effcdb21c",
+      "sourcePath": "dishes/staple/老友猪肉粉/老友猪肉粉.md",
+      "name": "豆豉"
+    },
+    {
+      "recipeId": "htc_817effcdb21c",
+      "sourcePath": "dishes/staple/老友猪肉粉/老友猪肉粉.md",
+      "name": "酸笋"
+    },
+    {
+      "recipeId": "htc_81b78202d06d",
+      "sourcePath": "dishes/vegetable_dish/凉拌金针菇.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_81ca96201973",
+      "sourcePath": "dishes/dessert/烤箱版巴斯克芝士蛋糕/烤箱版巴斯克芝士蛋糕.md",
+      "name": "巧克力"
+    },
+    {
+      "recipeId": "htc_81dd2e160893",
+      "sourcePath": "dishes/meat_dish/白菜猪肉炖粉条.md",
+      "name": "十三香"
+    },
+    {
+      "recipeId": "htc_8246ee1c7fbd",
+      "sourcePath": "dishes/staple/烧饼/芝麻烧饼.md",
+      "name": "十三香"
+    },
+    {
+      "recipeId": "htc_8246ee1c7fbd",
+      "sourcePath": "dishes/staple/烧饼/芝麻烧饼.md",
+      "name": "温水"
+    },
+    {
+      "recipeId": "htc_8246ee1c7fbd",
+      "sourcePath": "dishes/staple/烧饼/芝麻烧饼.md",
+      "name": "酵母粉"
+    },
+    {
+      "recipeId": "htc_82bfc69c0075",
+      "sourcePath": "dishes/breakfast/微波炉蛋糕.md",
+      "name": "咖啡粉"
+    },
+    {
+      "recipeId": "htc_82bfc69c0075",
+      "sourcePath": "dishes/breakfast/微波炉蛋糕.md",
+      "name": "坚果"
+    },
+    {
+      "recipeId": "htc_82bfc69c0075",
+      "sourcePath": "dishes/breakfast/微波炉蛋糕.md",
+      "name": "巧克力"
+    },
+    {
+      "recipeId": "htc_82bfc69c0075",
+      "sourcePath": "dishes/breakfast/微波炉蛋糕.md",
+      "name": "泡打粉"
+    },
+    {
+      "recipeId": "htc_82bfc69c0075",
+      "sourcePath": "dishes/breakfast/微波炉蛋糕.md",
+      "name": "非黑暗料理"
+    },
+    {
+      "recipeId": "htc_82bfc69c0075",
+      "sourcePath": "dishes/breakfast/微波炉蛋糕.md",
+      "name": "香蕉"
+    },
+    {
+      "recipeId": "htc_82bfc69c0075",
+      "sourcePath": "dishes/breakfast/微波炉蛋糕.md",
+      "name": "麦片"
+    },
+    {
+      "recipeId": "htc_82bfc69c0075",
+      "sourcePath": "dishes/breakfast/微波炉蛋糕.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_8433fc4f4291",
+      "sourcePath": "dishes/soup/生汆丸子汤.md",
+      "name": "熟豆油"
+    },
+    {
+      "recipeId": "htc_8433fc4f4291",
+      "sourcePath": "dishes/soup/生汆丸子汤.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_8433fc4f4291",
+      "sourcePath": "dishes/soup/生汆丸子汤.md",
+      "name": "黄花"
+    },
+    {
+      "recipeId": "htc_84361b19c3c0",
+      "sourcePath": "dishes/staple/酱拌荞麦面/酱拌荞麦面.md",
+      "name": "老干妈"
+    },
+    {
+      "recipeId": "htc_84598879271a",
+      "sourcePath": "dishes/dessert/咖啡椰奶冻/咖啡椰奶冻.md",
+      "name": "espresso 意式浓缩"
+    },
+    {
+      "recipeId": "htc_84598879271a",
+      "sourcePath": "dishes/dessert/咖啡椰奶冻/咖啡椰奶冻.md",
+      "name": "吉利丁"
+    },
+    {
+      "recipeId": "htc_84598879271a",
+      "sourcePath": "dishes/dessert/咖啡椰奶冻/咖啡椰奶冻.md",
+      "name": "椰子水"
+    },
+    {
+      "recipeId": "htc_84598879271a",
+      "sourcePath": "dishes/dessert/咖啡椰奶冻/咖啡椰奶冻.md",
+      "name": "椰树牌椰汁"
+    },
+    {
+      "recipeId": "htc_8502ef6dee3a",
+      "sourcePath": "dishes/staple/老干妈拌面.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_8502ef6dee3a",
+      "sourcePath": "dishes/staple/老干妈拌面.md",
+      "name": "老干妈"
+    },
+    {
+      "recipeId": "htc_85671d1ff8b5",
+      "sourcePath": "dishes/meat_dish/贵州辣子鸡/贵州辣子鸡.md",
+      "name": "会是拳头大小两坨"
+    },
+    {
+      "recipeId": "htc_85671d1ff8b5",
+      "sourcePath": "dishes/meat_dish/贵州辣子鸡/贵州辣子鸡.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_85671d1ff8b5",
+      "sourcePath": "dishes/meat_dish/贵州辣子鸡/贵州辣子鸡.md",
+      "name": "酒糟"
+    },
+    {
+      "recipeId": "htc_857ac415be88",
+      "sourcePath": "dishes/semi-finished/速冻汤圆/速冻汤圆.md",
+      "name": "速冻汤圆"
+    },
+    {
+      "recipeId": "htc_8647c428a19a",
+      "sourcePath": "dishes/staple/韩式拌饭/韩式拌饭.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_8647c428a19a",
+      "sourcePath": "dishes/staple/韩式拌饭/韩式拌饭.md",
+      "name": "芝麻油"
+    },
+    {
+      "recipeId": "htc_8647c428a19a",
+      "sourcePath": "dishes/staple/韩式拌饭/韩式拌饭.md",
+      "name": "西葫芦"
+    },
+    {
+      "recipeId": "htc_8647c428a19a",
+      "sourcePath": "dishes/staple/韩式拌饭/韩式拌饭.md",
+      "name": "豆芽"
+    },
+    {
+      "recipeId": "htc_8647c428a19a",
+      "sourcePath": "dishes/staple/韩式拌饭/韩式拌饭.md",
+      "name": "雪碧"
+    },
+    {
+      "recipeId": "htc_8647c428a19a",
+      "sourcePath": "dishes/staple/韩式拌饭/韩式拌饭.md",
+      "name": "韩式辣酱"
+    },
+    {
+      "recipeId": "htc_87306e5fc358",
+      "sourcePath": "dishes/vegetable_dish/鸡蛋花/鸡蛋花.md",
+      "name": "沸水"
+    },
+    {
+      "recipeId": "htc_89f066cbf64e",
+      "sourcePath": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
+      "name": "柚子"
+    },
+    {
+      "recipeId": "htc_89f066cbf64e",
+      "sourcePath": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
+      "name": "混合馅"
+    },
+    {
+      "recipeId": "htc_89f066cbf64e",
+      "sourcePath": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
+      "name": "田螺"
+    },
+    {
+      "recipeId": "htc_89f066cbf64e",
+      "sourcePath": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
+      "name": "笋"
+    },
+    {
+      "recipeId": "htc_89f066cbf64e",
+      "sourcePath": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
+      "name": "苦瓜"
+    },
+    {
+      "recipeId": "htc_89f066cbf64e",
+      "sourcePath": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
+      "name": "豆芽"
+    },
+    {
+      "recipeId": "htc_89f066cbf64e",
+      "sourcePath": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
+      "name": "香芋"
+    },
+    {
+      "recipeId": "htc_8a0d8924df7b",
+      "sourcePath": "dishes/aquatic/红烧鱼.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_8a369541cb09",
+      "sourcePath": "dishes/meat_dish/洋葱炒猪肉.md",
+      "name": "蕃茄酱"
+    },
+    {
+      "recipeId": "htc_8a369541cb09",
+      "sourcePath": "dishes/meat_dish/洋葱炒猪肉.md",
+      "name": "麻油"
+    },
+    {
+      "recipeId": "htc_8a4894012e68",
+      "sourcePath": "dishes/meat_dish/红烧猪蹄/红烧猪蹄.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_8bc19d20d607",
+      "sourcePath": "dishes/meat_dish/蚂蚁上树.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_8bc1bbf026b0",
+      "sourcePath": "dishes/staple/炒河粉.md",
+      "name": "河粉"
+    },
+    {
+      "recipeId": "htc_8bc1bbf026b0",
+      "sourcePath": "dishes/staple/炒河粉.md",
+      "name": "绿豆芽"
+    },
+    {
+      "recipeId": "htc_8c76ab5da861",
+      "sourcePath": "dishes/staple/汤面.md",
+      "name": "冷水"
+    },
+    {
+      "recipeId": "htc_8d34aa4eeede",
+      "sourcePath": "dishes/soup/小米粥.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_8dea6d3b2085",
+      "sourcePath": "dishes/vegetable_dish/清蒸南瓜.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_909c1a791bbe",
+      "sourcePath": "dishes/aquatic/咖喱炒蟹.md",
+      "name": "椰浆"
+    },
+    {
+      "recipeId": "htc_909c1a791bbe",
+      "sourcePath": "dishes/aquatic/咖喱炒蟹.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_91590461d498",
+      "sourcePath": "dishes/meat_dish/老妈蹄花/老妈蹄花.md",
+      "name": "当归"
+    },
+    {
+      "recipeId": "htc_91590461d498",
+      "sourcePath": "dishes/meat_dish/老妈蹄花/老妈蹄花.md",
+      "name": "当归"
+    },
+    {
+      "recipeId": "htc_91590461d498",
+      "sourcePath": "dishes/meat_dish/老妈蹄花/老妈蹄花.md",
+      "name": "油泼辣子"
+    },
+    {
+      "recipeId": "htc_91590461d498",
+      "sourcePath": "dishes/meat_dish/老妈蹄花/老妈蹄花.md",
+      "name": "白芷"
+    },
+    {
+      "recipeId": "htc_91590461d498",
+      "sourcePath": "dishes/meat_dish/老妈蹄花/老妈蹄花.md",
+      "name": "白芸豆"
+    },
+    {
+      "recipeId": "htc_91715604b6a8",
+      "sourcePath": "dishes/condiment/糖醋汁.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_93e8eae75ad5",
+      "sourcePath": "dishes/meat_dish/澳门湿版免治牛肉饭/澳门湿版免治牛肉饭.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_93e8eae75ad5",
+      "sourcePath": "dishes/meat_dish/澳门湿版免治牛肉饭/澳门湿版免治牛肉饭.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_9421be741fbd",
+      "sourcePath": "dishes/meat_dish/小酥肉.md",
+      "name": "十三香"
+    },
+    {
+      "recipeId": "htc_9421be741fbd",
+      "sourcePath": "dishes/meat_dish/小酥肉.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_9421be741fbd",
+      "sourcePath": "dishes/meat_dish/小酥肉.md",
+      "name": "植物油"
+    },
+    {
+      "recipeId": "htc_9421be741fbd",
+      "sourcePath": "dishes/meat_dish/小酥肉.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_9438e64d3c8d",
+      "sourcePath": "dishes/dessert/胡萝卜甜糕.md",
+      "name": "小豆蔻粉"
+    },
+    {
+      "recipeId": "htc_9438e64d3c8d",
+      "sourcePath": "dishes/dessert/胡萝卜甜糕.md",
+      "name": "杏仁"
+    },
+    {
+      "recipeId": "htc_9438e64d3c8d",
+      "sourcePath": "dishes/dessert/胡萝卜甜糕.md",
+      "name": "腰果"
+    },
+    {
+      "recipeId": "htc_9438e64d3c8d",
+      "sourcePath": "dishes/dessert/胡萝卜甜糕.md",
+      "name": "葡萄干"
+    },
+    {
+      "recipeId": "htc_9438e64d3c8d",
+      "sourcePath": "dishes/dessert/胡萝卜甜糕.md",
+      "name": "酥油"
+    },
+    {
+      "recipeId": "htc_96c78dcf19ff",
+      "sourcePath": "dishes/meat_dish/口水鸡/口水鸡.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_96c78dcf19ff",
+      "sourcePath": "dishes/meat_dish/口水鸡/口水鸡.md",
+      "name": "花生"
+    },
+    {
+      "recipeId": "htc_971589e17334",
+      "sourcePath": "dishes/meat_dish/姜葱捞鸡/姜葱捞鸡.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_981c0b612d36",
+      "sourcePath": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_981c0b612d36",
+      "sourcePath": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_981c0b612d36",
+      "sourcePath": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+      "name": "肋排"
+    },
+    {
+      "recipeId": "htc_981c0b612d36",
+      "sourcePath": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+      "name": "黄豆酱"
+    },
+    {
+      "recipeId": "htc_9849ab75daa9",
+      "sourcePath": "dishes/aquatic/蒜香黄油虾/蒜香黄油虾.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_9849ab75daa9",
+      "sourcePath": "dishes/aquatic/蒜香黄油虾/蒜香黄油虾.md",
+      "name": "橄榄油"
+    },
+    {
+      "recipeId": "htc_9849ab75daa9",
+      "sourcePath": "dishes/aquatic/蒜香黄油虾/蒜香黄油虾.md",
+      "name": "白葡萄酒"
+    },
+    {
+      "recipeId": "htc_98d8614aaf95",
+      "sourcePath": "dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_99d00fcdc285",
+      "sourcePath": "dishes/breakfast/太阳蛋.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_9a42b5961506",
+      "sourcePath": "dishes/aquatic/黄油煎虾/黄油煎虾.md",
+      "name": "黄油"
+    },
+    {
+      "recipeId": "htc_9bfc79f00273",
+      "sourcePath": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_9bfc79f00273",
+      "sourcePath": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_9bfc79f00273",
+      "sourcePath": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+      "name": "烧烤料"
+    },
+    {
+      "recipeId": "htc_9bfc79f00273",
+      "sourcePath": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+      "name": "烧烤料或孜然粉"
+    },
+    {
+      "recipeId": "htc_9bfc79f00273",
+      "sourcePath": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_9c3c5877106b",
+      "sourcePath": "dishes/drink/印度奶茶.md",
+      "name": "丁香"
+    },
+    {
+      "recipeId": "htc_9c3c5877106b",
+      "sourcePath": "dishes/drink/印度奶茶.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_9c3c5877106b",
+      "sourcePath": "dishes/drink/印度奶茶.md",
+      "name": "红茶"
+    },
+    {
+      "recipeId": "htc_9c3c5877106b",
+      "sourcePath": "dishes/drink/印度奶茶.md",
+      "name": "绿色小豆蔻"
+    },
+    {
+      "recipeId": "htc_9cedbce3fdf7",
+      "sourcePath": "dishes/staple/手工水饺.md",
+      "name": "冷水"
+    },
+    {
+      "recipeId": "htc_9cedbce3fdf7",
+      "sourcePath": "dishes/staple/手工水饺.md",
+      "name": "芝麻香油"
+    },
+    {
+      "recipeId": "htc_9cedbce3fdf7",
+      "sourcePath": "dishes/staple/手工水饺.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_9d7689398b11",
+      "sourcePath": "dishes/meat_dish/水煮肉片.md",
+      "name": "凤尾"
+    },
+    {
+      "recipeId": "htc_9d7689398b11",
+      "sourcePath": "dishes/meat_dish/水煮肉片.md",
+      "name": "植物油"
+    },
+    {
+      "recipeId": "htc_9d7689398b11",
+      "sourcePath": "dishes/meat_dish/水煮肉片.md",
+      "name": "红油瓣酱"
+    },
+    {
+      "recipeId": "htc_9d7689398b11",
+      "sourcePath": "dishes/meat_dish/水煮肉片.md",
+      "name": "红油豆瓣"
+    },
+    {
+      "recipeId": "htc_9d7689398b11",
+      "sourcePath": "dishes/meat_dish/水煮肉片.md",
+      "name": "绿豆芽"
+    },
+    {
+      "recipeId": "htc_9dd2f3b0e71e",
+      "sourcePath": "dishes/meat_dish/红烧鸡翅.md",
+      "name": "白芝麻"
+    },
+    {
+      "recipeId": "htc_9dd2f3b0e71e",
+      "sourcePath": "dishes/meat_dish/红烧鸡翅.md",
+      "name": "黄酒"
+    },
+    {
+      "recipeId": "htc_9ef3ea234583",
+      "sourcePath": "dishes/staple/蒸卤面.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_9f5b02f7f369",
+      "sourcePath": "dishes/meat_dish/黄焖鸡.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_a0d3f5e3f3da",
+      "sourcePath": "dishes/meat_dish/猪肉烩酸菜.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_a0d3f5e3f3da",
+      "sourcePath": "dishes/meat_dish/猪肉烩酸菜.md",
+      "name": "大料"
+    },
+    {
+      "recipeId": "htc_a1b786e7aa3d",
+      "sourcePath": "dishes/meat_dish/淄博烧烤/淄博烧烤.md",
+      "name": "炭火"
+    },
+    {
+      "recipeId": "htc_a1b786e7aa3d",
+      "sourcePath": "dishes/meat_dish/淄博烧烤/淄博烧烤.md",
+      "name": "燃气"
+    },
+    {
+      "recipeId": "htc_a1b786e7aa3d",
+      "sourcePath": "dishes/meat_dish/淄博烧烤/淄博烧烤.md",
+      "name": "芝麻酱"
+    },
+    {
+      "recipeId": "htc_a2ca9af5d1aa",
+      "sourcePath": "dishes/staple/麻辣减脂荞麦面.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_a2ca9af5d1aa",
+      "sourcePath": "dishes/staple/麻辣减脂荞麦面.md",
+      "name": "火锅底料"
+    },
+    {
+      "recipeId": "htc_a2ca9af5d1aa",
+      "sourcePath": "dishes/staple/麻辣减脂荞麦面.md",
+      "name": "花生酱"
+    },
+    {
+      "recipeId": "htc_a303b993cda0",
+      "sourcePath": "dishes/staple/茄子肉煎饼/茄子肉煎饼.md",
+      "name": "小麦粉"
+    },
+    {
+      "recipeId": "htc_a4a374f47044",
+      "sourcePath": "dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.md",
+      "name": "豆干"
+    },
+    {
+      "recipeId": "htc_a4a374f47044",
+      "sourcePath": "dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.md",
+      "name": "香芹"
+    },
+    {
+      "recipeId": "htc_a54d5e577e25",
+      "sourcePath": "dishes/staple/扬州炒饭/扬州炒饭.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_a54d5e577e25",
+      "sourcePath": "dishes/staple/扬州炒饭/扬州炒饭.md",
+      "name": "青豆"
+    },
+    {
+      "recipeId": "htc_a592736f816b",
+      "sourcePath": "dishes/staple/麻油拌面.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_a592736f816b",
+      "sourcePath": "dishes/staple/麻油拌面.md",
+      "name": "麻油"
+    },
+    {
+      "recipeId": "htc_a652658179ee",
+      "sourcePath": "dishes/dessert/草莓冰淇淋/草莓冰淇淋.md",
+      "name": "冰淇淋底料"
+    },
+    {
+      "recipeId": "htc_a652658179ee",
+      "sourcePath": "dishes/dessert/草莓冰淇淋/草莓冰淇淋.md",
+      "name": "草莓"
+    },
+    {
+      "recipeId": "htc_a652658179ee",
+      "sourcePath": "dishes/dessert/草莓冰淇淋/草莓冰淇淋.md",
+      "name": "香草精"
+    },
+    {
+      "recipeId": "htc_a652658179ee",
+      "sourcePath": "dishes/dessert/草莓冰淇淋/草莓冰淇淋.md",
+      "name": "香草精"
+    },
+    {
+      "recipeId": "htc_a73718a2a3d2",
+      "sourcePath": "dishes/drink/冰粉/冰粉.md",
+      "name": "冰粉籽"
+    },
+    {
+      "recipeId": "htc_a73718a2a3d2",
+      "sourcePath": "dishes/drink/冰粉/冰粉.md",
+      "name": "凉白开"
+    },
+    {
+      "recipeId": "htc_a73718a2a3d2",
+      "sourcePath": "dishes/drink/冰粉/冰粉.md",
+      "name": "薄荷汁"
+    },
+    {
+      "recipeId": "htc_a73718a2a3d2",
+      "sourcePath": "dishes/drink/冰粉/冰粉.md",
+      "name": "薄荷粉"
+    },
+    {
+      "recipeId": "htc_a73718a2a3d2",
+      "sourcePath": "dishes/drink/冰粉/冰粉.md",
+      "name": "遇水发光冰块"
+    },
+    {
+      "recipeId": "htc_a8e6c8e0455d",
+      "sourcePath": "dishes/meat_dish/鱼香茄子/鱼香茄子.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_ab98e10a1918",
+      "sourcePath": "dishes/meat_dish/荔枝肉/荔枝肉.md",
+      "name": "凤梨"
+    },
+    {
+      "recipeId": "htc_ab98e10a1918",
+      "sourcePath": "dishes/meat_dish/荔枝肉/荔枝肉.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_ac6945d09492",
+      "sourcePath": "dishes/meat_dish/香辣鸡爪煲/香辣鸡爪煲.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_ad94a4a534f9",
+      "sourcePath": "dishes/dessert/雪花酥/雪花酥.md",
+      "name": "全脂奶粉"
+    },
+    {
+      "recipeId": "htc_ad94a4a534f9",
+      "sourcePath": "dishes/dessert/雪花酥/雪花酥.md",
+      "name": "混合坚果"
+    },
+    {
+      "recipeId": "htc_ad94a4a534f9",
+      "sourcePath": "dishes/dessert/雪花酥/雪花酥.md",
+      "name": "雪花酥"
+    },
+    {
+      "recipeId": "htc_ae4e525a8ff8",
+      "sourcePath": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+      "name": "手枪腿"
+    },
+    {
+      "recipeId": "htc_ae4e525a8ff8",
+      "sourcePath": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+      "name": "植物油"
+    },
+    {
+      "recipeId": "htc_ae4e525a8ff8",
+      "sourcePath": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+      "name": "油泼辣子"
+    },
+    {
+      "recipeId": "htc_ae4e525a8ff8",
+      "sourcePath": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+      "name": "熟花生"
+    },
+    {
+      "recipeId": "htc_ae4e525a8ff8",
+      "sourcePath": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+      "name": "生花生"
+    },
+    {
+      "recipeId": "htc_ae4e525a8ff8",
+      "sourcePath": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+      "name": "芝麻油"
+    },
+    {
+      "recipeId": "htc_afc59a270520",
+      "sourcePath": "dishes/drink/金菲士/金菲士.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_afc59a270520",
+      "sourcePath": "dishes/drink/金菲士/金菲士.md",
+      "name": "新鲜绿叶"
+    },
+    {
+      "recipeId": "htc_afc59a270520",
+      "sourcePath": "dishes/drink/金菲士/金菲士.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_afc59a270520",
+      "sourcePath": "dishes/drink/金菲士/金菲士.md",
+      "name": "苏打气泡水"
+    },
+    {
+      "recipeId": "htc_afc59a270520",
+      "sourcePath": "dishes/drink/金菲士/金菲士.md",
+      "name": "金酒"
+    },
+    {
+      "recipeId": "htc_b05d0f61fd1a",
+      "sourcePath": "dishes/breakfast/意式香肠北非蛋.md",
+      "name": "帕马森干酪"
+    },
+    {
+      "recipeId": "htc_b05d0f61fd1a",
+      "sourcePath": "dishes/breakfast/意式香肠北非蛋.md",
+      "name": "新鲜欧芹"
+    },
+    {
+      "recipeId": "htc_b05d0f61fd1a",
+      "sourcePath": "dishes/breakfast/意式香肠北非蛋.md",
+      "name": "橄榄油"
+    },
+    {
+      "recipeId": "htc_b199a147959e",
+      "sourcePath": "dishes/drink/酒酿醪糟/酒酿醪糟.md",
+      "name": "安琪甜酒曲"
+    },
+    {
+      "recipeId": "htc_b199a147959e",
+      "sourcePath": "dishes/drink/酒酿醪糟/酒酿醪糟.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_b1b7c42216bb",
+      "sourcePath": "dishes/soup/皮蛋瘦肉粥.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_b22125d0b0ad",
+      "sourcePath": "dishes/meat_dish/湘祁米夫鸭/湘祁米夫鸭.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_b2689cb180ba",
+      "sourcePath": "dishes/staple/烙饼/烙饼.md",
+      "name": "冷水"
+    },
+    {
+      "recipeId": "htc_b2689cb180ba",
+      "sourcePath": "dishes/staple/烙饼/烙饼.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_b2689cb180ba",
+      "sourcePath": "dishes/staple/烙饼/烙饼.md",
+      "name": "热水"
+    },
+    {
+      "recipeId": "htc_b348ee61557b",
+      "sourcePath": "dishes/vegetable_dish/雷椒皮蛋.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_b38c514eb78c",
+      "sourcePath": "dishes/meat_dish/腐乳肉.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_b38c514eb78c",
+      "sourcePath": "dishes/meat_dish/腐乳肉.md",
+      "name": "红腐乳"
+    },
+    {
+      "recipeId": "htc_b38c514eb78c",
+      "sourcePath": "dishes/meat_dish/腐乳肉.md",
+      "name": "腐乳汁"
+    },
+    {
+      "recipeId": "htc_b3d1b27cace9",
+      "sourcePath": "dishes/staple/可乐炒饭.md",
+      "name": "可乐"
+    },
+    {
+      "recipeId": "htc_b3d1b27cace9",
+      "sourcePath": "dishes/staple/可乐炒饭.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_b3f819f211fe",
+      "sourcePath": "dishes/staple/西红柿鸡蛋挂面/西红柿鸡蛋挂面.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_ba923edac8c3",
+      "sourcePath": "dishes/vegetable_dish/炒茄子.md",
+      "name": "花生油"
+    },
+    {
+      "recipeId": "htc_bac18aa0217b",
+      "sourcePath": "dishes/breakfast/完美水煮蛋.md",
+      "name": "沸水"
+    },
+    {
+      "recipeId": "htc_bac18aa0217b",
+      "sourcePath": "dishes/breakfast/完美水煮蛋.md",
+      "name": "温水"
+    },
+    {
+      "recipeId": "htc_bb0c28569d95",
+      "sourcePath": "dishes/aquatic/干煎阿根廷红虾/干煎阿根廷红虾.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_bb0c28569d95",
+      "sourcePath": "dishes/aquatic/干煎阿根廷红虾/干煎阿根廷红虾.md",
+      "name": "白葡萄酒"
+    },
+    {
+      "recipeId": "htc_bb5f132ee276",
+      "sourcePath": "dishes/staple/醪糟小汤圆.md",
+      "name": "小汤圆"
+    },
+    {
+      "recipeId": "htc_bb5f132ee276",
+      "sourcePath": "dishes/staple/醪糟小汤圆.md",
+      "name": "枸杞"
+    },
+    {
+      "recipeId": "htc_bb5f132ee276",
+      "sourcePath": "dishes/staple/醪糟小汤圆.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_bb5f132ee276",
+      "sourcePath": "dishes/staple/醪糟小汤圆.md",
+      "name": "醪糟"
+    },
+    {
+      "recipeId": "htc_bbc05a0469c0",
+      "sourcePath": "dishes/vegetable_dish/鸡蛋羹/微波炉鸡蛋羹.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_bbc05a0469c0",
+      "sourcePath": "dishes/vegetable_dish/鸡蛋羹/微波炉鸡蛋羹.md",
+      "name": "芝麻油"
+    },
+    {
+      "recipeId": "htc_bc7abfd1ebcb",
+      "sourcePath": "dishes/meat_dish/冬瓜桑拿鸡.md",
+      "name": "虫草花"
+    },
+    {
+      "recipeId": "htc_bf2546ff99cf",
+      "sourcePath": "dishes/breakfast/微波炉荷包蛋.md",
+      "name": "芝麻油"
+    },
+    {
+      "recipeId": "htc_bf2546ff99cf",
+      "sourcePath": "dishes/breakfast/微波炉荷包蛋.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_bff75c373881",
+      "sourcePath": "dishes/breakfast/茶叶蛋.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_bff75c373881",
+      "sourcePath": "dishes/breakfast/茶叶蛋.md",
+      "name": "红茶"
+    },
+    {
+      "recipeId": "htc_bff75c373881",
+      "sourcePath": "dishes/breakfast/茶叶蛋.md",
+      "name": "茴香"
+    },
+    {
+      "recipeId": "htc_c05bc61addeb",
+      "sourcePath": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+      "name": "丁香"
+    },
+    {
+      "recipeId": "htc_c05bc61addeb",
+      "sourcePath": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+      "name": "南腐乳"
+    },
+    {
+      "recipeId": "htc_c05bc61addeb",
+      "sourcePath": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+      "name": "叉烧酱"
+    },
+    {
+      "recipeId": "htc_c05bc61addeb",
+      "sourcePath": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+      "name": "柱候酱"
+    },
+    {
+      "recipeId": "htc_c05bc61addeb",
+      "sourcePath": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+      "name": "甘草"
+    },
+    {
+      "recipeId": "htc_c05bc61addeb",
+      "sourcePath": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+      "name": "白酒"
+    },
+    {
+      "recipeId": "htc_c05bc61addeb",
+      "sourcePath": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+      "name": "花雕酒"
+    },
+    {
+      "recipeId": "htc_c0a15c42f41e",
+      "sourcePath": "dishes/breakfast/蒸花卷.md",
+      "name": "冷冻花卷"
+    },
+    {
+      "recipeId": "htc_c0a15c42f41e",
+      "sourcePath": "dishes/breakfast/蒸花卷.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_c0c6a0d4d536",
+      "sourcePath": "dishes/staple/鹰嘴豆炸饼.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_c0c6a0d4d536",
+      "sourcePath": "dishes/staple/鹰嘴豆炸饼.md",
+      "name": "小苏打"
+    },
+    {
+      "recipeId": "htc_c0c6a0d4d536",
+      "sourcePath": "dishes/staple/鹰嘴豆炸饼.md",
+      "name": "干鹰嘴豆"
+    },
+    {
+      "recipeId": "htc_c0c6a0d4d536",
+      "sourcePath": "dishes/staple/鹰嘴豆炸饼.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_c0c6a0d4d536",
+      "sourcePath": "dishes/staple/鹰嘴豆炸饼.md",
+      "name": "温水"
+    },
+    {
+      "recipeId": "htc_c0c6a0d4d536",
+      "sourcePath": "dishes/staple/鹰嘴豆炸饼.md",
+      "name": "石榴粉"
+    },
+    {
+      "recipeId": "htc_c0c6a0d4d536",
+      "sourcePath": "dishes/staple/鹰嘴豆炸饼.md",
+      "name": "红茶包"
+    },
+    {
+      "recipeId": "htc_c0c6a0d4d536",
+      "sourcePath": "dishes/staple/鹰嘴豆炸饼.md",
+      "name": "酸奶"
+    },
+    {
+      "recipeId": "htc_c21cc2749a23",
+      "sourcePath": "dishes/soup/陈皮排骨汤/陈皮排骨汤.md",
+      "name": "玉竹"
+    },
+    {
+      "recipeId": "htc_c21cc2749a23",
+      "sourcePath": "dishes/soup/陈皮排骨汤/陈皮排骨汤.md",
+      "name": "石斛"
+    },
+    {
+      "recipeId": "htc_c21cc2749a23",
+      "sourcePath": "dishes/soup/陈皮排骨汤/陈皮排骨汤.md",
+      "name": "西洋参"
+    },
+    {
+      "recipeId": "htc_c21cc2749a23",
+      "sourcePath": "dishes/soup/陈皮排骨汤/陈皮排骨汤.md",
+      "name": "陈皮"
+    },
+    {
+      "recipeId": "htc_c21cc2749a23",
+      "sourcePath": "dishes/soup/陈皮排骨汤/陈皮排骨汤.md",
+      "name": "麦冬"
+    },
+    {
+      "recipeId": "htc_c26c94269f51",
+      "sourcePath": "dishes/meat_dish/杀猪菜.md",
+      "name": "血肠"
+    },
+    {
+      "recipeId": "htc_c26c94269f51",
+      "sourcePath": "dishes/meat_dish/杀猪菜.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_c26c94269f51",
+      "sourcePath": "dishes/meat_dish/杀猪菜.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_c2b67069fc77",
+      "sourcePath": "dishes/drink/海边落日/海边落日.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_c2b67069fc77",
+      "sourcePath": "dishes/drink/海边落日/海边落日.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_c2b67069fc77",
+      "sourcePath": "dishes/drink/海边落日/海边落日.md",
+      "name": "柠檬汁"
+    },
+    {
+      "recipeId": "htc_c2b67069fc77",
+      "sourcePath": "dishes/drink/海边落日/海边落日.md",
+      "name": "橙汁"
+    },
+    {
+      "recipeId": "htc_c2b67069fc77",
+      "sourcePath": "dishes/drink/海边落日/海边落日.md",
+      "name": "白朗姆"
+    },
+    {
+      "recipeId": "htc_c2b67069fc77",
+      "sourcePath": "dishes/drink/海边落日/海边落日.md",
+      "name": "苏打水"
+    },
+    {
+      "recipeId": "htc_c2b67069fc77",
+      "sourcePath": "dishes/drink/海边落日/海边落日.md",
+      "name": "蓝橙力娇酒"
+    },
+    {
+      "recipeId": "htc_c4a4fd452d41",
+      "sourcePath": "dishes/drink/酸梅汤（半成品加工）.md",
+      "name": "酸梅晶固体饮料"
+    },
+    {
+      "recipeId": "htc_c4a4fd452d41",
+      "sourcePath": "dishes/drink/酸梅汤（半成品加工）.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_c5c83d370e37",
+      "sourcePath": "dishes/aquatic/糖醋鲤鱼/糖醋鲤鱼.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_c78be33276e3",
+      "sourcePath": "dishes/meat_dish/红烧肉/南派红烧肉.md",
+      "name": "凉水"
+    },
+    {
+      "recipeId": "htc_c78be33276e3",
+      "sourcePath": "dishes/meat_dish/红烧肉/南派红烧肉.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_c78be33276e3",
+      "sourcePath": "dishes/meat_dish/红烧肉/南派红烧肉.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_c78be33276e3",
+      "sourcePath": "dishes/meat_dish/红烧肉/南派红烧肉.md",
+      "name": "色拉油"
+    },
+    {
+      "recipeId": "htc_c7b3844fd15b",
+      "sourcePath": "dishes/meat_dish/茭白炒肉/茭白炒肉.md",
+      "name": "茭白"
+    },
+    {
+      "recipeId": "htc_c8e518df7456",
+      "sourcePath": "dishes/staple/炒馍.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_c8e518df7456",
+      "sourcePath": "dishes/staple/炒馍.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_c8e518df7456",
+      "sourcePath": "dishes/staple/炒馍.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_c97359f90bf4",
+      "sourcePath": "dishes/meat_dish/姜炒鸡/姜炒鸡.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_c97359f90bf4",
+      "sourcePath": "dishes/meat_dish/姜炒鸡/姜炒鸡.md",
+      "name": "美人辣"
+    },
+    {
+      "recipeId": "htc_c9ba0dfa0e64",
+      "sourcePath": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+      "name": "丁香"
+    },
+    {
+      "recipeId": "htc_c9ba0dfa0e64",
+      "sourcePath": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_c9ba0dfa0e64",
+      "sourcePath": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+      "name": "大料"
+    },
+    {
+      "recipeId": "htc_c9ba0dfa0e64",
+      "sourcePath": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+      "name": "小茴香"
+    },
+    {
+      "recipeId": "htc_c9ba0dfa0e64",
+      "sourcePath": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_c9ba0dfa0e64",
+      "sourcePath": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_c9ba0dfa0e64",
+      "sourcePath": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+      "name": "白芷"
+    },
+    {
+      "recipeId": "htc_c9e7aaacc7b5",
+      "sourcePath": "dishes/meat_dish/冷吃兔.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_c9e7aaacc7b5",
+      "sourcePath": "dishes/meat_dish/冷吃兔.md",
+      "name": "小茴香"
+    },
+    {
+      "recipeId": "htc_c9e7aaacc7b5",
+      "sourcePath": "dishes/meat_dish/冷吃兔.md",
+      "name": "山奈"
+    },
+    {
+      "recipeId": "htc_c9e7aaacc7b5",
+      "sourcePath": "dishes/meat_dish/冷吃兔.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_c9e7aaacc7b5",
+      "sourcePath": "dishes/meat_dish/冷吃兔.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_c9e7aaacc7b5",
+      "sourcePath": "dishes/meat_dish/冷吃兔.md",
+      "name": "白芝麻"
+    },
+    {
+      "recipeId": "htc_c9e7aaacc7b5",
+      "sourcePath": "dishes/meat_dish/冷吃兔.md",
+      "name": "白蔻"
+    },
+    {
+      "recipeId": "htc_caa708180a24",
+      "sourcePath": "dishes/staple/咸肉菜饭.md",
+      "name": "冬笋"
+    },
+    {
+      "recipeId": "htc_caa708180a24",
+      "sourcePath": "dishes/staple/咸肉菜饭.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_cacb35d45b09",
+      "sourcePath": "dishes/vegetable_dish/小炒藕丁/小炒藕丁.md",
+      "name": "耗油"
+    },
+    {
+      "recipeId": "htc_cacb77d25396",
+      "sourcePath": "dishes/meat_dish/青椒酿/青椒酿.md",
+      "name": "勾芡收汁"
+    },
+    {
+      "recipeId": "htc_cb7a62a39c9e",
+      "sourcePath": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_cb7a62a39c9e",
+      "sourcePath": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_cc3d82d45cf4",
+      "sourcePath": "dishes/meat_dish/荷兰豆炒腊肠/荷兰豆炒腊肠.md",
+      "name": "荷兰豆"
+    },
+    {
+      "recipeId": "htc_cc549330adc2",
+      "sourcePath": "dishes/drink/牛油果拉西.md",
+      "name": "原味酸奶"
+    },
+    {
+      "recipeId": "htc_cc549330adc2",
+      "sourcePath": "dishes/drink/牛油果拉西.md",
+      "name": "坚果碎"
+    },
+    {
+      "recipeId": "htc_cc549330adc2",
+      "sourcePath": "dishes/drink/牛油果拉西.md",
+      "name": "小豆蔻粉"
+    },
+    {
+      "recipeId": "htc_cc549330adc2",
+      "sourcePath": "dishes/drink/牛油果拉西.md",
+      "name": "薄荷叶"
+    },
+    {
+      "recipeId": "htc_cc549330adc2",
+      "sourcePath": "dishes/drink/牛油果拉西.md",
+      "name": "蜂蜜"
+    },
+    {
+      "recipeId": "htc_cf6d16056b4c",
+      "sourcePath": "dishes/aquatic/小龙虾/小龙虾.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_cf6d16056b4c",
+      "sourcePath": "dishes/aquatic/小龙虾/小龙虾.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_cf6d16056b4c",
+      "sourcePath": "dishes/aquatic/小龙虾/小龙虾.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_cf6d16056b4c",
+      "sourcePath": "dishes/aquatic/小龙虾/小龙虾.md",
+      "name": "郫县豆瓣"
+    },
+    {
+      "recipeId": "htc_cf6d16056b4c",
+      "sourcePath": "dishes/aquatic/小龙虾/小龙虾.md",
+      "name": "黄豆酱"
+    },
+    {
+      "recipeId": "htc_cfd9bb656e84",
+      "sourcePath": "dishes/meat_dish/回锅肉/回锅肉.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_cfd9bb656e84",
+      "sourcePath": "dishes/meat_dish/回锅肉/回锅肉.md",
+      "name": "女人"
+    },
+    {
+      "recipeId": "htc_cfd9bb656e84",
+      "sourcePath": "dishes/meat_dish/回锅肉/回锅肉.md",
+      "name": "男人"
+    },
+    {
+      "recipeId": "htc_d01e40be670f",
+      "sourcePath": "dishes/soup/昂刺鱼豆腐汤/昂刺鱼豆腐汤.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_d044fdc9f54e",
+      "sourcePath": "dishes/breakfast/溏心蛋.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_d09cf20ddf2b",
+      "sourcePath": "dishes/breakfast/桂圆红枣粥.md",
+      "name": "桂圆"
+    },
+    {
+      "recipeId": "htc_d09cf20ddf2b",
+      "sourcePath": "dishes/breakfast/桂圆红枣粥.md",
+      "name": "红枣"
+    },
+    {
+      "recipeId": "htc_d1901dda590e",
+      "sourcePath": "dishes/soup/菌菇炖乳鸽/菌菇炖乳鸽.md",
+      "name": "乳鸽"
+    },
+    {
+      "recipeId": "htc_d22f7700566c",
+      "sourcePath": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_d22f7700566c",
+      "sourcePath": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_d22f7700566c",
+      "sourcePath": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+      "name": "橙子"
+    },
+    {
+      "recipeId": "htc_d22f7700566c",
+      "sourcePath": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+      "name": "百香果"
+    },
+    {
+      "recipeId": "htc_d22f7700566c",
+      "sourcePath": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+      "name": "苏打气泡水"
+    },
+    {
+      "recipeId": "htc_d22f7700566c",
+      "sourcePath": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+      "name": "茉莉绿茶茶叶"
+    },
+    {
+      "recipeId": "htc_d22f7700566c",
+      "sourcePath": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+      "name": "薄荷叶"
+    },
+    {
+      "recipeId": "htc_d22f7700566c",
+      "sourcePath": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+      "name": "蜂蜜"
+    },
+    {
+      "recipeId": "htc_d25bc2df7b02",
+      "sourcePath": "dishes/staple/酸辣蕨根粉.md",
+      "name": "油泼辣子"
+    },
+    {
+      "recipeId": "htc_d25bc2df7b02",
+      "sourcePath": "dishes/staple/酸辣蕨根粉.md",
+      "name": "蕨根粉"
+    },
+    {
+      "recipeId": "htc_d3964bddc5b8",
+      "sourcePath": "dishes/meat_dish/红烧肉/简易红烧肉.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_d3964bddc5b8",
+      "sourcePath": "dishes/meat_dish/红烧肉/简易红烧肉.md",
+      "name": "豆皮"
+    },
+    {
+      "recipeId": "htc_d5ec8ae8af6f",
+      "sourcePath": "dishes/dessert/反沙芋头/反沙芋头.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_d5ec8ae8af6f",
+      "sourcePath": "dishes/dessert/反沙芋头/反沙芋头.md",
+      "name": "荔浦芋头"
+    },
+    {
+      "recipeId": "htc_d63399a7c208",
+      "sourcePath": "dishes/meat_dish/新疆大盘鸡/新疆大盘鸡.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_d63399a7c208",
+      "sourcePath": "dishes/meat_dish/新疆大盘鸡/新疆大盘鸡.md",
+      "name": "香果"
+    },
+    {
+      "recipeId": "htc_d6baf5871e54",
+      "sourcePath": "dishes/aquatic/肉蟹煲.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_d6baf5871e54",
+      "sourcePath": "dishes/aquatic/肉蟹煲.md",
+      "name": "海鲜酱"
+    },
+    {
+      "recipeId": "htc_d6baf5871e54",
+      "sourcePath": "dishes/aquatic/肉蟹煲.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_d6baf5871e54",
+      "sourcePath": "dishes/aquatic/肉蟹煲.md",
+      "name": "黄豆酱"
+    },
+    {
+      "recipeId": "htc_d6f6e0d48103",
+      "sourcePath": "dishes/drink/砂糖椰子冰沙/砂糖椰子冰沙.md",
+      "name": "坚果碎"
+    },
+    {
+      "recipeId": "htc_d7854057ea59",
+      "sourcePath": "dishes/condiment/简易版炒糖色.md",
+      "name": "不加水融化会很慢"
+    },
+    {
+      "recipeId": "htc_d7854057ea59",
+      "sourcePath": "dishes/condiment/简易版炒糖色.md",
+      "name": "不够发甜"
+    },
+    {
+      "recipeId": "htc_d7854057ea59",
+      "sourcePath": "dishes/condiment/简易版炒糖色.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_d7854057ea59",
+      "sourcePath": "dishes/condiment/简易版炒糖色.md",
+      "name": "必须水油炒"
+    },
+    {
+      "recipeId": "htc_d7854057ea59",
+      "sourcePath": "dishes/condiment/简易版炒糖色.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_d7854057ea59",
+      "sourcePath": "dishes/condiment/简易版炒糖色.md",
+      "name": "火候过了发苦"
+    },
+    {
+      "recipeId": "htc_d7854057ea59",
+      "sourcePath": "dishes/condiment/简易版炒糖色.md",
+      "name": "红亮"
+    },
+    {
+      "recipeId": "htc_d7b25c670207",
+      "sourcePath": "dishes/aquatic/蛏抱蛋/蛏抱蛋.md",
+      "name": "蛏子"
+    },
+    {
+      "recipeId": "htc_da746a0d0952",
+      "sourcePath": "dishes/vegetable_dish/蒜蓉炒芹菜/蒜蓉炒芹菜.md",
+      "name": "香芹"
+    },
+    {
+      "recipeId": "htc_daafb1fb2431",
+      "sourcePath": "dishes/meat_dish/带把肘子.md",
+      "name": "小斧头"
+    },
+    {
+      "recipeId": "htc_daafb1fb2431",
+      "sourcePath": "dishes/meat_dish/带把肘子.md",
+      "name": "带脚"
+    },
+    {
+      "recipeId": "htc_daafb1fb2431",
+      "sourcePath": "dishes/meat_dish/带把肘子.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_dab5b1264c69",
+      "sourcePath": "dishes/staple/印度焖饭.md",
+      "name": "丁香"
+    },
+    {
+      "recipeId": "htc_dab5b1264c69",
+      "sourcePath": "dishes/staple/印度焖饭.md",
+      "name": "小豆蔻"
+    },
+    {
+      "recipeId": "htc_dab5b1264c69",
+      "sourcePath": "dishes/staple/印度焖饭.md",
+      "name": "月桂叶"
+    },
+    {
+      "recipeId": "htc_dab5b1264c69",
+      "sourcePath": "dishes/staple/印度焖饭.md",
+      "name": "柠檬汁"
+    },
+    {
+      "recipeId": "htc_dab5b1264c69",
+      "sourcePath": "dishes/staple/印度焖饭.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_dab5b1264c69",
+      "sourcePath": "dishes/staple/印度焖饭.md",
+      "name": "薄荷叶"
+    },
+    {
+      "recipeId": "htc_dab5b1264c69",
+      "sourcePath": "dishes/staple/印度焖饭.md",
+      "name": "藏红花"
+    },
+    {
+      "recipeId": "htc_dab5b1264c69",
+      "sourcePath": "dishes/staple/印度焖饭.md",
+      "name": "酥油"
+    },
+    {
+      "recipeId": "htc_dab5b1264c69",
+      "sourcePath": "dishes/staple/印度焖饭.md",
+      "name": "酸奶"
+    },
+    {
+      "recipeId": "htc_dc748c3b391e",
+      "sourcePath": "dishes/dessert/红柚蛋糕/红柚蛋糕.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_dc748c3b391e",
+      "sourcePath": "dishes/dessert/红柚蛋糕/红柚蛋糕.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_dd0a8c823556",
+      "sourcePath": "dishes/vegetable_dish/芹菜拌茶树菇/芹菜拌茶树菇.md",
+      "name": "味极鲜"
+    },
+    {
+      "recipeId": "htc_dd0a8c823556",
+      "sourcePath": "dishes/vegetable_dish/芹菜拌茶树菇/芹菜拌茶树菇.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_dd34e096b0e9",
+      "sourcePath": "dishes/vegetable_dish/椒盐玉米/椒盐玉米.md",
+      "name": "塑料簸箕"
+    },
+    {
+      "recipeId": "htc_dd34e096b0e9",
+      "sourcePath": "dishes/vegetable_dish/椒盐玉米/椒盐玉米.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_dd34e096b0e9",
+      "sourcePath": "dishes/vegetable_dish/椒盐玉米/椒盐玉米.md",
+      "name": "芝麻粒"
+    },
+    {
+      "recipeId": "htc_de0f835a748e",
+      "sourcePath": "dishes/dessert/奥利奥冰淇淋/奥利奥冰淇淋.md",
+      "name": "奥利奥"
+    },
+    {
+      "recipeId": "htc_de9e67916662",
+      "sourcePath": "dishes/meat_dish/肉饼炖蛋.md",
+      "name": "芝麻香油"
+    },
+    {
+      "recipeId": "htc_dfb76f49fad4",
+      "sourcePath": "dishes/meat_dish/虎皮肘子.md",
+      "name": "大料"
+    },
+    {
+      "recipeId": "htc_dfb76f49fad4",
+      "sourcePath": "dishes/meat_dish/虎皮肘子.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_dfb76f49fad4",
+      "sourcePath": "dishes/meat_dish/虎皮肘子.md",
+      "name": "豆蔻"
+    },
+    {
+      "recipeId": "htc_dfb76f49fad4",
+      "sourcePath": "dishes/meat_dish/虎皮肘子.md",
+      "name": "食用植物油"
+    },
+    {
+      "recipeId": "htc_e0234eb12d79",
+      "sourcePath": "dishes/soup/山药南瓜炖鸡汤.md",
+      "name": "山药"
+    },
+    {
+      "recipeId": "htc_e0234eb12d79",
+      "sourcePath": "dishes/soup/山药南瓜炖鸡汤.md",
+      "name": "板栗"
+    },
+    {
+      "recipeId": "htc_e0234eb12d79",
+      "sourcePath": "dishes/soup/山药南瓜炖鸡汤.md",
+      "name": "红枣"
+    },
+    {
+      "recipeId": "htc_e0632d3eff98",
+      "sourcePath": "dishes/drink/奇异果菠菜特调/奇异果菠菜特调.md",
+      "name": "奇异果"
+    },
+    {
+      "recipeId": "htc_e0632d3eff98",
+      "sourcePath": "dishes/drink/奇异果菠菜特调/奇异果菠菜特调.md",
+      "name": "苹果"
+    },
+    {
+      "recipeId": "htc_e0632d3eff98",
+      "sourcePath": "dishes/drink/奇异果菠菜特调/奇异果菠菜特调.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_e2b86380db46",
+      "sourcePath": "dishes/meat_dish/瘦肉土豆片/瘦肉土豆片.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_e392ebae03c4",
+      "sourcePath": "dishes/meat_dish/酱排骨/酱排骨.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_e533797f938a",
+      "sourcePath": "dishes/condiment/油泼辣子/油泼辣子.md",
+      "name": "五香粉"
+    },
+    {
+      "recipeId": "htc_e533797f938a",
+      "sourcePath": "dishes/condiment/油泼辣子/油泼辣子.md",
+      "name": "熟白芝麻"
+    },
+    {
+      "recipeId": "htc_e533797f938a",
+      "sourcePath": "dishes/condiment/油泼辣子/油泼辣子.md",
+      "name": "白芷"
+    },
+    {
+      "recipeId": "htc_e533797f938a",
+      "sourcePath": "dishes/condiment/油泼辣子/油泼辣子.md",
+      "name": "花生油"
+    },
+    {
+      "recipeId": "htc_e533797f938a",
+      "sourcePath": "dishes/condiment/油泼辣子/油泼辣子.md",
+      "name": "草寇"
+    },
+    {
+      "recipeId": "htc_e61b8e8ed306",
+      "sourcePath": "dishes/drink/B52轰炸机.md",
+      "name": "爱尔兰百利甜酒"
+    },
+    {
+      "recipeId": "htc_e61b8e8ed306",
+      "sourcePath": "dishes/drink/B52轰炸机.md",
+      "name": "甘露咖啡酒"
+    },
+    {
+      "recipeId": "htc_e61b8e8ed306",
+      "sourcePath": "dishes/drink/B52轰炸机.md",
+      "name": "蓝天原味伏特加"
+    },
+    {
+      "recipeId": "htc_e62d17cc2f0e",
+      "sourcePath": "dishes/staple/披萨饼皮/披萨饼皮.md",
+      "name": "橄榄油"
+    },
+    {
+      "recipeId": "htc_e62d17cc2f0e",
+      "sourcePath": "dishes/staple/披萨饼皮/披萨饼皮.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_e62d17cc2f0e",
+      "sourcePath": "dishes/staple/披萨饼皮/披萨饼皮.md",
+      "name": "酵母粉"
+    },
+    {
+      "recipeId": "htc_e693f0890d2b",
+      "sourcePath": "dishes/staple/煮泡面加蛋.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_e71e3bcb3593",
+      "sourcePath": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_e71e3bcb3593",
+      "sourcePath": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_e7685a3986d4",
+      "sourcePath": "dishes/semi-finished/凉皮.md",
+      "name": "凉皮"
+    },
+    {
+      "recipeId": "htc_e7685a3986d4",
+      "sourcePath": "dishes/semi-finished/凉皮.md",
+      "name": "绿豆芽"
+    },
+    {
+      "recipeId": "htc_e7685a3986d4",
+      "sourcePath": "dishes/semi-finished/凉皮.md",
+      "name": "芝麻酱"
+    },
+    {
+      "recipeId": "htc_e7685a3986d4",
+      "sourcePath": "dishes/semi-finished/凉皮.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_e7de6812aff0",
+      "sourcePath": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+      "name": "去心莲子"
+    },
+    {
+      "recipeId": "htc_e7de6812aff0",
+      "sourcePath": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+      "name": "枸杞"
+    },
+    {
+      "recipeId": "htc_e7de6812aff0",
+      "sourcePath": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+      "name": "红枣"
+    },
+    {
+      "recipeId": "htc_e7de6812aff0",
+      "sourcePath": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+      "name": "银耳"
+    },
+    {
+      "recipeId": "htc_ea64b6f2a02d",
+      "sourcePath": "dishes/staple/凉粉/凉粉.md",
+      "name": "花生碎"
+    },
+    {
+      "recipeId": "htc_ea842ebedc71",
+      "sourcePath": "dishes/meat_dish/青椒土豆炒肉/青椒土豆炒肉.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_ead5709d1d9f",
+      "sourcePath": "dishes/soup/排骨山药玉米汤/排骨山药玉米汤.md",
+      "name": "山药"
+    },
+    {
+      "recipeId": "htc_ead5709d1d9f",
+      "sourcePath": "dishes/soup/排骨山药玉米汤/排骨山药玉米汤.md",
+      "name": "饮用水"
+    },
+    {
+      "recipeId": "htc_eb42ee06a106",
+      "sourcePath": "dishes/meat_dish/葱烧鸡腿.md",
+      "name": "花雕酒"
+    },
+    {
+      "recipeId": "htc_ec03c07061f2",
+      "sourcePath": "dishes/meat_dish/空气炸锅脆皮现腌炸鸡/空气炸锅脆皮现腌炸鸡.md",
+      "name": "paprika"
+    },
+    {
+      "recipeId": "htc_ec03c07061f2",
+      "sourcePath": "dishes/meat_dish/空气炸锅脆皮现腌炸鸡/空气炸锅脆皮现腌炸鸡.md",
+      "name": "泡打粉"
+    },
+    {
+      "recipeId": "htc_ec03c07061f2",
+      "sourcePath": "dishes/meat_dish/空气炸锅脆皮现腌炸鸡/空气炸锅脆皮现腌炸鸡.md",
+      "name": "酸奶"
+    },
+    {
+      "recipeId": "htc_ec32bccfc22e",
+      "sourcePath": "dishes/aquatic/葱烧海参/葱烧海参.md",
+      "name": "海参"
+    },
+    {
+      "recipeId": "htc_ec6f2b658ba3",
+      "sourcePath": "dishes/vegetable_dish/榄菜肉末四季豆/榄菜肉末四季豆.md",
+      "name": "四季豆"
+    },
+    {
+      "recipeId": "htc_ed2dd86acf87",
+      "sourcePath": "dishes/meat_dish/黑椒牛柳/黑椒牛柳.md",
+      "name": "花生油"
+    },
+    {
+      "recipeId": "htc_edab200e405c",
+      "sourcePath": "dishes/meat_dish/醉排骨/醉排骨.md",
+      "name": "地瓜粉"
+    },
+    {
+      "recipeId": "htc_edab200e405c",
+      "sourcePath": "dishes/meat_dish/醉排骨/醉排骨.md",
+      "name": "芝麻"
+    },
+    {
+      "recipeId": "htc_edd4e82dbc3a",
+      "sourcePath": "dishes/vegetable_dish/家常日本豆腐.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_edd4e82dbc3a",
+      "sourcePath": "dishes/vegetable_dish/家常日本豆腐.md",
+      "name": "生粉"
+    },
+    {
+      "recipeId": "htc_ef595bb28bce",
+      "sourcePath": "dishes/staple/蛋包饭.md",
+      "name": "青豆"
+    },
+    {
+      "recipeId": "htc_ef677c59acfd",
+      "sourcePath": "dishes/staple/炒年糕.md",
+      "name": "白粿"
+    },
+    {
+      "recipeId": "htc_f04849c907df",
+      "sourcePath": "dishes/breakfast/吐司果酱.md",
+      "name": "吐司"
+    },
+    {
+      "recipeId": "htc_f04849c907df",
+      "sourcePath": "dishes/breakfast/吐司果酱.md",
+      "name": "果酱"
+    },
+    {
+      "recipeId": "htc_f0672dc429f3",
+      "sourcePath": "dishes/staple/米饭/电饭煲蒸米饭.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_f12b7a4f86e0",
+      "sourcePath": "dishes/meat_dish/黄瓜炒肉.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_f231828ba2da",
+      "sourcePath": "dishes/dessert/龟苓膏/龟苓膏.md",
+      "name": "冷水"
+    },
+    {
+      "recipeId": "htc_f231828ba2da",
+      "sourcePath": "dishes/dessert/龟苓膏/龟苓膏.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_f231828ba2da",
+      "sourcePath": "dishes/dessert/龟苓膏/龟苓膏.md",
+      "name": "龟苓膏粉"
+    },
+    {
+      "recipeId": "htc_f2a21e0892e3",
+      "sourcePath": "dishes/aquatic/混合烤鱼/烤鱼.md",
+      "name": "千张"
+    },
+    {
+      "recipeId": "htc_f2a21e0892e3",
+      "sourcePath": "dishes/aquatic/混合烤鱼/烤鱼.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_f2a21e0892e3",
+      "sourcePath": "dishes/aquatic/混合烤鱼/烤鱼.md",
+      "name": "火锅底料"
+    },
+    {
+      "recipeId": "htc_f2a21e0892e3",
+      "sourcePath": "dishes/aquatic/混合烤鱼/烤鱼.md",
+      "name": "白芝麻"
+    },
+    {
+      "recipeId": "htc_f2a21e0892e3",
+      "sourcePath": "dishes/aquatic/混合烤鱼/烤鱼.md",
+      "name": "绿豆芽"
+    },
+    {
+      "recipeId": "htc_f4359551c36d",
+      "sourcePath": "dishes/vegetable_dish/炸洋葱花/炸洋葱花.md",
+      "name": "关键"
+    },
+    {
+      "recipeId": "htc_f4359551c36d",
+      "sourcePath": "dishes/vegetable_dish/炸洋葱花/炸洋葱花.md",
+      "name": "冰水"
+    },
+    {
+      "recipeId": "htc_f497c1524579",
+      "sourcePath": "dishes/staple/豆角焖面/豆角焖面.md",
+      "name": "十三香"
+    },
+    {
+      "recipeId": "htc_f497c1524579",
+      "sourcePath": "dishes/staple/豆角焖面/豆角焖面.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_f497c1524579",
+      "sourcePath": "dishes/staple/豆角焖面/豆角焖面.md",
+      "name": "热水"
+    },
+    {
+      "recipeId": "htc_f497c1524579",
+      "sourcePath": "dishes/staple/豆角焖面/豆角焖面.md",
+      "name": "耗油"
+    },
+    {
+      "recipeId": "htc_f7b9f399d506",
+      "sourcePath": "dishes/dessert/酸奶意式奶冻/酸奶意式奶冻.md",
+      "name": "原味酸奶"
+    },
+    {
+      "recipeId": "htc_f7b9f399d506",
+      "sourcePath": "dishes/dessert/酸奶意式奶冻/酸奶意式奶冻.md",
+      "name": "吉利丁片"
+    },
+    {
+      "recipeId": "htc_f7e094655afa",
+      "sourcePath": "dishes/drink/金汤力/金汤力.md",
+      "name": "冰块"
+    },
+    {
+      "recipeId": "htc_f7e094655afa",
+      "sourcePath": "dishes/drink/金汤力/金汤力.md",
+      "name": "新鲜绿叶"
+    },
+    {
+      "recipeId": "htc_f7e094655afa",
+      "sourcePath": "dishes/drink/金汤力/金汤力.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_f7e094655afa",
+      "sourcePath": "dishes/drink/金汤力/金汤力.md",
+      "name": "汤力水气泡水"
+    },
+    {
+      "recipeId": "htc_f7e094655afa",
+      "sourcePath": "dishes/drink/金汤力/金汤力.md",
+      "name": "金酒"
+    },
+    {
+      "recipeId": "htc_f8433d615952",
+      "sourcePath": "dishes/staple/蛋炒饭.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_f939f1dad3bc",
+      "sourcePath": "dishes/breakfast/水煮玉米.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_f971ab39d7c7",
+      "sourcePath": "dishes/meat_dish/商芝肉.md",
+      "name": "味精"
+    },
+    {
+      "recipeId": "htc_f971ab39d7c7",
+      "sourcePath": "dishes/meat_dish/商芝肉.md",
+      "name": "商芝"
+    },
+    {
+      "recipeId": "htc_f971ab39d7c7",
+      "sourcePath": "dishes/meat_dish/商芝肉.md",
+      "name": "芝麻油"
+    },
+    {
+      "recipeId": "htc_f971ab39d7c7",
+      "sourcePath": "dishes/meat_dish/商芝肉.md",
+      "name": "蜂蜜"
+    },
+    {
+      "recipeId": "htc_f980274b948a",
+      "sourcePath": "dishes/meat_dish/血浆鸭/血浆鸭.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_f980274b948a",
+      "sourcePath": "dishes/meat_dish/血浆鸭/血浆鸭.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_f980274b948a",
+      "sourcePath": "dishes/meat_dish/血浆鸭/血浆鸭.md",
+      "name": "高度白酒"
+    },
+    {
+      "recipeId": "htc_f9908f3e8f41",
+      "sourcePath": "dishes/breakfast/蒸水蛋.md",
+      "name": "热水"
+    },
+    {
+      "recipeId": "htc_f9f1af8fd6d5",
+      "sourcePath": "dishes/condiment/葱油.md",
+      "name": "开洋"
+    },
+    {
+      "recipeId": "htc_f9f1af8fd6d5",
+      "sourcePath": "dishes/condiment/葱油.md",
+      "name": "油"
+    },
+    {
+      "recipeId": "htc_fa257cf8fb7e",
+      "sourcePath": "dishes/drink/柠檬水/柠檬水.md",
+      "name": "冰"
+    },
+    {
+      "recipeId": "htc_fa257cf8fb7e",
+      "sourcePath": "dishes/drink/柠檬水/柠檬水.md",
+      "name": "冰几块"
+    },
+    {
+      "recipeId": "htc_fa257cf8fb7e",
+      "sourcePath": "dishes/drink/柠檬水/柠檬水.md",
+      "name": "果蜜"
+    },
+    {
+      "recipeId": "htc_fa257cf8fb7e",
+      "sourcePath": "dishes/drink/柠檬水/柠檬水.md",
+      "name": "柠檬"
+    },
+    {
+      "recipeId": "htc_fa52ab5cbb5e",
+      "sourcePath": "dishes/breakfast/手抓饼.md",
+      "name": "冷水"
+    },
+    {
+      "recipeId": "htc_fa52ab5cbb5e",
+      "sourcePath": "dishes/breakfast/手抓饼.md",
+      "name": "开水"
+    },
+    {
+      "recipeId": "htc_fa52ab5cbb5e",
+      "sourcePath": "dishes/breakfast/手抓饼.md",
+      "name": "芝士片"
+    },
+    {
+      "recipeId": "htc_fb1dfdfcdab4",
+      "sourcePath": "dishes/meat_dish/乡村啤酒鸭.md",
+      "name": "啤酒"
+    },
+    {
+      "recipeId": "htc_fb1dfdfcdab4",
+      "sourcePath": "dishes/meat_dish/乡村啤酒鸭.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_fb1dfdfcdab4",
+      "sourcePath": "dishes/meat_dish/乡村啤酒鸭.md",
+      "name": "草果"
+    },
+    {
+      "recipeId": "htc_fcc5030d2418",
+      "sourcePath": "dishes/dessert/提拉米苏/提拉米苏.md",
+      "name": "可可粉"
+    },
+    {
+      "recipeId": "htc_fcc5030d2418",
+      "sourcePath": "dishes/dessert/提拉米苏/提拉米苏.md",
+      "name": "放凉浓缩咖啡"
+    },
+    {
+      "recipeId": "htc_fcc5030d2418",
+      "sourcePath": "dishes/dessert/提拉米苏/提拉米苏.md",
+      "name": "朗姆酒"
+    },
+    {
+      "recipeId": "htc_fcc5030d2418",
+      "sourcePath": "dishes/dessert/提拉米苏/提拉米苏.md",
+      "name": "马斯卡彭芝士"
+    },
+    {
+      "recipeId": "htc_fd8077123aba",
+      "sourcePath": "dishes/semi-finished/速冻馄饨.md",
+      "name": "水乘以"
+    },
+    {
+      "recipeId": "htc_fd8077123aba",
+      "sourcePath": "dishes/semi-finished/速冻馄饨.md",
+      "name": "香油"
+    },
+    {
+      "recipeId": "htc_fdce774af16f",
+      "sourcePath": "dishes/staple/红芸豆拌饭.md",
+      "name": "孜然粉"
+    },
+    {
+      "recipeId": "htc_fdce774af16f",
+      "sourcePath": "dishes/staple/红芸豆拌饭.md",
+      "name": "干红芸豆"
+    },
+    {
+      "recipeId": "htc_fdce774af16f",
+      "sourcePath": "dishes/staple/红芸豆拌饭.md",
+      "name": "月桂叶"
+    },
+    {
+      "recipeId": "htc_fdce774af16f",
+      "sourcePath": "dishes/staple/红芸豆拌饭.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_fdce774af16f",
+      "sourcePath": "dishes/staple/红芸豆拌饭.md",
+      "name": "水"
+    },
+    {
+      "recipeId": "htc_fdce774af16f",
+      "sourcePath": "dishes/staple/红芸豆拌饭.md",
+      "name": "酥油"
+    },
+    {
+      "recipeId": "htc_fe9192f18b57",
+      "sourcePath": "dishes/meat_dish/水煮牛肉/水煮牛肉.md",
+      "name": "豆芽"
+    },
+    {
+      "recipeId": "htc_ff0cd071ca49",
+      "sourcePath": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+      "name": "南乳"
+    },
+    {
+      "recipeId": "htc_ff0cd071ca49",
+      "sourcePath": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+      "name": "柱侯酱"
+    },
+    {
+      "recipeId": "htc_ff0cd071ca49",
+      "sourcePath": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+      "name": "桂皮"
+    },
+    {
+      "recipeId": "htc_ff0cd071ca49",
+      "sourcePath": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+      "name": "清水"
+    },
+    {
+      "recipeId": "htc_ff0cd071ca49",
+      "sourcePath": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+      "name": "炸腐竹"
+    },
+    {
+      "recipeId": "htc_ff0cd071ca49",
+      "sourcePath": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+      "name": "腐乳"
+    },
+    {
+      "recipeId": "htc_ffbc1aeb2df0",
+      "sourcePath": "dishes/soup/黄瓜皮蛋汤.md",
+      "name": "水"
+    }
+  ],
+  "pendingFields": [],
+  "developmentTagsAreRuleDerived": true,
+  "developmentNormalizationRequiresReview": true,
+  "formalRecipesClean": false
+}

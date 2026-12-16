@@ -1,17 +1,111 @@
-<navigation-bar title="菜品详情" color="#292824" background="#F7F4ED"></navigation-bar>
-<scroll-view class="page-scroll" scroll-y type="list"><view wx:if="{{dish}}" class="page-pad detail-page">
-  <view class="hero card"><view class="hero-more" bindtap="openActions" hover-class="hero-more-hover" aria-role="button" aria-label="更多操作">⋯</view><view class="hero-emoji">{{dish.emoji}}</view><view class="dish-name">{{dish.name}}</view><view class="muted">{{dish.category}} · {{dish.price || '普通'}}</view><view class="tag-wrap"><text wx:for="{{dish.tags}}" wx:key="*this" class="pill">{{item}}</text></view></view>
-  <view class="stats card"><view><text class="stat-main score">★ {{dish.scoreText}}</text><text class="stat-label">个人评分</text></view><view class="line"></view><view><text class="stat-main">{{dish.eatCount}} 次</text><text class="stat-label">累计吃过</text></view><view class="line"></view><view><text class="stat-main date">{{dish.lastEatText}}</text><text class="stat-label">最近一次</text></view></view>
-  <view class="info card"><view class="section-title">菜品信息</view><view class="info-row"><text>适合餐次</text><text>{{dish.mealTypesText}}</text></view><view class="info-row"><text>用餐方式</text><text>{{dish.eatTypesText}}</text></view><view class="info-row remark"><text>我的备注</text><text>{{dish.remark || '还没有备注'}}</text></view><view class="info-row"><text>随机推荐</text><text class="{{dish.enableRandom ? 'on' : ''}}">{{dish.enableRandom ? '已开启' : '已关闭'}}</text></view></view>
-  <view class="history card"><view class="section-title">最近记录</view><view wx:if="{{records.length}}"><view wx:for="{{records}}" wx:key="id" class="history-row"><view class="history-main"><text>{{item.date}}</text><text class="meal">{{item.mealType}}</text><text wx:if="{{item.timeText}}" class="meal-time">{{item.timeText}}</text><view wx:if="{{item.placeName}}" class="history-place" data-name="{{item.placeName}}" data-lat="{{item.placeLat}}" data-lng="{{item.placeLng}}" aria-label="{{item.placeName}}{{item.placeLat ? '，点一下看地图导航' : '，没存定位'}}" catchtap="openPlace"><text class="history-place-name">📍 {{item.placeName}}</text><text wx:if="{{item.placeLat}}" class="history-place-go">导航 ›</text></view></view><text class="score">★ {{item.score}}</text></view></view><view wx:else class="muted no-history">还没有吃过记录</view></view>
-  <button class="primary-btn eat-btn" bindtap="eat">今天吃这个</button>
-</view></scroll-view>
-
-<view wx:if="{{sheetOpen}}" class="action-mask" aria-role="button" aria-label="关闭菜单" bindtap="closeSheet" catchtouchmove="noop"></view>
-<view wx:if="{{sheetOpen}}" class="action-sheet">
-  <view class="action-group">
-    <view class="action-item" hover-class="action-item-hover" hover-stay-time="80" aria-role="button" aria-label="编辑菜品" bindtap="onEditTap">编辑菜品</view>
-    <view class="action-item danger" hover-class="action-item-hover" hover-stay-time="80" aria-role="button" aria-label="删除菜品" bindtap="onDeleteTap">删除菜品</view>
+<navigation-bar title="{{kind === 'public' ? '跟做菜谱' : '菜品详情'}}" color="#292824" background="#F7F4ED"></navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view wx:if="{{status === 'loading'}}" class="state-card card" aria-busy="true" aria-label="正在加载菜谱">
+    <view class="state-icon">🍳</view>
+    <view class="state-title">正在准备菜谱</view>
+    <view class="muted">配料和步骤马上就好</view>
   </view>
-  <view class="action-cancel" hover-class="action-cancel-hover" hover-stay-time="80" aria-role="button" aria-label="取消" bindtap="closeSheet">取消</view>
-</view>
+  <view wx:elif="{{status === 'error'}}" class="state-card card">
+    <view class="state-icon">☁️</view>
+    <view class="state-title">暂时没能打开菜谱</view>
+    <view class="muted state-copy">{{errorMessage}}</view>
+    <button class="primary-btn state-action" bindtap="retry">重新加载</button>
+    <button class="ghost-btn state-action" bindtap="goList">返回菜谱库</button>
+  </view>
+  <view wx:elif="{{status === 'empty'}}" class="state-card card">
+    <view class="state-icon">🥢</view>
+    <view class="state-title">没有找到这道菜谱</view>
+    <view class="muted state-copy">它可能已更新，回列表换一道吧</view>
+    <button class="primary-btn state-action" bindtap="goList">返回菜谱库</button>
+  </view>
+
+  <view wx:if="{{status === 'ready' && kind === 'public'}}" class="page-pad detail-page">
+    <view class="hero card">
+      <view class="hero-emoji">{{recipe.emoji}}</view>
+      <view class="dish-name">{{recipe.name}}</view>
+      <view class="muted">{{recipe.category}} · {{recipe.sourceText}}</view>
+      <view wx:if="{{recipe.tags.length}}" class="tag-wrap"><text wx:for="{{recipe.tags}}" wx:key="*this" class="pill">{{item}}</text></view>
+    </view>
+
+    <view class="stats card">
+      <view><text class="stat-main">{{recipe.cookTimeMin || '待定'}}<text wx:if="{{recipe.cookTimeMin}}" class="stat-unit"> 分钟</text></text><text class="stat-label">预计耗时</text></view>
+      <view class="line"></view>
+      <view><text class="stat-main">{{recipe.difficultyText}}</text><text class="stat-label">操作难度</text></view>
+      <view class="line"></view>
+      <view><text class="stat-main">{{recipe.servingsBase}} 人</text><text class="stat-label">原始份量</text></view>
+    </view>
+
+    <view wx:if="{{recipe.cookwareHint}}" class="cookware card">
+      <image class="cookware-icon" src="/images/cookware/pot.svg" mode="aspectFit" />
+      <view class="cookware-copy"><text class="section-title">建议锅具</text><text class="cookware-name">{{recipe.cookwareHint}}</text></view>
+    </view>
+
+    <view class="servings-card card">
+      <view><view class="section-title">今天做几人份？</view><view class="muted servings-note">可靠用量会换算，适量等描述保留原文</view></view>
+      <view class="stepper" aria-label="用餐人数">
+        <button class="stepper-btn" aria-label="减少一人" disabled="{{servings <= 1}}" bindtap="decreaseServings">−</button>
+        <text class="stepper-value" aria-live="polite">{{servings}} 人</text>
+        <button class="stepper-btn" aria-label="增加一人" disabled="{{servings >= 12}}" bindtap="increaseServings">＋</button>
+      </view>
+    </view>
+
+    <view class="cook-section card">
+      <view class="section-heading"><text class="section-title">备菜清单</text><text class="section-count">{{ingredients.length}} 项</text></view>
+      <view wx:for="{{ingredients}}" wx:key="index" class="ingredient-row">
+        <text class="ingredient-name">{{item.name}}</text>
+        <view class="ingredient-amount"><text>{{item.amountText || '按原文准备'}}</text><text wx:if="{{item.note && item.amountText !== item.note}}" class="ingredient-note">{{item.note}}</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{prepSteps.length}}" class="cook-section card">
+      <view class="section-heading"><text class="section-title">备菜与腌制</text><text class="section-count">先处理好</text></view>
+      <view wx:for="{{prepSteps}}" wx:key="index" class="prep-row"><text class="step-number">{{index + 1}}</text><text class="step-copy">{{item}}</text></view>
+    </view>
+
+    <view class="cook-section card">
+      <view class="section-heading"><text class="section-title">分步跟做</text><text class="section-count">点一步标记完成</text></view>
+      <button wx:for="{{cookSteps}}" wx:key="index" class="cook-step {{item.completed ? 'completed' : ''}}" data-index="{{index}}" aria-label="步骤 {{index + 1}}，{{item.text}}{{item.completed ? '，已完成' : '，未完成'}}" bindtap="toggleStep">
+        <view class="step-top"><text class="step-number">{{index + 1}}</text><text wx:if="{{item.heatLevel}}" class="heat-badge">{{item.heatLevel}}</text><text wx:if="{{item.durationText}}" class="duration-badge">{{item.durationText}}</text></view>
+        <text class="step-copy">{{item.text}}</text>
+        <text class="step-status">{{item.completed ? '✓ 已完成' : '点一下标记完成'}}</text>
+      </button>
+    </view>
+
+    <view wx:if="{{pitfallTips.length}}" class="tips-card card">
+      <view class="section-title">防翻车提示</view>
+      <view wx:for="{{pitfallTips}}" wx:key="index" class="tip-row"><text class="tip-mark">!</text><text>{{item}}</text></view>
+    </view>
+
+    <button class="screen-toggle" aria-pressed="{{keepScreenOn}}" bindtap="toggleKeepScreen">{{keepScreenOn ? '✓ 已开启防熄屏' : '开启防熄屏，边做边看'}}</button>
+    <button class="primary-btn lock-btn" bindtap="toggleMenu">{{locked ? '✓ 已锁定到今日菜单，点按移除' : '锁定到今日菜单'}}</button>
+  </view>
+
+  <view wx:if="{{status === 'ready' && kind === 'personal' && dish}}" class="page-pad detail-page">
+    <view class="hero card"><view class="hero-more" bindtap="openActions" hover-class="hero-more-hover" aria-role="button" aria-label="更多操作">⋯</view><view class="hero-emoji">{{dish.emoji}}</view><view class="dish-name">{{dish.name}}</view><view class="muted">{{dish.category}} · {{dish.price || '普通'}}</view><view class="tag-wrap"><text wx:for="{{dish.tags}}" wx:key="*this" class="pill">{{item}}</text></view></view>
+    <view class="stats card"><view><text class="stat-main score">★ {{dish.scoreText}}</text><text class="stat-label">个人评分</text></view><view class="line"></view><view><text class="stat-main">{{dish.eatCount}} 次</text><text class="stat-label">累计吃过</text></view><view class="line"></view><view><text class="stat-main date">{{dish.lastEatText}}</text><text class="stat-label">最近一次</text></view></view>
+    <view class="info card"><view class="section-title">菜品信息</view><view class="info-row"><text>适合餐次</text><text>{{dish.mealTypesText}}</text></view><view class="info-row"><text>用餐方式</text><text>{{dish.eatTypesText}}</text></view><view class="info-row remark"><text>我的备注</text><text>{{dish.remark || '还没有备注'}}</text></view><view class="info-row"><text>随机推荐</text><text class="{{dish.enableRandom ? 'on' : ''}}">{{dish.enableRandom ? '已开启' : '已关闭'}}</text></view></view>
+    <view class="history card"><view class="section-title">最近记录</view><view wx:if="{{records.length}}"><view wx:for="{{records}}" wx:key="id" class="history-row"><view class="history-main"><text>{{item.date}}</text><text class="meal">{{item.mealType}}</text><text wx:if="{{item.timeText}}" class="meal-time">{{item.timeText}}</text><view wx:if="{{item.placeName}}" class="history-place" data-name="{{item.placeName}}" data-lat="{{item.placeLat}}" data-lng="{{item.placeLng}}" aria-label="{{item.placeName}}{{item.placeLat ? '，点一下看地图导航' : '，没存定位'}}" catchtap="openPlace"><text class="history-place-name">📍 {{item.placeName}}</text><text wx:if="{{item.placeLat}}" class="history-place-go">导航 ›</text></view></view><text class="score">★ {{item.score}}</text></view></view><view wx:else class="muted no-history">还没有吃过记录</view></view>
+    <view class="submission-card card">
+      <view class="section-title">投稿到公共菜谱</view>
+      <view class="muted submission-note">只进入人工审核，不会直接公开或修改公共菜谱。</view>
+      <view class="submission-choices" aria-label="投稿署名方式">
+        <button class="submission-choice {{attributionMode === 'anonymous' ? 'active' : ''}}" aria-pressed="{{attributionMode === 'anonymous'}}" data-value="anonymous" bindtap="chooseAttribution">匿名投稿</button>
+        <button class="submission-choice {{attributionMode === 'named' ? 'active' : ''}}" aria-pressed="{{attributionMode === 'named'}}" data-value="named" bindtap="chooseAttribution">署名投稿</button>
+      </view>
+      <button class="ghost-btn submission-btn" loading="{{submittingRecipe}}" disabled="{{submittingRecipe}}" bindtap="submitRecipe">{{submittingRecipe ? '正在提交' : '提交人工审核'}}</button>
+      <view wx:if="{{submissionMessage}}" class="submission-message" aria-live="polite">{{submissionMessage}}</view>
+    </view>
+    <button class="primary-btn eat-btn" bindtap="eat">今天吃这个</button>
+  </view>
+</scroll-view>
+
+<block wx:if="{{kind === 'personal'}}">
+  <view wx:if="{{sheetOpen}}" class="action-mask" aria-role="button" aria-label="关闭菜单" bindtap="closeSheet" catchtouchmove="noop"></view>
+  <view wx:if="{{sheetOpen}}" class="action-sheet">
+    <view class="action-group">
+      <view class="action-item" hover-class="action-item-hover" hover-stay-time="80" aria-role="button" aria-label="编辑菜品" bindtap="onEditTap">编辑菜品</view>
+      <view class="action-item danger" hover-class="action-item-hover" hover-stay-time="80" aria-role="button" aria-label="删除菜品" bindtap="onDeleteTap">删除菜品</view>
+    </view>
+    <view class="action-cancel" hover-class="action-item-hover" hover-stay-time="80" aria-role="button" aria-label="取消" bindtap="closeSheet">取消</view>
+  </view>
+</block>

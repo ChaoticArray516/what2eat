@@ -19,6 +19,14 @@
       </view>
     </view>
 
+    <view wx:if="{{dishChoices.length}}" class="field">
+      <view class="label">今天吃了哪些菜</view>
+      <view class="dish-choices">
+        <button wx:for="{{dishChoices}}" wx:key="id" class="dish-choice {{item.checked ? 'active' : ''}}" aria-pressed="{{item.checked}}" data-id="{{item.id}}" bindtap="toggleDish">{{item.checked ? '✓ ' : ''}}{{item.name}}</button>
+      </view>
+      <view class="field-hint">已带入今日菜单，可点按取消；保存后菜名会留在当天记录里</view>
+    </view>
+
     <view class="field no-border">
       <view class="label">想说的话</view>
       <textarea placeholder="今天的小事、心情的来源，都可以写两句" value="{{note}}" bindinput="noteChange" maxlength="200" />

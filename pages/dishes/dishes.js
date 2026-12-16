@@ -1,5 +1,6 @@
 const store = require('../../utils/store')
 const recipes = require('../../utils/recipes')
+const recipeRepository = require('../../utils/recipe_repository')
 const tabbar = require('../../utils/tabbar')
 
 /** 人群选项（不含「全部」：「全部」= 一个都没选，见 crowdRows 的注释） */
@@ -52,10 +53,13 @@ Page({
     crowdRows: crowdRows([]),
     recipeList: [],
     recipeTotal: 0,
+    followList: [],
+    followTotal: 0,
+    followVisibleCount: 20,
     // 推荐态已经铺出来多少条；换人群 / 换关键词都会重置回首屏
     visibleCount: RECIPE_PAGE_SIZE,
     crowdNote: '',
-    tabbar: tabbar.create(1)
+    tabbar: tabbar.create(2)
   },
   onTabTap(e) {
     tabbar.go(e)
@@ -74,6 +78,7 @@ Page({
   },
   refresh() {
     if (this.data.tab === 'recommend') return this.refreshRecipes()
+    if (this.data.tab === 'follow') return this.refreshFollow()
     const all = store.getDishes()
     // 复制一份再排序：store 现在返回的是它的读缓存对象，就地 sort 会把缓存里的顺序也改掉
     let dishes = all.slice()
@@ -146,8 +151,30 @@ Page({
       crowdNote: picked.length === 1 ? picked[0].note : ''
     })
   },
-  /** 触底再铺 30 条；铺完就停，不重复 setData */
+  refreshFollow() {
+    const keyword = this.data.keyword.trim().toLowerCase()
+    const filtered = recipeRepository.RECIPE_INDEX.filter(item =>
+      !keyword || item.name.toLowerCase().includes(keyword) || (item.tags || []).join(' ').toLowerCase().includes(keyword)
+    )
+    const page = recipeRepository.getRecipeIndexPage({ offset: 0, limit: 20 })
+    const items = keyword ? filtered.slice(0, 20) : page.items
+    this.setData({ followList: items, followTotal: filtered.length, followVisibleCount: items.length })
+  },
+  /** 跟做列表只追加本页新增字段，避免重发整份数组 */
   loadMore() {
+    if (this.data.tab === 'follow') {
+      const offset = this.data.followList.length
+      if (offset >= this.data.followTotal) return
+      const keyword = this.data.keyword.trim().toLowerCase()
+      const filtered = recipeRepository.RECIPE_INDEX.filter(item =>
+        !keyword || item.name.toLowerCase().includes(keyword) || (item.tags || []).join(' ').toLowerCase().includes(keyword)
+      )
+      const items = filtered.slice(offset, offset + 20)
+      const patch = { followVisibleCount: offset + items.length }
+      items.forEach((item, index) => { patch[`followList[${offset + index}]`] = item })
+      this.setData(patch)
+      return
+    }
     if (this.data.tab !== 'recommend') return
     if (this.data.recipeList.length >= this.data.recipeTotal) return
     this.setData({ visibleCount: this.data.visibleCount + RECIPE_PAGE_SIZE }, () => this.refreshRecipes())
@@ -155,7 +182,7 @@ Page({
   switchTab(e) {
     const tab = e.currentTarget.dataset.tab
     if (!tab || tab === this.data.tab) return
-    this.setData({ tab, visibleCount: RECIPE_PAGE_SIZE }, () => this.refresh())
+    this.setData({ tab, visibleCount: RECIPE_PAGE_SIZE, followVisibleCount: 20 }, () => this.refresh())
   },
   /**
    * 人群多选。
@@ -241,5 +268,10 @@ Page({
     if (this.lastOpenAt && Date.now() - this.lastOpenAt < 600) return
     this.lastOpenAt = Date.now()
     wx.navigateTo({ url: `/pages/dish-detail/dish-detail?id=${id}` })
+  },
+  openFollowRecipe(e) {
+    const id = e.currentTarget.dataset.id
+    if (!id) return
+    wx.navigateTo({ url: `/pages/dish-detail/dish-detail?recipeId=${id}` })
   }
 })

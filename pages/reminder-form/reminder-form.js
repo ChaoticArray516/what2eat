@@ -3,6 +3,7 @@ const reminderLib = require('../../utils/reminder')
 const notify = require('../../utils/notify')
 const lunar = require('../../utils/lunar')
 const subscribe = require('../../utils/subscribe')
+const shoppingReminder = require('../../utils/shopping_reminder')
 
 function resolveSolar(year, month, day, isLeap) {
   const solar = lunar.lunarToSolar(year, month, day, isLeap)
@@ -50,12 +51,15 @@ Page({
     time: reminderLib.DEFAULT_TIME,
     pushReady: false,
     notify: false,
+    fromShopping: false,
+    ingredientsSummary: '',
     previewText: '',
     // 「微信里会收到这样一条」：5 行与云函数发出的订阅消息逐字一致
     pushPreview: []
   },
   onLoad(options) {
     const today = reminderLib.today()
+    const shoppingDraft = options && options.from === 'shopping' ? shoppingReminder.consumeDraft() : null
     const reminder = options && options.id ? store.getReminder(options.id) : null
     // 新建时按入口指定的类型走：「我的」页把提醒和纪念日拆成了两个独立按钮。
     // 编辑时类型永远以已存数据为准、不看 URL——否则改一条提醒会被 URL 带成纪念日
@@ -93,13 +97,16 @@ Page({
     const editingLunar = Boolean(reminder && (calendar === 'lunar' || legacyLunar))
     const lunarState = this.computeLunarState(seed, today, editingLunar)
     // 公历模式下用户选择的日期优先，农历选择器只作为切换农历时的初值
-    if (calendar === 'solar') lunarState.solarDate = solarDate
+    if (calendar === 'solar') lunarState.solarDate = shoppingDraft ? reminderLib.addDays(today, 1) : solarDate
+    const shoppingTitle = shoppingDraft ? `买菜：${shoppingDraft.dishes.map(item => item.name).join('、')}`.slice(0, 40) : ''
 
     this.setData(
       {
         id: reminder ? reminder.id : '',
-        content: reminder ? reminder.content : '',
-        remark: reminder && reminder.remark ? reminder.remark : '',
+        content: shoppingTitle || (reminder ? reminder.content : ''),
+        remark: shoppingDraft ? '按清单买菜' : reminder && reminder.remark ? reminder.remark : '',
+        fromShopping: Boolean(shoppingDraft),
+        ingredientsSummary: shoppingDraft ? shoppingDraft.ingredientsSummary : reminder && reminder.ingredientsSummary ? reminder.ingredientsSummary : '',
         kind,
         // 存量农历普通提醒的 calendar 也要是 lunar，日历段的高亮才对得上
         calendar: legacyLunar ? 'lunar' : calendar,
@@ -356,6 +363,7 @@ Page({
         : null
     }
     if (anniversary) payload.notify = this.data.notify
+    if (this.data.ingredientsSummary) payload.ingredientsSummary = this.data.ingredientsSummary
     if (this.data.id) payload.id = this.data.id
     return payload
   },
@@ -426,6 +434,39 @@ Page({
       ? `下次提醒 ${view.triggerText} · 事件日 ${view.eventLabel || view.occurrence}`
       : '这个日期已经过去了，换一个日期吧'
   },
+  applyShoppingPreset(e) {
+    try {
+      const preset = shoppingReminder.buildQuickPreset(e.currentTarget.dataset.value, this.data.solarDate)
+      this.setData(preset, () => this.refreshDerived())
+    } catch (error) {
+      wx.showToast({ title: error.message || '请选择有效的做饭日期', icon: 'none' })
+    }
+  },
+  addToCalendar() {
+    const payload = this.buildPayload()
+    if (!payload.content) {
+      wx.showToast({ title: '请先填写提醒内容', icon: 'none' })
+      return
+    }
+    if (typeof wx.addPhoneCalendar !== 'function') {
+      wx.showToast({ title: '当前版本不支持写入系统日历', icon: 'none' })
+      return
+    }
+    try {
+      const event = shoppingReminder.buildCalendarEvent(payload)
+      wx.addPhoneCalendar({
+        ...event,
+        success: () => wx.showToast({ title: '已写入系统日历', icon: 'none' }),
+        fail: error => {
+          const message = String((error && error.errMsg) || '')
+          if (message.includes('cancel')) return
+          wx.showToast({ title: '日历未写入，可稍后重试', icon: 'none' })
+        }
+      })
+    } catch (error) {
+      wx.showToast({ title: error.message || '日历参数无效', icon: 'none' })
+    }
+  },
   async save() {
     const payload = this.buildPayload()
     const anniversary = this.data.kind === reminderLib.KIND_ANNIVERSARY
@@ -433,6 +474,15 @@ Page({
       wx.showToast({ title: anniversary ? '请填写纪念日名称' : '请填写提醒内容', icon: 'none' })
       return
     }
+    const wantPush = anniversary ? this.data.notify : true
+    const askSubscribe = !this.data.id && wantPush && subscribe.configured()
+    // 订阅接口必须在用户点击的同步阶段发起，不能等保存的异步任务结束后再调。
+    const subscription = askSubscribe
+      ? subscribe.requestSubscribe().catch(error => {
+          console.error('订阅授权失败', error)
+          return false
+        })
+      : null
     wx.showLoading({ title: '保存中' })
     try {
       await store.saveReminder(payload)
@@ -444,21 +494,13 @@ Page({
       wx.showToast({ title: '保存失败，请重试', icon: 'none' })
       return
     }
-    wx.hideLoading()
-    // 普通提醒恒定推送（表单不再提供开关）；纪念日只有开了「到期提醒」才推
-    const wantPush = anniversary ? this.data.notify : true
-    const pushReady = wantPush && subscribe.configured()
-    // 订阅弹窗只在「新建」时出现：这是唯一能让用户勾上「总是保持以上选择」的时机，
-    // 勾上之后首页抽签 / 记录 / 签到那些静默补额度才真正生效。
-    // 编辑已有条目不再弹——该给的授权在新建时已经问过，缺额度去提醒页点「额度+1」
-    const askSubscribe = !this.data.id && subscribe.configured()
-    if (askSubscribe) {
-      try {
-        if (await subscribe.requestSubscribe()) await store.addPushQuota(1)
-      } catch (error) {
-        console.error('订阅授权失败', error)
-      }
+    let subscribed = false
+    if (subscription) {
+      subscribed = await subscription
+      if (subscribed) await store.addPushQuota(1)
     }
+    wx.hideLoading()
+    const pushReady = wantPush && subscribe.configured() && (!askSubscribe || subscribed)
     wx.showToast({ title: anniversary ? '纪念日已保存' : pushReady ? '提醒已保存' : '已保存为应用内提醒' })
     setTimeout(() => wx.navigateBack(), 650)
   },

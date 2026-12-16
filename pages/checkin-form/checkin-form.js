@@ -14,7 +14,9 @@ Page({
     note: '',
     legacyDiet: '',
     existing: false,
-    dayLabel: ''
+    dayLabel: '',
+    dishChoices: [],
+    selectedDishIds: []
   },
   onLoad(options) {
     const today = checkinLib.today()
@@ -31,6 +33,14 @@ Page({
   load(date) {
     const existing = store.getCheckinByDate(date)
     const mood = existing ? checkinLib.moodByKey((existing.mood && existing.mood.key) || existing.moodKey) : null
+    const dishChoices = existing
+      ? checkinLib.normalizeCheckinDishes(existing.dishSnapshots)
+      : date === this.data.today
+        ? checkinLib.normalizeCheckinDishes(store.getTodayMenu())
+        : []
+    const selectedDishIds = existing && Array.isArray(existing.dishIds)
+      ? existing.dishIds.map(String)
+      : dishChoices.map(item => item.id)
     this.setData({
       date,
       dayLabel: `${Number(date.slice(5, 7))} 月 ${Number(date.slice(8, 10))} 日 ${checkinLib.weekdayText(date)}`,
@@ -41,7 +51,9 @@ Page({
       moodLabel: mood ? mood.label : '',
       note: existing ? existing.note || '' : '',
       // 旧版本签到里的手写饮食，保存时原样带走，不做破坏性清空
-      legacyDiet: existing ? existing.diet || '' : ''
+      legacyDiet: existing ? existing.diet || '' : '',
+      selectedDishIds,
+      dishChoices: dishChoices.map(item => ({ ...item, checked: selectedDishIds.includes(item.id) }))
     })
   },
   dateChange(e) {
@@ -58,6 +70,18 @@ Page({
     this.touched = true
     this.setData({ note: e.detail.value })
   },
+  toggleDish(e) {
+    this.touched = true
+    const id = String(e.currentTarget.dataset.id || '')
+    if (!id) return
+    const selectedDishIds = this.data.selectedDishIds.includes(id)
+      ? this.data.selectedDishIds.filter(item => item !== id)
+      : this.data.selectedDishIds.concat(id)
+    this.setData({
+      selectedDishIds,
+      dishChoices: this.data.dishChoices.map(item => ({ ...item, checked: selectedDishIds.includes(item.id) }))
+    })
+  },
   async save() {
     const mood = checkinLib.moodByKey(this.data.moodKey)
     if (!mood) {
@@ -70,7 +94,14 @@ Page({
     const payload = {
       date: this.data.date,
       moodKey: mood.key,
+      moodTag: mood.key,
       mood: { key: mood.key, emoji: mood.emoji, label: mood.label },
+      dishIds: this.data.selectedDishIds.slice(),
+      dishSnapshots: this.data.dishChoices.filter(item => item.checked).map(item => ({
+        id: item.id,
+        name: item.name,
+        sourceType: item.sourceType
+      })),
       note: this.data.note.trim()
     }
     if (this.data.legacyDiet) payload.diet = this.data.legacyDiet
