@@ -42,6 +42,8 @@ Page({
   data: {
     // mine 我的菜谱 / recommend 推荐菜谱
     tab: 'mine',
+    removeTarget: null,
+    skipRemovePrompt: false,
     keyword: '',
     activeCategory: '全部',
     categories: ['全部', ...store.CATEGORIES],
@@ -231,6 +233,54 @@ Page({
     this.setData({ sort: this.data.sortOptions[e.detail.value] })
     this.refresh()
   },
+  requestRemoveFavorite(e) {
+    if (this.data.tab !== 'mine' || this.removingFavorite || this.data.removeTarget) return
+    const { id } = e.currentTarget.dataset
+    const dish = id && store.getDish(id)
+    if (!dish) return
+    if (store.skipsMyDishRemoveConfirm()) return this.removeFavorite(dish.id)
+    this.setData({ removeTarget: { id: dish.id, name: dish.name }, skipRemovePrompt: false })
+  },
+  changeRemovePrompt(e) {
+    this.setData({ skipRemovePrompt: e.detail.value.includes('skip') })
+  },
+  closeRemoveFavorite() {
+    if (!this.data.removeTarget || this.removingFavorite) return
+    this.rememberRemovePrompt()
+    this.setData({ removeTarget: null, skipRemovePrompt: false })
+  },
+  rememberRemovePrompt() {
+    if (!this.data.skipRemovePrompt) return
+    try {
+      store.setMyDishRemoveConfirm(false)
+    } catch (error) {
+      console.error('保存移除提示偏好失败', error)
+      wx.showToast({ title: '未能记住提示设置', icon: 'none' })
+    }
+  },
+  confirmRemoveFavorite() {
+    const target = this.data.removeTarget
+    if (!target || this.removingFavorite) return
+    this.rememberRemovePrompt()
+    this.setData({ removeTarget: null, skipRemovePrompt: false })
+    return this.removeFavorite(target.id)
+  },
+  async removeFavorite(id) {
+    // 仅接受个人菜品 ID，不对推荐库做任何写入。
+    if (this.data.tab !== 'mine' || this.removingFavorite || !id || !store.getDish(id)) return
+    this.removingFavorite = true
+    try {
+      await store.deleteDish(id)
+      this.refresh()
+      wx.showToast({ title: '已从我的菜谱移除', icon: 'none' })
+    } catch (error) {
+      console.error('移除个人菜品失败', error)
+      wx.showToast({ title: '移除失败，请重试', icon: 'none' })
+    } finally {
+      this.removingFavorite = false
+    }
+  },
+  keepRemoveDialog() {},
   addDish() {
     wx.navigateTo({ url: '/pages/dish-form/dish-form' })
   },

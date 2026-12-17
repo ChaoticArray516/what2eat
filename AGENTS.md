@@ -24,7 +24,7 @@ D-01～D-09 已由用户确认，后续变更必须留下新的明确裁决：
 
 | 编号 | 当前口径 |
 |---|---|
-| D-01 | V1 原生组件优先；vant spike 仅保留失败证据。页面级 WebView 降级须重新裁决 |
+| D-01 | 后续页面使用原生 WXML/WXSS，界面尺寸用 `rpx`，遵循微信小程序设计规范，并引入 Vant Weapp。旧 vant spike 保留为历史验证证据，不直接用于生产；拟引入的组件须在实际渲染环境验证。页面级 WebView 降级须重新裁决 |
 | D-02 | 公共 `recipes` 只读；个人 `dishes` 可增删改；投稿进入人工审核记录 |
 | D-03 | 推荐优先复用本地加权随机；未来云化需单独评审 |
 | D-04 | 保留签到与买菜提醒联动；记录/门店/报告收进“更多工具”；位置权限按实际场景声明 |
@@ -100,6 +100,7 @@ CloudBase 任务调用 `cloudbase`，完整读取 `F:/skillhub/skills/cloudbase/
 
 ## 8. 支付、提醒与云安全摘要
 
+- 后端使用 Node.js 云函数和微信云数据库。
 - 道具直购 `short_series_goods`，探针道具 `pro_unlock_99`，价格 99 分，`env=0`。
 - `xpay_create_order` 生成唯一 outTradeNo、signData、AppKey paySig 与 sessionKey signature。
 - `xpay_deliver_notify` 解析并验签 XML，以 `wx_order_id` 幂等；成功返回指定 ErrCode=0 XML。

@@ -147,6 +147,100 @@ page {
   color: #b17765;
   font-size: 21rpx;
 }
+.dish-card-detail {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+.dish-favorite-column {
+  display: flex;
+  flex: 0 0 20%;
+  justify-content: center;
+}
+.dish-favorite {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  padding: 0;
+  background: transparent;
+}
+.dish-favorite-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.remove-dialog-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx;
+  background: rgba(41, 40, 36, 0.45);
+}
+.remove-dialog {
+  width: 100%;
+  max-width: 600rpx;
+  box-sizing: border-box;
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: var(--c-surface);
+}
+.remove-dialog-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.remove-dialog-copy {
+  margin-top: 16rpx;
+  color: var(--c-text-2);
+  font-size: 27rpx;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.remove-dialog-option {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18rpx;
+}
+.remove-dialog-label {
+  display: flex;
+  align-items: center;
+  min-height: 64rpx;
+  color: var(--c-text-2);
+  font-size: 24rpx;
+}
+.remove-dialog-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+.remove-dialog-no,
+.remove-dialog-yes {
+  flex: 0 0 33.333%;
+  box-sizing: border-box;
+  min-height: 64rpx;
+  padding: 0;
+  line-height: 64rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+}
+.remove-dialog-no {
+  margin-right: 16.667%;
+  background: var(--c-fill);
+  color: var(--c-text-2);
+}
+.remove-dialog-yes {
+  background: var(--c-danger);
+  color: var(--c-white);
+}
 .dish-side {
   display: flex;
   align-items: flex-end;

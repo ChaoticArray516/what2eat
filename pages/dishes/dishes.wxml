@@ -9,9 +9,18 @@
       <view class="category-row"><view wx:for="{{categories}}" wx:key="*this" class="category {{activeCategory === item ? 'active' : ''}}" data-value="{{item}}" aria-role="button" aria-label="{{item}}{{activeCategory === item ? '，已选中' : ''}}" bindtap="chooseCategory">{{item}}</view></view>
       <view class="list-head"><text class="section-title">{{activeCategory}}</text><picker range="{{sortOptions}}" bindchange="changeSort"><view class="sort"><text>{{sort}}</text><view class="sort-caret"></view></view></picker></view>
       <view wx:if="{{dishes.length}}" class="dish-list">
-        <view wx:for="{{dishes}}" wx:key="id" class="dish-card card" data-id="{{item.id}}" aria-role="button" aria-label="{{item.name}}，{{item.category}}，{{item.eatTypes[0] || '未设置方式'}}，评分 {{item.scoreText}}，吃过 {{item.eatCount}} 次" bindtap="openDish">
-          <view class="dish-emoji">{{item.emoji}}</view><view class="dish-main"><view class="dish-name">{{item.name}}</view><view class="dish-meta">{{item.category}} · {{item.eatTypes[0] || '未设置方式'}}</view><view class="tag-line"><text>{{item.tagText}}</text></view></view>
-          <view class="dish-side"><text class="score">★ {{item.scoreText}}</text><text class="times">吃过 {{item.eatCount}} 次</text><text class="arrow">›</text></view>
+        <view wx:for="{{dishes}}" wx:key="id" class="dish-card card">
+          <view class="dish-card-detail" data-id="{{item.id}}" aria-role="button" aria-label="查看{{item.name}}详情" bindtap="openDish">
+            <view class="dish-emoji">{{item.emoji}}</view><view class="dish-main"><view class="dish-name">{{item.name}}</view><view class="dish-meta">{{item.category}} · {{item.eatTypes[0] || '未设置方式'}}</view><view class="tag-line"><text>{{item.tagText}}</text></view></view>
+          </view>
+          <view class="dish-favorite-column">
+            <view class="dish-favorite" data-id="{{item.id}}" aria-role="button" aria-label="{{item.name}}，已收藏，点击移除" catchtap="requestRemoveFavorite">
+              <image class="dish-favorite-icon" src="/images/favorite-filled.png" mode="aspectFit" />
+            </view>
+          </view>
+          <view class="dish-side" data-id="{{item.id}}" aria-role="button" aria-label="{{item.name}}，评分 {{item.scoreText}}，吃过 {{item.eatCount}} 次，查看详情" bindtap="openDish">
+            <text class="score">★ {{item.scoreText}}</text><text class="times">吃过 {{item.eatCount}} 次</text><text class="arrow">›</text>
+          </view>
         </view>
       </view>
       <view wx:else class="empty card">没有找到菜品<br/><text>换个关键词，或者添加一道新菜吧</text></view>
@@ -33,3 +42,16 @@
   </view>
 </scroll-view>
 <template is="app-tabbar" data="{{...tabbar}}" />
+<view wx:if="{{removeTarget}}" class="remove-dialog-mask" catchtap="keepRemoveDialog" catchtouchmove="keepRemoveDialog">
+  <view class="remove-dialog">
+    <view class="remove-dialog-title">确认取消收藏 / 删除本菜品？</view>
+    <view class="remove-dialog-copy">将「{{removeTarget.name}}」从我的菜谱中移除，推荐菜谱和用餐记录不会删除。</view>
+    <checkbox-group class="remove-dialog-option" bindchange="changeRemovePrompt">
+      <label class="remove-dialog-label"><checkbox value="skip" checked="{{skipRemovePrompt}}" color="#E85D3F" /><text>不再显示此弹窗</text></label>
+    </checkbox-group>
+    <view class="remove-dialog-actions">
+      <view class="remove-dialog-no" aria-role="button" bindtap="closeRemoveFavorite">否</view>
+      <view class="remove-dialog-yes" aria-role="button" bindtap="confirmRemoveFavorite">是</view>
+    </view>
+  </view>
+</view>

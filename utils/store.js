@@ -17,6 +17,8 @@ const KEYS = {
   reminders: 'wte_reminders_v1',
   checkins: 'wte_checkins_v1',
   homePick: 'wte_home_pick_v1',
+  homeDraws: 'wte_home_draws_v1',
+  skipMyDishRemoveConfirm: 'wte_skip_my_dish_remove_confirm_v1',
   // 本机已删、云端还没删掉的条目（删除墓碑），见 applyTombstones
   tombstones: 'wte_tombstones_v1',
   // 订阅授权成功但当时离线、还没记到云端的推送额度增量，见 flushQuotaPending
@@ -860,6 +862,13 @@ async function deleteDish(id) {
   if (dish) scheduleCloudDelete('dishes', dish, '删除菜品')
 }
 
+function skipsMyDishRemoveConfirm() {
+  return get(KEYS.skipMyDishRemoveConfirm, false) === true
+}
+function setMyDishRemoveConfirm(enabled) {
+  set(KEYS.skipMyDishRemoveConfirm, !enabled)
+}
+
 /**
  * 把一道推荐菜谱收进自己的菜品库。
  *
@@ -926,6 +935,19 @@ function findOwnedDish(recipe) {
   return getDishes().find(item => (item.fromRecipe && item.fromRecipe === recipe.id) || nameKey(item.name) === target)
 }
 
+// 取消收藏只针对从推荐库收进来的条目；不能误删手动添加的同名菜。
+function getRecipeFavorite(recipeId) {
+  return getDishes().find(dish => dish.fromRecipe === recipeId)
+}
+
+function getRecipeRecordStats(recipeId, favorite) {
+  return dishStatsFromRecords(
+    getRecords().filter(
+      record => record.recipeId === recipeId || record.dishId === recipeId || (favorite && record.dishId === favorite.id)
+    )
+  )
+}
+
 // ---------- 首页当前显示的那道菜 ----------
 /**
  * 只存本机，不参与云同步：这是「这台手机上首页正显示哪道菜」的界面状态，
@@ -939,6 +961,31 @@ function getHomePick() {
 function saveHomePick(dishId) {
   if (!dishId) return ''
   return set(KEYS.homePick, String(dishId))
+}
+
+// 每天每个餐次只保留本机成功抽出的菜，记录数即已用次数。
+const HOME_DRAW_LIMIT = 10
+function getHomeDraws(date, meal) {
+  const state = get(KEYS.homeDraws, null)
+  const entries = state && state.date === date && state.meals && state.meals[meal]
+  return Array.isArray(entries) ? entries.slice(0, HOME_DRAW_LIMIT) : []
+}
+function appendHomeDraw(date, meal, dish) {
+  if (!MEALS.includes(meal) || !dish || !dish.id) return null
+  const entries = getHomeDraws(date, meal)
+  if (entries.length >= HOME_DRAW_LIMIT) return null
+  const state = get(KEYS.homeDraws, null)
+  const meals = state && state.date === date ? state.meals : {}
+  const next = entries.concat({
+    drawNumber: entries.length + 1,
+    id: dish.id,
+    name: dish.name,
+    recipeId: dish.__recommend ? dish.id : dish.fromRecipe || '',
+    emoji: dish.emoji || '🍽️',
+    recommend: !!dish.__recommend
+  })
+  set(KEYS.homeDraws, { date, meals: { ...meals, [meal]: next } })
+  return next
 }
 
 /** 全部记录，按日期倒序（跨所有年份分片合并后排序） */
@@ -2432,11 +2479,19 @@ module.exports = {
   dishCategories,
   saveDish,
   deleteDish,
+  skipsMyDishRemoveConfirm,
+  setMyDishRemoveConfirm,
   saveFromRecipe,
+  getRecipeFavorite,
+  getRecipeRecordStats,
+  nameKey,
   ownedRecipeKeys,
   isRecipeOwned,
   getHomePick,
   saveHomePick,
+  HOME_DRAW_LIMIT,
+  getHomeDraws,
+  appendHomeDraw,
   getRecords,
   getRecord,
   saveRecord,

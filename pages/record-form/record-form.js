@@ -1,5 +1,6 @@
 const store = require('../../utils/store')
 const subscribe = require('../../utils/subscribe')
+const recipes = require('../../utils/recipes')
 
 function today() {
   const d = new Date()
@@ -87,7 +88,8 @@ Page({
     const dishes = store.getDishes()
     // 带 id 是改已有的一餐，不带是新增
     const editing = query.id ? store.getRecord(query.id) : null
-    const wantedDishId = editing ? editing.dishId : query.dishId
+    const recipe = recipes.getRecipe(editing ? editing.recipeId || editing.dishId : query.recipeId)
+    const wantedDishId = editing ? editing.dishId : query.dishId || (recipe && recipe.id)
     const chosen = dishes.find(item => item.id === wantedDishId) || null
     // 从日卡「＋ 一餐」进来时带上那一天，补记历史日期也走这里
     const todayText = today()
@@ -105,8 +107,9 @@ Page({
       dishes,
       // 菜品后来被删掉时仍保留记录里的快照，不逼用户重新选一道菜
       dishId: wantedDishId || '',
-      dishName: chosen ? chosen.name : (editing && editing.dishName) || '',
-      dishEmoji: chosen ? chosen.emoji || '🍽️' : (editing && editing.dishEmoji) || '🍽️',
+      recipeId: (chosen && chosen.fromRecipe) || (recipe && recipe.id) || '',
+      dishName: chosen ? chosen.name : (editing && editing.dishName) || (recipe && recipe.name) || '',
+      dishEmoji: (chosen && chosen.emoji) || (editing && editing.dishEmoji) || (recipe && recipe.emoji) || '🍽️',
       visibleDishes: dishes.slice(0, SHEET_PAGE_SIZE).map(withMeta),
       dishMatchTotal: dishes.length,
       mealType: (editing && editing.mealType) || query.meal || store.getSettings().defaultMeal || '午餐',
@@ -140,6 +143,7 @@ Page({
     const patch = {
       dishes,
       dishId: chosen ? chosen.id : this.data.dishId,
+      recipeId: chosen ? chosen.fromRecipe || '' : this.data.recipeId,
       dishName: chosen ? chosen.name : this.data.dishName,
       dishEmoji: chosen ? chosen.emoji : this.data.dishEmoji,
       dishSheetOpen: false,
@@ -182,7 +186,13 @@ Page({
   chooseDish(e) {
     const dish = this.data.dishes.find(item => item.id === e.currentTarget.dataset.id)
     if (!dish) return
-    this.setData({ dishId: dish.id, dishName: dish.name, dishEmoji: dish.emoji, dishSheetOpen: false })
+    this.setData({
+      dishId: dish.id,
+      recipeId: dish.fromRecipe || '',
+      dishName: dish.name,
+      dishEmoji: dish.emoji,
+      dishSheetOpen: false
+    })
   },
   /** 搜索框里已经敲了名字，就带过去当新菜名；from=record 让新建的菜保存后自动回填到这里 */
   createDish() {
@@ -279,7 +289,9 @@ Page({
     try {
       const payload = {
         dishId: this.data.dishId,
+        recipeId: this.data.recipeId || '',
         dishName: this.data.dishName,
+        dishEmoji: this.data.dishEmoji,
         date: this.data.date,
         time: this.data.time,
         mealType: this.data.mealType,

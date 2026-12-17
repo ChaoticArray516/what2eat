@@ -94,6 +94,10 @@ function confettiPieces(count) {
 Page({
   data: {
     dish: null,
+    remainingDraws: store.HOME_DRAW_LIMIT,
+    drawHistory: [],
+    historyOpen: false,
+    drawLimitOpen: false,
     filterOpen: false,
     rolling: false,
     burst: false,
@@ -148,6 +152,37 @@ Page({
     subscribe.refreshState()
     store.syncThen(() => this.render())
   },
+  currentMeal(filters = this.data.filters, settings = store.getSettings()) {
+    return (filters.meal || [])[0] || settings.defaultMeal || '午餐'
+  },
+  drawView(entries) {
+    return { remainingDraws: store.HOME_DRAW_LIMIT - entries.length, drawHistory: entries }
+  },
+  openDrawHistory() {
+    const entries = store.getHomeDraws(checkinLib.today(), this.currentMeal())
+    this.setData({ ...this.drawView(entries), drawLimitOpen: false, historyOpen: true })
+  },
+  closeDrawHistory() {
+    this.setData({ historyOpen: false })
+  },
+  closeDrawLimit() {
+    this.setData({ drawLimitOpen: false })
+  },
+  keepDrawOverlay() {},
+  resolveDrawEntry(entry) {
+    if (!entry) return null
+    if (!entry.recommend) return store.getDish(entry.id)
+    const recipe = recipes.getRecipe(entry.id)
+    return recipe ? { ...recipe, __recommend: true } : null
+  },
+  selectDrawHistory(e) {
+    const entry = this.data.drawHistory[Number(e.currentTarget.dataset.index)]
+    if (!entry) return
+    const dish = this.resolveDrawEntry(entry)
+    if (!dish) return wx.showToast({ title: '这道菜已不可用', icon: 'none' })
+    store.saveHomePick(dish.id)
+    this.setData({ dish: this.formatDish(dish), historyOpen: false, historySelection: true })
+  },
   /** 刷新设置与签到条，再让菜品落在「记住的那道」上 */
   render() {
     // 一次 render 里每份数据只反序列化一次，往下传。
@@ -159,6 +194,7 @@ Page({
     const filters = this.data.filters
     this.setData({
       settings,
+      ...this.drawView(store.getHomeDraws(checkinLib.today(), this.currentMeal(filters, settings))),
       filters,
       filterCount: countFilters(filters),
       candidateCount: this.getCandidates({ dishes }).length,
@@ -180,18 +216,22 @@ Page({
     const records = inputRecords || store.getRecords()
     const todayText = checkinLib.today()
     const dishMap = new Map(dishes.map(item => [item.id, item]))
+    const favoriteMap = new Map(dishes.filter(item => item.fromRecipe).map(item => [item.fromRecipe, item]))
     const seen = new Set()
     const list = []
     for (const record of records) {
-      if (!record || !record.dishId || seen.has(record.dishId)) continue
-      const dish = dishMap.get(record.dishId)
-      // 菜品已被删掉的记录跳过：点进去也记不了这道菜
-      if (!dish) continue
-      seen.add(record.dishId)
+      if (!record || !record.dishId) continue
+      const recipe = recipes.getRecipe(record.recipeId || record.dishId)
+      const dish = dishMap.get(record.dishId) || (recipe && favoriteMap.get(recipe.id))
+      if (!dish && !recipe) continue
+      const key = (recipe && recipe.id) || dish.fromRecipe || dish.id
+      if (seen.has(key)) continue
+      seen.add(key)
       list.push({
-        id: dish.id,
-        name: dish.name,
-        emoji: dish.emoji || '🍽️',
+        id: dish ? dish.id : recipe.id,
+        recipeId: dish ? '' : recipe.id,
+        name: dish ? dish.name : record.dishName || recipe.name,
+        emoji: (dish ? dish.emoji : record.dishEmoji || recipe.emoji) || '🍽️',
         agoText: shortAgo(record.date, todayText),
         mealText: record.mealType || settings.defaultMeal
       })
@@ -201,11 +241,12 @@ Page({
   },
   /** 点「最近吃过」里的一道：直接进记录页，菜品 / 餐次 / 日期都预填好 */
   quickLog(e) {
-    const id = e.currentTarget.dataset.id
+    const { id, recipeId } = e.currentTarget.dataset
     if (!id) return
     const meal = (this.data.filters.meal || [])[0] || store.getSettings().defaultMeal || '午餐'
+    const target = recipeId ? `recipeId=${encodeURIComponent(recipeId)}` : `dishId=${encodeURIComponent(id)}`
     wx.navigateTo({
-      url: `/pages/record-form/record-form?dishId=${id}&meal=${encodeURIComponent(meal)}&date=${checkinLib.today()}`
+      url: `/pages/record-form/record-form?${target}&meal=${encodeURIComponent(meal)}&date=${checkinLib.today()}`
     })
   },
   /**
@@ -217,12 +258,25 @@ Page({
   settleDish(inputDishes) {
     // 摇骰子动画期间别插一脚，等它自己落定
     if (this.data.rolling) return
+    if (this.data.historySelection && this.data.dish) {
+      const dish = this.data.dish
+      const source = dish.recommend ? recipes.getRecipe(dish.id) : store.getDish(dish.id)
+      if (source) return this.setData({ dish: this.formatDish({ ...source, __recommend: dish.recommend }) })
+      this.setData({ historySelection: false })
+    }
     const wantedId = this.data.dish ? this.data.dish.id : store.getHomePick()
     // 菜库由 render 传进来，抽签与找菜共用同一份
     const dishes = inputDishes || store.getDishes()
-    const keptPool = this.getCandidates({ ignoreRecent: true, dishes })
+    const keptPool = this.getCandidates({ ignoreRecent: true, dishes, keepRecipeId: wantedId })
     const kept = keptPool.find(item => item.id === wantedId)
-    if (!kept) return this.pick({ dishes })
+    if (!kept) {
+      // 次数耗尽后切筛选或重进页面都不能触发免费重抽。
+      if (this.data.remainingDraws === 0) {
+        const prior = this.resolveDrawEntry(this.data.drawHistory[this.data.drawHistory.length - 1])
+        return this.setData({ dish: prior ? this.formatDish(prior) : null })
+      }
+      return this.pick({ dishes })
+    }
     // 还是同一道菜，但从库里重取一次：评分 / 吃过次数可能被别的页面改过
     this.setData({ dish: this.formatDish(kept), rolling: false })
   },
@@ -238,11 +292,24 @@ Page({
     const settings = store.getSettings()
     const result = pick.pickWeighted(pool, checkinLib.today(), { recentDays: Number(settings.recentDays) || 0 })
     if (!result) return this.setData({ dish: null, rolling: false })
+    if (options && options.draw) {
+      try {
+        const entries = store.appendHomeDraw(options.draw.date, options.draw.meal, result)
+        if (!entries) return this.setData({ rolling: false, rollingDish: null, drawLimitOpen: true })
+        this.setData({ ...this.drawView(entries), drawLimitOpen: entries.length === store.HOME_DRAW_LIMIT })
+      } catch (error) {
+        console.error('保存随机结果失败', error)
+        this.setData({ rolling: false, rollingDish: null })
+        return wx.showToast({ title: '未能记录这次随机，请重试', icon: 'none' })
+      }
+    }
     store.saveHomePick(result.id)
     const celebrate = Boolean(options && options.celebrate)
     this.setData({
       dish: this.formatDish(result),
       rolling: false,
+      rollingDish: null,
+      historySelection: false,
       burst: celebrate,
       confetti: celebrate ? confettiPieces() : []
     })
@@ -298,7 +365,7 @@ Page({
     const source = e.currentTarget.dataset.key
     if (!source || source === this.data.source) return
     this.stopRolling()
-    this.setData({ source }, () => this.pick())
+    this.setData({ source, historySelection: false }, () => this.settleDish())
   },
   chooseFilter(e) {
     this.stopRolling()
@@ -312,11 +379,13 @@ Page({
   applyFilters(filters) {
     this.setData({
       filters,
+      historySelection: false,
+      ...this.drawView(store.getHomeDraws(checkinLib.today(), this.currentMeal(filters))),
       filterCount: countFilters(filters),
       candidateCount: this.getCandidates({ filters }).length,
       ...filterChoices(filters)
     })
-    if (!this.data.dish) this.pick()
+    this.settleDish()
   },
   clearFilters() {
     this.stopRolling()
@@ -343,30 +412,41 @@ Page({
       .filter(item => item.enableRandom !== false)
       .filter(item => matchFilters(item, meals, categoryList, eatTypeList, priceList))
     if (scope !== 'mine') {
-      // 推荐菜只在这份候选列表里临时拼进来，不落库、不进 storage，带 __recommend 标记：
-      // pick 看到它就跳过「多久没吃」的加成，页面看到它就在确认时先收进菜谱。
-      // 已经收藏过的跳过（认来源 id 与归一菜名两个键），免得同一道菜在池子里出现两次。
+      // 推荐菜只作为临时候选；已在菜谱里的菜不重复抽，但允许保留刚收藏的当前卡片。
       const owned = store.ownedRecipeKeys(dishes)
-      const extra = recipes.RECIPES.filter(item => !store.isRecipeOwned(item, owned))
+      const keepRecipeId = options && options.keepRecipeId
+      const extra = recipes.RECIPES.filter(item => item.id === keepRecipeId || !store.isRecipeOwned(item, owned))
         .filter(item => matchFilters(item, meals, categoryList, eatTypeList, priceList))
-        .map(item => ({ ...item, __recommend: true, score: 0, eatCount: 0, lastEatDate: '', enableRandom: true }))
+        .map(item => ({ ...item, __recommend: true, enableRandom: true }))
+      if (extra.length && !options?.ignoreRecent && recentDays > 0) {
+        const latestByRecipe = new Map()
+        for (const record of store.getRecords()) {
+          const id = record.recipeId || record.dishId
+          if (record.date && (!latestByRecipe.has(id) || record.date > latestByRecipe.get(id))) {
+            latestByRecipe.set(id, record.date)
+          }
+        }
+        for (const item of extra) item.lastEatDate = latestByRecipe.get(item.id) || ''
+      }
       list = scope === 'recommend' ? extra : list.concat(extra)
     }
-    // allowRepeat=false 时硬过滤（用户预期就是「最近吃过的不出现」）；
-    // =true 时不在这里排除，改由 pick 的权重压一档——允许重复不等于优先重复。
-    // 推荐菜没有吃过记录，这一关天然过。
+    // allowRepeat=false 时硬过滤；允许重复时仍按最近记录降权。
     if (!(options && options.ignoreRecent) && !settings.allowRepeat && settings.recentDays > 0) {
       list = list.filter(item => !item.lastEatDate || item.lastEatDate < recentCutoff)
     }
     return list
   },
   formatDish(result) {
+    const recommend = Boolean(result.__recommend)
+    const favorite = recommend ? store.getRecipeFavorite(result.id) : null
+    const stats = recommend ? store.getRecipeRecordStats(result.id, favorite) : result
     return {
       ...result,
-      lastEatText: daysAgo(result.lastEatDate),
-      scoreText: result.score ? Number(result.score).toFixed(1) : '暂无',
-      // 界面上要说明「这道来自推荐库、确认后会收进你的菜谱」，不然用户以为抽到了神秘东西
-      recommend: Boolean(result.__recommend)
+      eatCount: stats.eatCount,
+      lastEatText: daysAgo(stats.lastEatDate),
+      scoreText: stats.score ? Number(stats.score).toFixed(1) : '暂无',
+      recommend,
+      starred: recommend ? Boolean(favorite) : Boolean(result.starred)
     }
   },
   /** 立刻重抽一道（筛选变化、点骰子落定时用），会覆盖记住的那道 */
@@ -382,21 +462,36 @@ Page({
     if (this.data.rolling || this.data.burst) this.setData({ rolling: false, burst: false })
   },
   handlePick() {
-    // 首页最高频的一下点击，正好拿来静默补推送额度。必须放在最前面同步发起：
-    // 等后面跑完一轮 setTimeout / await，就出了点击手势窗口，微信会直接报错
-    subscribe.topUpIfNeeded()
     if (this.data.rolling) return
-    const list = this.getCandidates()
-    if (!list.length) return this.setData({ dish: null, rolling: false })
+    const draw = { date: checkinLib.today(), meal: this.currentMeal() }
+    const entries = store.getHomeDraws(draw.date, draw.meal)
+    const view = this.drawView(entries)
+    this.setData(view)
+    if (!view.remainingDraws) return this.setData({ drawLimitOpen: true })
+    const drawn = new Set(entries.map(item => item.id))
+    const drawnRecipes = new Set(entries.map(item => item.recipeId || (item.recommend ? item.id : '')))
+    const drawnNames = new Set(entries.map(item => store.nameKey(item.name)))
+    const candidates = this.getCandidates()
+    const list = candidates.filter(item => {
+      const recipeId = item.__recommend ? item.id : item.fromRecipe
+      return (
+        !drawn.has(item.id) &&
+        !(recipeId && drawnRecipes.has(recipeId)) &&
+        !drawnNames.has(store.nameKey(item.name))
+      )
+    })
+    if (!list.length) {
+      return wx.showToast({ title: candidates.length ? '符合条件的菜都抽过了' : '没有符合条件的菜', icon: 'none' })
+    }
+    // 订阅额度请求必须仍在点击手势内同步发起。
+    subscribe.topUpIfNeeded()
     let step = 0
     const totalSteps = 12
     this.setData({ rolling: true, rollingDish: list[Math.floor(Math.random() * list.length)] })
     const spin = () => {
       if (step >= totalSteps) {
         this.rollTimer = null
-        this.setData({ rollingDish: null })
-        // 落定的这一下才放彩带：像礼品袋被撕开，菜品跳出来
-        this.pick({ celebrate: true })
+        this.landDish(list, { celebrate: true, draw })
         return
       }
       this.setData({ rollingDish: list[Math.floor(Math.random() * list.length)] })
@@ -406,33 +501,60 @@ Page({
     this.rollTimer = setTimeout(spin, 100)
   },
   viewDetail() {
-    if (this.data.dish) wx.navigateTo({ url: `/pages/dish-detail/dish-detail?id=${this.data.dish.id}` })
+    const dish = this.data.dish
+    if (!dish || this.data.rolling) return
+    const favorite = dish.recommend ? store.getRecipeFavorite(dish.id) : null
+    const target =
+      dish.recommend && !favorite
+        ? `recipeId=${encodeURIComponent(dish.id)}`
+        : `id=${encodeURIComponent(favorite ? favorite.id : dish.id)}`
+    wx.navigateTo({ url: `/pages/dish-detail/dish-detail?${target}` })
   },
-  /**
-   * 「就吃这个」。
-   * 抽到推荐菜谱时，它还没有 dishId —— 先静默收进自己的菜谱拿到 id，再进记录页。
-   * 这一步放在这里而不是抽签时：抽归抽，用户不点确认就不该往菜库里塞东西。
-   */
-  async confirmDish() {
-    if (!this.data.dish) return
-    // 同一个手势里顺手补一次：用户点「就吃这个」是明确要记这一餐了
+  async toggleFavorite() {
+    const dish = this.data.dish
+    if (!dish || this.data.rolling || this.favoriteBusy) return
+    this.favoriteBusy = true
+    try {
+      if (!dish.recommend) {
+        const owned = store.getDish(dish.id)
+        if (!owned) return
+        const starred = !owned.starred
+        await store.saveDish({ id: owned.id, starred })
+        wx.showToast({ title: starred ? '已收藏' : '已取消收藏', icon: 'none' })
+        this.render()
+        return
+      }
+      const favorite = store.getRecipeFavorite(dish.id)
+      if (favorite) {
+        await store.deleteDish(favorite.id)
+        wx.showToast({ title: '已取消收藏', icon: 'none' })
+      } else {
+        const result = await store.saveFromRecipe(dish.id)
+        if (!result.ok) {
+          wx.showToast({ title: result.reason === 'exists' ? '菜谱里已有同名菜' : '收藏失败，请重试', icon: 'none' })
+          return
+        }
+        wx.showToast({ title: '已收藏' })
+      }
+      this.render()
+    } catch (error) {
+      console.error('更新收藏失败', error)
+      wx.showToast({ title: '更新收藏失败，请重试', icon: 'none' })
+    } finally {
+      this.favoriteBusy = false
+    }
+  },
+  confirmDish() {
+    const dish = this.data.dish
+    if (!dish || this.data.rolling) return
+    // 订阅额度的请求必须在点击手势中同步发起。
     subscribe.topUpIfNeeded()
     const meal = (this.data.filters.meal || [])[0] || store.getSettings().defaultMeal || '午餐'
-    let dishId = this.data.dish.id
-    if (this.data.dish.recommend) {
-      wx.showLoading({ title: '收进菜谱', mask: true })
-      try {
-        const result = await store.saveFromRecipe(dishId)
-        dishId = result.dish ? result.dish.id : ''
-      } catch (error) {
-        console.error('收藏推荐菜失败', error)
-      } finally {
-        wx.hideLoading()
-      }
-      if (!dishId) return wx.showToast({ title: '收藏失败，再试一次', icon: 'none' })
-      // 收进菜谱后重新渲染，顶部的「一共几道」和「最近吃过」跟着变
-      this.render()
-    }
-    wx.navigateTo({ url: `/pages/record-form/record-form?dishId=${dishId}&meal=${meal}` })
+    const favorite = dish.recommend ? store.getRecipeFavorite(dish.id) : null
+    const target =
+      dish.recommend && !favorite
+        ? `recipeId=${encodeURIComponent(dish.id)}`
+        : `dishId=${encodeURIComponent(favorite ? favorite.id : dish.id)}`
+    wx.navigateTo({ url: `/pages/record-form/record-form?${target}&meal=${encodeURIComponent(meal)}` })
   }
 })

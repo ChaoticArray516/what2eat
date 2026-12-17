@@ -1,9 +1,10 @@
 const store = require('../../utils/store')
+const recipes = require('../../utils/recipes')
 
 Page({
-  data: { id: '', sheetOpen: false },
-  onLoad(options) {
-    this.setData({ id: options.id || '' })
+  data: { id: '', recipeId: '', sheetOpen: false, readOnly: false },
+  onLoad(options = {}) {
+    this.setData({ id: options.id || '', recipeId: options.recipeId || '', readOnly: Boolean(options.recipeId) })
   },
   onShow() {
     // 先用本地缓存把页面画出来，别为了等云同步让详情页白屏一两秒
@@ -11,11 +12,15 @@ Page({
     store.syncThen(() => this.render())
   },
   render() {
-    const dish = store.getDish(this.data.id)
+    const recipeId = this.data.recipeId
+    const recipe = recipeId ? recipes.getRecipe(recipeId) : null
+    const dish = recipe
+      ? { ...recipe, ...store.getRecipeRecordStats(recipe.id), remark: recipe.why }
+      : store.getDish(this.data.id)
     if (!dish) return
     const records = store
       .getRecords()
-      .filter(item => item.dishId === dish.id)
+      .filter(item => item.dishId === dish.id || (recipe && item.recipeId === recipe.id))
       .slice(0, 5)
       .map(item => ({ ...item, timeText: store.recordClock(item) }))
     this.setData({
@@ -47,7 +52,9 @@ Page({
     wx.navigateTo({ url: `/pages/dish-form/dish-form?id=${this.data.id}` })
   },
   eat() {
-    wx.navigateTo({ url: `/pages/record-form/record-form?dishId=${this.data.id}` })
+    const { id, recipeId } = this.data
+    const target = recipeId ? `recipeId=${encodeURIComponent(recipeId)}` : `dishId=${encodeURIComponent(id)}`
+    wx.navigateTo({ url: `/pages/record-form/record-form?${target}` })
   },
   /** 和记录页同一个动作：有坐标就跳微信内置地图，没坐标只提示不报错 */
   openPlace(e) {

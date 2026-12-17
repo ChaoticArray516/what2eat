@@ -35,6 +35,9 @@
     <view class="setting-row"><view><text class="setting-name">允许近期重复</text><text class="setting-desc">打开后最近吃过的也会出现，但概率更低</text></view><switch checked="{{settings.allowRepeat}}" color="#E85D3F" aria-label="允许近期重复" bindchange="repeatChange" /></view>
     <picker range="{{meals}}" value="{{mealIndex}}" bindchange="mealChange"><view class="setting-row"><view><text class="setting-name">默认餐次</text><text class="setting-desc">首页和记录页的默认值</text></view><text class="setting-value">{{settings.defaultMeal}} ›</text></view></picker>
   </view>
+  <view class="section-label">系统设置</view><view class="settings card">
+    <view class="setting-row"><view><text class="setting-name">取消收藏时确认</text><text class="setting-desc">开启后，从我的菜谱移除菜品前会弹出确认</text></view><switch checked="{{myDishRemoveConfirm}}" color="#E85D3F" aria-label="取消收藏时确认" bindchange="changeMyDishRemoveConfirm" /></view>
+  </view>
   <view class="section-label">数据</view><view class="settings card">
     <view class="setting-row" aria-role="button" aria-label="饮食报告，最常吃、评分走势、口味偏好" bindtap="openReport"><view><text class="setting-name">饮食报告</text><text class="setting-desc">最常吃 · 评分走势 · 口味偏好</text></view><text class="setting-value">›</text></view>
     <view class="setting-row" aria-role="button" aria-label="导出备份文件，本机已用 {{storageText}}" bindtap="exportData"><view><text class="setting-name">导出备份文件</text><text class="setting-desc">存成文件转发到微信 · 本机已用 {{storageText}}</text></view><text class="setting-value">›</text></view>

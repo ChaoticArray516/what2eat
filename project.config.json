@@ -11,7 +11,15 @@
       "disablePlugins": [],
       "outputPath": ""
     },
-    "useCompilerPlugins": false
+    "useCompilerPlugins": false,
+    "compileWorklet": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false
   },
   "compileType": "miniprogram",
   "cloudfunctionRoot": "cloudfunctions/",
@@ -19,52 +27,52 @@
   "packOptions": {
     "ignore": [
       {
-        "type": "folder",
-        "value": ".workbuddy"
+        "value": ".workbuddy",
+        "type": "folder"
       },
       {
-        "type": "folder",
-        "value": "preview"
+        "value": "preview",
+        "type": "folder"
       },
       {
-        "type": "folder",
-        "value": "docs"
+        "value": "docs",
+        "type": "folder"
       },
       {
-        "type": "file",
-        "value": "README.md"
+        "value": "README.md",
+        "type": "file"
       },
       {
-        "type": "file",
-        "value": "LICENSE"
+        "value": "LICENSE",
+        "type": "file"
       },
       {
-        "type": "file",
-        "value": ".editorconfig"
+        "value": ".editorconfig",
+        "type": "file"
       },
       {
-        "type": "file",
-        "value": ".prettierrc"
+        "value": ".prettierrc",
+        "type": "file"
       },
       {
-        "type": "file",
-        "value": ".prettierignore"
+        "value": ".prettierignore",
+        "type": "file"
       },
       {
-        "type": "file",
-        "value": "AGENTS.md"
+        "value": "AGENTS.md",
+        "type": "file"
       },
       {
-        "type": "folder",
-        "value": "scripts"
+        "value": "scripts",
+        "type": "folder"
       },
       {
-        "type": "folder",
-        "value": "artifacts"
+        "value": "artifacts",
+        "type": "folder"
       }
     ],
     "include": []
   },
-  "appid": "wxc796aa4a0b4af49e",
+  "appid": "wx993a1d008e41628b",
   "editorSetting": {}
 }

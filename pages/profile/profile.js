@@ -25,6 +25,7 @@ Page({
     reminderText: '',
     pushTip: '',
     storageText: '',
+    myDishRemoveConfirm: true,
     appVersion: version.APP_VERSION,
     tabbar: tabbar.create(3)
   },
@@ -68,6 +69,7 @@ Page({
     const usage = store.storageUsage()
     this.setData({
       settings,
+      myDishRemoveConfirm: !store.skipsMyDishRemoveConfirm(),
       nickname: settings.nickname || '微信用户',
       avatarUrl: settings.avatarFileId || '',
       reminderBadge: todayReminders,
@@ -87,6 +89,15 @@ Page({
           : '—'
       }
     })
+  },
+  changeMyDishRemoveConfirm(e) {
+    try {
+      store.setMyDishRemoveConfirm(e.detail.value)
+    } catch (error) {
+      console.error('保存取消收藏确认设置失败', error)
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
+    }
+    this.setData({ myDishRemoveConfirm: !store.skipsMyDishRemoveConfirm() })
   },
   openReport() {
     wx.navigateTo({ url: '/pages/report/report' })
