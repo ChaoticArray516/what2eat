@@ -48,6 +48,8 @@ function matchDishes(dishes, keyword) {
 Page({
   data: {
     id: '',
+    readOnly: false,
+    recordMissing: false,
     pageTitle: '记录一餐',
     saveText: '保存这餐',
     dishes: [],
@@ -86,8 +88,12 @@ Page({
   onLoad(options) {
     const query = options || {}
     const dishes = store.getDishes()
-    // 带 id 是改已有的一餐，不带是新增
+    // 带 id 时默认查看已有记录；不带 id 时仍然直接进入新增表单。
     const editing = query.id ? store.getRecord(query.id) : null
+    if (query.id && !editing) {
+      this.setData({ recordMissing: true, readOnly: true, pageTitle: '本餐评价' })
+      return
+    }
     const recipe = recipes.getRecipe(editing ? editing.recipeId || editing.dishId : query.recipeId)
     const wantedDishId = editing ? editing.dishId : query.dishId || (recipe && recipe.id)
     const chosen = dishes.find(item => item.id === wantedDishId) || null
@@ -97,9 +103,11 @@ Page({
     const date = /^\d{4}-\d{2}-\d{2}$/.test(wantedDate) && wantedDate <= todayText ? wantedDate : todayText
     // 存量记录的 0 分保持 0（未评分），不要回填成某个具体分数 —— 那等于替用户打分
     const editScore = editing ? Number(editing.score) : NaN
+    const status = editing ? editing.status || '' : '还不错'
     this.setData({
       id: editing ? editing.id : '',
-      pageTitle: editing ? '修改这一餐' : '记录一餐',
+      readOnly: Boolean(editing),
+      pageTitle: editing ? '本餐评价' : '记录一餐',
       saveText: editing ? '保存修改' : '保存这餐',
       // 页面模块常驻内存，data 里那份 today 是首次加载时算的，跨天就过期了。
       // 这里用 onLoad 现算的值覆盖，否则「今天」比实际早一天，保存会被未来日期校验拦住
@@ -108,8 +116,8 @@ Page({
       // 菜品后来被删掉时仍保留记录里的快照，不逼用户重新选一道菜
       dishId: wantedDishId || '',
       recipeId: (chosen && chosen.fromRecipe) || (recipe && recipe.id) || '',
-      dishName: chosen ? chosen.name : (editing && editing.dishName) || (recipe && recipe.name) || '',
-      dishEmoji: (chosen && chosen.emoji) || (editing && editing.dishEmoji) || (recipe && recipe.emoji) || '🍽️',
+      dishName: (editing && editing.dishName) || (chosen && chosen.name) || (recipe && recipe.name) || '',
+      dishEmoji: (editing && editing.dishEmoji) || (chosen && chosen.emoji) || (recipe && recipe.emoji) || '🍽️',
       visibleDishes: dishes.slice(0, SHEET_PAGE_SIZE).map(withMeta),
       dishMatchTotal: dishes.length,
       mealType: (editing && editing.mealType) || query.meal || store.getSettings().defaultMeal || '午餐',
@@ -117,7 +125,8 @@ Page({
       // 编辑老记录时按它原本的时间回填，没有 time 字段就从 createdAt 推
       time: store.recordClock(editing) || nowClock(),
       score: Number.isFinite(editScore) && editScore > 0 ? editScore : 0,
-      status: (editing && editing.status) || '还不错',
+      status,
+      reviewStatus: this.data.statuses.find(item => item.name === status) || null,
       remark: (editing && editing.remark) || '',
       // 老记录没有这几个字段，读出来是 undefined，落回空值即可
       placeName: (editing && editing.placeName) || '',
@@ -129,9 +138,13 @@ Page({
     // 表单用本地缓存先立起来，云端同步放后台——列表页已经同步过一轮了
     store.syncThen()
   },
+  editRecord() {
+    if (!this.data.id || !this.data.readOnly) return
+    this.setData({ readOnly: false, today: today() })
+  },
   /** 从「新建菜品」返回时把新菜自动选中，同时刷新列表 */
   onShow() {
-    if (!this.loaded) return
+    if (!this.loaded || this.data.readOnly) return
     const dishes = store.getDishes()
     const app = getApp()
     const pendingId = app.globalData ? app.globalData.pendingDishId : ''
@@ -279,6 +292,7 @@ Page({
     wx.chooseLocation(options)
   },
   async save() {
+    if (this.data.readOnly || this.data.recordMissing) return
     if (!this.data.dishId) return wx.showToast({ title: '请先选择或新建一道菜品', icon: 'none' })
     if (this.data.date > this.data.today) return wx.showToast({ title: '不能记录未来日期', icon: 'none' })
     // 两道校验都过了才补推送额度：存不下去的时候不该白多订一次。

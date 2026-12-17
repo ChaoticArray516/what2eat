@@ -55,9 +55,32 @@ async function main() {
   assert.equal(record.dishEmoji, recipe.emoji)
   assert.equal(home.formatDish(result).eatCount, 1)
   const recent = home.recentViews()[0]
-  assert.equal(recent.recipeId, recipe.id)
-  home.quickLog({ currentTarget: { dataset: recent } })
-  assert.equal(new URLSearchParams(lastUrl.split('?')[1]).get('recipeId'), recipe.id)
+  assert.equal(recent.recordId, record.id)
+  home.openRecentRecord({ currentTarget: { dataset: recent } })
+  assert.equal(new URLSearchParams(lastUrl.split('?')[1]).get('id'), record.id)
+  const homeDetailUrl = lastUrl
+  const recordsPage = mount('../../pages/records/records')
+  recordsPage.openRecordDetail({ currentTarget: { dataset: { id: record.id } } })
+  assert.equal(lastUrl, homeDetailUrl, '首页和记录页应打开同一条记录详情')
+  const review = mount('../../pages/record-form/record-form')
+  review.onLoad({ id: record.id })
+  assert.equal(review.data.readOnly, true)
+  assert.equal(review.data.pageTitle, '本餐评价')
+  review.data.remark = '只读不能保存'
+  await review.save()
+  assert.notEqual(store.getRecord(record.id).remark, review.data.remark)
+  assert.equal(review.data.reviewStatus.name, record.status)
+  const reviewWxml = readFileSync(resolve(root, 'pages/record-form/record-form.wxml'), 'utf8')
+  assert.match(reviewWxml, /bindtap="editRecord">编辑/)
+  const readOnlyMarkup = reviewWxml.split('<block wx:else>')[0]
+  assert.doesNotMatch(readOnlyMarkup, /wx:for="\{\{(?:meals|statuses)\}\}"/)
+  assert.match(reviewWxml, /bindtap="chooseMeal"/)
+  assert.match(reviewWxml, /bindtap="chooseStatus"/)
+  review.editRecord()
+  assert.equal(review.data.readOnly, false)
+  const recordWxml = readFileSync(resolve(root, 'pages/records/records.wxml'), 'utf8')
+  assert.match(recordWxml, /<text[^>]*class="meal-place-go"[^>]*catchtap="openPlace">导航<\/text>/)
+  assert.equal([...recordWxml.matchAll(/catchtap="openPlace"/g)].length, 1)
 
   home.data.filters.meal = []
   store.saveHomePick(recipe.id)

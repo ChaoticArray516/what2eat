@@ -50,13 +50,13 @@
       </view>
       <view wx:if="{{item.note}}" class="day-note" data-date="{{item.date}}" aria-role="button" aria-label="随笔：{{item.note}}" bindtap="openCheckin">{{item.note}}</view>
       <view wx:if="{{item.meals.length}}" class="meal-list">
-        <view wx:for="{{item.meals}}" wx:for-item="meal" wx:key="id" class="meal" data-id="{{meal.id}}" aria-role="button" aria-label="{{meal.mealType}}{{meal.timeText ? ' ' + meal.timeText : ''}}，{{meal.dishName}}，{{meal.score}} 分{{meal.placeName ? '，在 ' + meal.placeName : ''}}，轻点编辑，长按删除" bindtap="editRecord" bindlongpress="removeRecord">
+        <view wx:for="{{item.meals}}" wx:for-item="meal" wx:key="id" class="meal" data-id="{{meal.id}}" aria-role="button" aria-label="{{meal.mealType}}{{meal.timeText ? ' ' + meal.timeText : ''}}，{{meal.dishName}}，{{meal.score}} 分{{meal.placeName ? '，在 ' + meal.placeName : ''}}，轻点查看本餐评价，长按删除" bindtap="openRecordDetail" bindlongpress="removeRecord">
           <text class="meal-emoji">{{meal.emoji}}</text>
           <text class="meal-type">{{meal.mealType}}</text>
           <text wx:if="{{meal.timeText}}" class="meal-time">{{meal.timeText}}</text>
           <text class="meal-name">{{meal.dishName}}</text>
           <text class="meal-score">★ {{meal.score}}</text>
-          <view wx:if="{{meal.placeName}}" class="meal-place" data-name="{{meal.placeName}}" data-lat="{{meal.placeLat}}" data-lng="{{meal.placeLng}}" aria-label="{{meal.placeName}}{{meal.placeLat ? '，点一下看地图导航' : '，没存定位'}}" catchtap="openPlace"><text class="meal-place-emoji">📍</text><text class="meal-place-name">{{meal.placeName}}</text><text wx:if="{{meal.placeLat}}" class="meal-place-go">导航 ›</text></view>
+          <view wx:if="{{meal.placeName}}" class="meal-place"><text class="meal-place-emoji">📍</text><text class="meal-place-name">{{meal.placeName}}</text><text wx:if="{{meal.placeLat && meal.placeLng}}" class="meal-place-go" data-name="{{meal.placeName}}" data-lat="{{meal.placeLat}}" data-lng="{{meal.placeLng}}" aria-role="button" aria-label="导航到{{meal.placeName}}" catchtap="openPlace">导航</text></view>
         </view>
       </view>
       <view wx:else class="meal-empty">这一天还没有记录餐食</view>
@@ -67,7 +67,7 @@
   <block wx:else>
     <view wx:if="{{hits.length}}" class="search-summary">找到 {{hits.length}} 条{{hits.length >= 50 ? '，只显示最近 50 条' : ''}}</view>
     <view wx:if="{{hits.length}}" class="hit-list">
-      <view wx:for="{{hits}}" wx:key="id" class="hit card" data-id="{{item.id}}" aria-role="button" aria-label="{{item.dishName}}，{{item.dateText}} {{item.weekday}} {{item.mealType}}{{item.timeText ? ' ' + item.timeText : ''}}，{{item.score}} 分" bindtap="editRecord">
+      <view wx:for="{{hits}}" wx:key="id" class="hit card" data-id="{{item.id}}" aria-role="button" aria-label="{{item.dishName}}，{{item.dateText}} {{item.weekday}} {{item.mealType}}{{item.timeText ? ' ' + item.timeText : ''}}，{{item.score}} 分" bindtap="openRecordDetail">
         <text class="hit-emoji">{{item.emoji}}</text>
         <view class="hit-body">
           <view class="hit-line"><text class="hit-name">{{item.dishName}}</text><text class="hit-score">★ {{item.score}}</text></view>

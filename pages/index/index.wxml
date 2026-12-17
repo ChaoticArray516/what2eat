@@ -86,7 +86,7 @@
     <view wx:if="{{recentDishes.length}}" class="recent-block">
       <view class="recent-head"><text class="section-title">最近吃过</text></view>
       <view class="recent-grid">
-        <view wx:for="{{recentDishes}}" wx:key="id" class="recent-chip" data-id="{{item.id}}" data-recipe-id="{{item.recipeId}}" aria-role="button" aria-label="{{item.name}}，{{item.mealText}} {{item.agoText}}，点一下记为这一餐" bindtap="quickLog">
+        <view wx:for="{{recentDishes}}" wx:key="id" class="recent-chip" data-record-id="{{item.recordId}}" aria-role="button" aria-label="{{item.name}}，{{item.mealText}} {{item.agoText}}，查看本餐评价" bindtap="openRecentRecord">
           <text class="recent-emoji">{{item.emoji}}</text>
           <view class="recent-body"><text class="recent-name">{{item.name}}</text><text class="recent-ago">{{item.mealText}} · {{item.agoText}}</text></view>
         </view>

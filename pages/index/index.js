@@ -269,6 +269,7 @@ Page({
       if (seen.has(key)) continue
       seen.add(key)
       list.push({
+        recordId: record.id,
         id: dish ? dish.id : recipe.id,
         recipeId: dish ? '' : recipe.id,
         name: dish ? dish.name : record.dishName || recipe.name,
@@ -280,15 +281,11 @@ Page({
     }
     return list
   },
-  /** 点「最近吃过」里的一道：直接进记录页，菜品 / 餐次 / 日期都预填好 */
-  quickLog(e) {
-    const { id, recipeId } = e.currentTarget.dataset
-    if (!id) return
-    const meal = (this.data.filters.meal || [])[0] || store.getSettings().defaultMeal || '午餐'
-    const target = recipeId ? `recipeId=${encodeURIComponent(recipeId)}` : `dishId=${encodeURIComponent(id)}`
-    wx.navigateTo({
-      url: `/pages/record-form/record-form?${target}&meal=${encodeURIComponent(meal)}&date=${checkinLib.today()}`
-    })
+  /** 点「最近吃过」打开这道菜最新一餐的记录详情。 */
+  openRecentRecord(e) {
+    const { recordId } = e.currentTarget.dataset
+    if (!recordId) return
+    wx.navigateTo({ url: `/pages/record-form/record-form?id=${encodeURIComponent(recordId)}` })
   },
   /**
    * 菜品只在两种情况下换：点「开始随机选」，或者记住的那道彻底不可用

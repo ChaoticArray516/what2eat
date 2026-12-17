@@ -1,6 +1,21 @@
 <navigation-bar title="{{pageTitle}}" color="#292824" background="#F7F4ED"></navigation-bar>
 <scroll-view class="page-scroll" scroll-y type="list"><view class="page-pad form-page">
-  <view class="intro"><view class="eyebrow">MEAL LOG</view><view class="page-title">今天吃得怎么样？</view></view>
+  <view class="intro review-intro">
+    <view><view class="eyebrow">{{id || recordMissing ? '本餐评价' : 'MEAL LOG'}}</view><view class="page-title">{{id || recordMissing ? '当日心情留影' : '今天吃得怎么样？'}}</view></view>
+    <view class="review-edit" wx:if="{{readOnly && id}}" aria-role="button" aria-label="编辑本餐评价" bindtap="editRecord">编辑</view>
+  </view>
+  <view wx:if="{{recordMissing}}" class="empty card">这条用餐记录已不存在</view>
+  <view wx:elif="{{readOnly}}" class="form-card card">
+    <view class="field"><view class="label">吃了什么</view><view class="picker-value"><view class="picker-dish"><text class="picker-emoji">{{dishEmoji}}</text><text>{{dishName || '未记录菜品'}}</text></view></view></view>
+    <view class="field"><view class="label">日期</view><view class="picker-value">{{date}}</view></view>
+    <view class="field"><view class="label">具体时间</view><view class="picker-value">{{time || '未记录'}}</view></view>
+    <view class="field"><view class="label">餐次</view><view class="picker-value">{{mealType || '未记录'}}</view></view>
+    <view class="field score-field"><view class="score-head"><view class="label">这一餐打几分</view><view class="score-number {{score ? '' : 'unrated'}}">{{score ? '★ ' + score : '未评分'}}</view></view><slider min="0" max="5" step="0.5" value="{{score}}" activeColor="#E8A52A" backgroundColor="#E9E4DA" block-color="#FFFDF8" block-size="24" disabled="{{true}}" /></view>
+    <view class="field"><view class="label">饮食状态</view><view wx:if="{{reviewStatus}}" class="status active"><text class="status-emoji">{{reviewStatus.emoji}}</text><text>{{reviewStatus.name}}</text></view><view wx:else class="picker-value">{{status || '未记录'}}</view></view>
+    <view class="field"><view class="label">在哪吃的</view><view class="picker-value">{{placeName || '未记录地点'}}</view><view wx:if="{{placeAddr && placeAddr !== placeName}}" class="place-addr">{{placeAddr}}</view></view>
+    <view class="field no-border"><view class="label">随手记两句</view><view class="review-remark">{{remark || '还没有备注'}}</view></view>
+  </view>
+  <block wx:else>
   <view class="form-card card">
     <view class="field"><view class="label">吃了什么</view><view class="picker-value" aria-role="button" aria-label="{{dishId ? '已选 ' + dishName + '，点击更换' : '选择菜品'}}" bindtap="toggleDishSheet"><view class="picker-dish"><text wx:if="{{dishEmoji}}" class="picker-emoji">{{dishEmoji}}</text><text>{{dishId ? dishName : '选择菜品'}}</text></view><text class="picker-hint">{{dishSheetOpen ? '收起' : (dishId ? '更换 ›' : '选择 ›')}}</text></view><view wx:if="{{dishSheetOpen}}" class="dish-sheet"><view class="sheet-search"><text class="sheet-search-icon">🔍</text><input class="sheet-search-input" value="{{dishKeyword}}" placeholder="搜索菜名、标签或分类" bindinput="dishSearch" confirm-type="search" /><text wx:if="{{dishKeyword}}" class="sheet-clear" aria-role="button" aria-label="清空菜品搜索" bindtap="clearDishKeyword">×</text></view><view class="sheet-list"><view wx:for="{{visibleDishes}}" wx:key="id" class="sheet-item {{item.id === dishId ? 'active' : ''}}" data-id="{{item.id}}" aria-role="button" aria-label="{{item.name}}，{{item.metaText}}{{item.id === dishId ? '，当前菜品' : ''}}" bindtap="chooseDish"><text class="sheet-emoji">{{item.emoji}}</text><view class="sheet-main"><text class="sheet-name">{{item.name}}</text><text class="sheet-meta">{{item.metaText}}</text></view><text wx:if="{{item.id === dishId}}" class="sheet-now">当前</text></view><view wx:if="{{!visibleDishes.length}}" class="sheet-empty">没找到匹配的菜品</view><view wx:elif="{{dishMatchTotal > visibleDishes.length}}" class="sheet-more">还有 {{dishMatchTotal - visibleDishes.length}} 道，输入关键词缩小范围</view></view><view class="sheet-new" aria-role="button" aria-label="{{dishKeyword ? '新建菜品 ' + dishKeyword : '新建菜品'}}" bindtap="createDish"><text class="sheet-new-plus">+</text><text>{{dishKeyword ? '新建「' + dishKeyword + '」' : '新建菜品'}}</text></view></view></view>
     <view class="field"><view class="label">日期</view><picker mode="date" value="{{date}}" end="{{today}}" bindchange="dateChange"><view class="picker-value"><text>{{date}}</text><text class="picker-hint">选择 ›</text></view></picker></view>
@@ -12,4 +27,5 @@
     <view class="field no-border"><view class="label">随手记两句</view><textarea placeholder="味道、店铺、心情……" value="{{remark}}" bindinput="remarkChange" maxlength="200" /></view>
   </view>
   <button class="primary-btn save-btn" bindtap="save">{{saveText}}</button>
+  </block>
 </view></scroll-view>

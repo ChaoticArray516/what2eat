@@ -530,11 +530,11 @@ Page({
       url: `/pages/checkin-form/checkin-form?date=${date}`
     })
   },
-  /** 点某一餐 → 改评分 / 备注 / 日期 / 菜品 */
-  editRecord(e) {
+  /** 点某一餐先进入只读评价。 */
+  openRecordDetail(e) {
     const id = e.currentTarget.dataset.id
     if (!id) return
-    wx.navigateTo({ url: `/pages/record-form/record-form?id=${id}` })
+    wx.navigateTo({ url: `/pages/record-form/record-form?id=${encodeURIComponent(id)}` })
   },
   /**
    * 点地点跳微信内置地图。openLocation 不在那 8 个需要声明 / 申请的地理位置接口里，
