@@ -963,19 +963,33 @@ function saveHomePick(dishId) {
   return set(KEYS.homePick, String(dishId))
 }
 
-// 每天每个餐次只保留本机成功抽出的菜，记录数即已用次数。
+// 随机次数和历史按设备本地时间分段；午夜仍属于前一天 19:00 开始的时段。
 const HOME_DRAW_LIMIT = 10
-function getHomeDraws(date, meal) {
-  const state = get(KEYS.homeDraws, null)
-  const entries = state && state.date === date && state.meals && state.meals[meal]
-  return Array.isArray(entries) ? entries.slice(0, HOME_DRAW_LIMIT) : []
+const HOME_DRAW_RESET_HOURS = [6, 8, 13, 19]
+function getHomeDrawWindow(now = new Date()) {
+  const start = new Date(now)
+  const hour = HOME_DRAW_RESET_HOURS.filter(value => value <= now.getHours()).pop()
+  if (hour === undefined) start.setDate(start.getDate() - 1)
+  start.setHours(hour === undefined ? 19 : hour, 0, 0, 0)
+
+  const next = new Date(now)
+  const nextHour = HOME_DRAW_RESET_HOURS.find(value => value > now.getHours())
+  if (nextHour === undefined) next.setDate(next.getDate() + 1)
+  next.setHours(nextHour === undefined ? 6 : nextHour, 0, 0, 0)
+  return { start: start.getTime(), next: next.getTime() }
 }
-function appendHomeDraw(date, meal, dish) {
-  if (!MEALS.includes(meal) || !dish || !dish.id) return null
-  const entries = getHomeDraws(date, meal)
-  if (entries.length >= HOME_DRAW_LIMIT) return null
+function getHomeDraws(start) {
   const state = get(KEYS.homeDraws, null)
-  const meals = state && state.date === date ? state.meals : {}
+  return state && state.start === start && Array.isArray(state.entries) ? state.entries.slice(0, HOME_DRAW_LIMIT) : []
+}
+function clearExpiredHomeDraws(start) {
+  const state = get(KEYS.homeDraws, null)
+  if (state && state.start !== start) removeKey(KEYS.homeDraws)
+}
+function appendHomeDraw(start, dish) {
+  if (!Number.isFinite(start) || !dish || !dish.id) return null
+  const entries = getHomeDraws(start)
+  if (entries.length >= HOME_DRAW_LIMIT) return null
   const next = entries.concat({
     drawNumber: entries.length + 1,
     id: dish.id,
@@ -984,8 +998,16 @@ function appendHomeDraw(date, meal, dish) {
     emoji: dish.emoji || '🍽️',
     recommend: !!dish.__recommend
   })
-  set(KEYS.homeDraws, { date, meals: { ...meals, [meal]: next } })
+  set(KEYS.homeDraws, { start, entries: next })
   return next
+}
+
+function markHomeDrawFavorite(start, dish, starred) {
+  const entries = getHomeDraws(start)
+  const recipeId = dish.recommend ? dish.id : dish.fromRecipe
+  const match = entry => entry.id === dish.id || (recipeId && entry.recipeId === recipeId)
+  if (!entries.some(match)) return
+  set(KEYS.homeDraws, { start, entries: entries.map(entry => (match(entry) ? { ...entry, starredThisWindow: starred } : entry)) })
 }
 
 /** 全部记录，按日期倒序（跨所有年份分片合并后排序） */
@@ -2490,8 +2512,11 @@ module.exports = {
   getHomePick,
   saveHomePick,
   HOME_DRAW_LIMIT,
+  getHomeDrawWindow,
   getHomeDraws,
+  clearExpiredHomeDraws,
   appendHomeDraw,
+  markHomeDrawFavorite,
   getRecords,
   getRecord,
   saveRecord,

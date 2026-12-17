@@ -434,16 +434,35 @@ page {
 .draw-panel-close {
   margin: 16rpx 0 0 auto;
 }
+.draw-history-section + .draw-history-section {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--c-line);
+}
+.draw-history-section-title {
+  margin-bottom: 8rpx;
+  color: var(--c-text);
+  font-size: 26rpx;
+  font-weight: 700;
+}
+.draw-history-section-empty {
+  color: var(--c-text-2);
+  font-size: 23rpx;
+}
 .draw-history-grid {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
+  width: 100%;
 }
 .draw-history-item {
   display: flex;
+  flex: 0 0 20%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 20%;
+  min-width: 0;
   min-height: 104rpx;
   padding: 8rpx;
   box-sizing: border-box;
@@ -821,10 +840,6 @@ page {
   align-items: baseline;
   justify-content: space-between;
   margin-bottom: 16rpx;
-}
-.recent-hint {
-  color: #b4b0a6;
-  font-size: 21rpx;
 }
 .recent-grid {
   display: flex;

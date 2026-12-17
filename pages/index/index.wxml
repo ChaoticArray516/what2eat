@@ -5,6 +5,18 @@
     <text>抽到的菜品</text>
   </button>
 </template>
+<template name="draw-history-group">
+  <view class="draw-history-section">
+    <view class="draw-history-section-title">{{title}}</view>
+    <view wx:if="{{entries.length}}" class="draw-history-grid">
+      <view wx:for="{{entries}}" wx:key="drawNumber" class="draw-history-item" data-index="{{item.historyIndex}}" aria-role="button" aria-label="第 {{item.drawNumber}} 次，{{item.name}}" bindtap="selectDrawHistory">
+        <text class="draw-history-icon">{{item.emoji}}</text>
+        <text class="draw-history-name">{{item.name}}</text>
+      </view>
+    </view>
+    <view wx:else class="draw-history-section-empty">{{emptyText}}</view>
+  </view>
+</template>
 <navigation-bar title="偏食记" back="{{false}}" color="#292824" background="#F7F4ED"></navigation-bar>
 <scroll-view class="scrollarea" scroll-y type="list">
   <view class="page-pad home">
@@ -66,13 +78,13 @@
         </button>
         <view wx:if="{{!rolling}}" class="secondary-actions">
           <button class="detail-entry" bindtap="viewDetail">查看详情 ›</button>
-          <template is="draw-history-entry" data="{{drawHistory}}" />
+          <template is="draw-history-entry" data="{{drawHistory: drawHistory}}" />
         </view>
       </view>
-      <view wx:else class="no-result card"><view class="food-emoji">🥢</view><view class="food-name">没有符合条件的菜</view><view class="muted tip">试试减少筛选条件，或去菜谱添加新菜品</view><button class="ghost-btn" bindtap="clearFilters">清空条件</button><button class="dice-btn" bindtap="handlePick">{{remainingDraws ? '开始随机选 · ' + remainingDraws : '本餐随机次数已耗尽'}}</button><view class="secondary-actions" wx:if="{{drawHistory.length}}"><template is="draw-history-entry" data="{{drawHistory}}" /></view></view>
+      <view wx:else class="no-result card"><view class="food-emoji">🥢</view><view class="food-name">没有符合条件的菜</view><view class="muted tip">试试减少筛选条件，或去菜谱添加新菜品</view><button class="ghost-btn" bindtap="clearFilters">清空条件</button><button class="dice-btn" bindtap="handlePick">{{remainingDraws ? '开始随机选 · ' + remainingDraws : '本餐随机次数已耗尽'}}</button><view class="secondary-actions" wx:if="{{drawHistory.length}}"><template is="draw-history-entry" data="{{drawHistory: drawHistory}}" /></view></view>
     </view>
     <view wx:if="{{recentDishes.length}}" class="recent-block">
-      <view class="recent-head"><text class="section-title">最近吃过</text><text class="recent-hint">点一下直接记这一餐</text></view>
+      <view class="recent-head"><text class="section-title">最近吃过</text></view>
       <view class="recent-grid">
         <view wx:for="{{recentDishes}}" wx:key="id" class="recent-chip" data-id="{{item.id}}" data-recipe-id="{{item.recipeId}}" aria-role="button" aria-label="{{item.name}}，{{item.mealText}} {{item.agoText}}，点一下记为这一餐" bindtap="quickLog">
           <text class="recent-emoji">{{item.emoji}}</text>
@@ -95,12 +107,8 @@
   <view wx:else class="draw-panel">
     <view class="draw-panel-title">刚才随机到的菜品</view>
     <view class="draw-panel-note">{{drawHistory.length ? '点击任意一道，回到首页菜品卡片' : '本餐还没随机到菜品'}}</view>
-    <view wx:if="{{drawHistory.length}}" class="draw-history-grid">
-      <button wx:for="{{drawHistory}}" wx:key="drawNumber" class="draw-history-item" data-index="{{index}}" aria-label="第 {{index + 1}} 次，{{item.name}}" bindtap="selectDrawHistory">
-        <text class="draw-history-icon">{{item.emoji}}</text>
-        <text class="draw-history-name">{{item.name}}</text>
-      </button>
-    </view>
+    <template is="draw-history-group" data="{{title: '本次收藏的菜品', entries: favoriteDraws, emptyText: '本次还没有收藏菜品'}}" />
+    <template is="draw-history-group" data="{{title: '其他菜品', entries: otherDraws, emptyText: '没有其他抽到的菜品'}}" />
     <button class="draw-panel-secondary draw-panel-close" bindtap="closeDrawHistory">关闭</button>
   </view>
 </view>

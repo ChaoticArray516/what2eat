@@ -96,6 +96,8 @@ Page({
     dish: null,
     remainingDraws: store.HOME_DRAW_LIMIT,
     drawHistory: [],
+    favoriteDraws: [],
+    otherDraws: [],
     historyOpen: false,
     drawLimitOpen: false,
     filterOpen: false,
@@ -147,6 +149,7 @@ Page({
   onShow() {
     // 先把本地缓存画出来，切 tab 不再等云端往返
     this.render()
+    this.scheduleDrawReset()
     // 顺手探一下「总是保持以上选择」的勾选状态：静默补推送额度靠它做判据，
     // 放 onShow 是因为这里不挑手势，塞进 tap 会把订阅调用挤出点击窗口
     subscribe.refreshState()
@@ -155,12 +158,47 @@ Page({
   currentMeal(filters = this.data.filters, settings = store.getSettings()) {
     return (filters.meal || [])[0] || settings.defaultMeal || '午餐'
   },
+  homeDrawWindow() {
+    return store.getHomeDrawWindow()
+  },
+  scheduleDrawReset() {
+    this.stopDrawReset()
+    const { next } = this.homeDrawWindow()
+    this.drawResetTimer = setTimeout(() => {
+      this.drawResetTimer = null
+      this.refreshDrawWindow()
+      this.scheduleDrawReset()
+    }, Math.max(1, next - Date.now()))
+  },
+  stopDrawReset() {
+    if (this.drawResetTimer != null) clearTimeout(this.drawResetTimer)
+    this.drawResetTimer = null
+  },
+  refreshDrawWindow(start = this.homeDrawWindow().start) {
+    const changed = this.drawWindowStart !== start
+    this.drawWindowStart = start
+    if (changed) {
+      store.clearExpiredHomeDraws(start)
+      this.stopRolling()
+      this.setData({ historySelection: false, drawLimitOpen: false })
+    }
+    const entries = store.getHomeDraws(start)
+    this.setData(this.drawView(entries))
+    return entries
+  },
   drawView(entries) {
-    return { remainingDraws: store.HOME_DRAW_LIMIT - entries.length, drawHistory: entries }
+    const favoriteDraws = []
+    const otherDraws = []
+    entries.forEach((entry, index) => {
+      const owned = entry.recommend ? store.getRecipeFavorite(entry.id) : store.getDish(entry.id)
+      const starred = entry.starredThisWindow && owned && (entry.recommend || owned.starred)
+      ;(starred ? favoriteDraws : otherDraws).push({ ...entry, historyIndex: index })
+    })
+    return { remainingDraws: store.HOME_DRAW_LIMIT - entries.length, drawHistory: entries, favoriteDraws, otherDraws }
   },
   openDrawHistory() {
-    const entries = store.getHomeDraws(checkinLib.today(), this.currentMeal())
-    this.setData({ ...this.drawView(entries), drawLimitOpen: false, historyOpen: true })
+    this.refreshDrawWindow()
+    this.setData({ drawLimitOpen: false, historyOpen: true })
   },
   closeDrawHistory() {
     this.setData({ historyOpen: false })
@@ -176,6 +214,9 @@ Page({
     return recipe ? { ...recipe, __recommend: true } : null
   },
   selectDrawHistory(e) {
+    const visibleStart = this.drawWindowStart
+    this.refreshDrawWindow()
+    if (visibleStart !== this.drawWindowStart) return
     const entry = this.data.drawHistory[Number(e.currentTarget.dataset.index)]
     if (!entry) return
     const dish = this.resolveDrawEntry(entry)
@@ -192,9 +233,9 @@ Page({
     const dishes = store.getDishes()
     const records = store.getRecords()
     const filters = this.data.filters
+    this.refreshDrawWindow()
     this.setData({
       settings,
-      ...this.drawView(store.getHomeDraws(checkinLib.today(), this.currentMeal(filters, settings))),
       filters,
       filterCount: countFilters(filters),
       candidateCount: this.getCandidates({ dishes }).length,
@@ -294,7 +335,9 @@ Page({
     if (!result) return this.setData({ dish: null, rolling: false })
     if (options && options.draw) {
       try {
-        const entries = store.appendHomeDraw(options.draw.date, options.draw.meal, result)
+        const start = this.homeDrawWindow().start
+        if (start !== options.draw.start) return this.refreshDrawWindow(start)
+        const entries = store.appendHomeDraw(start, result)
         if (!entries) return this.setData({ rolling: false, rollingDish: null, drawLimitOpen: true })
         this.setData({ ...this.drawView(entries), drawLimitOpen: entries.length === store.HOME_DRAW_LIMIT })
       } catch (error) {
@@ -352,9 +395,11 @@ Page({
     wx.navigateTo({ url })
   },
   onHide() {
+    this.stopDrawReset()
     this.stopRolling()
   },
   onUnload() {
+    this.stopDrawReset()
     this.stopRolling()
   },
   toggleFilters() {
@@ -377,10 +422,10 @@ Page({
   },
   /** 筛选变了：重算计数与高亮；当前没有菜才补抽一张，换菜只归「开始随机选」管 */
   applyFilters(filters) {
+    this.refreshDrawWindow()
     this.setData({
       filters,
       historySelection: false,
-      ...this.drawView(store.getHomeDraws(checkinLib.today(), this.currentMeal(filters))),
       filterCount: countFilters(filters),
       candidateCount: this.getCandidates({ filters }).length,
       ...filterChoices(filters)
@@ -463,11 +508,10 @@ Page({
   },
   handlePick() {
     if (this.data.rolling) return
-    const draw = { date: checkinLib.today(), meal: this.currentMeal() }
-    const entries = store.getHomeDraws(draw.date, draw.meal)
-    const view = this.drawView(entries)
-    this.setData(view)
-    if (!view.remainingDraws) return this.setData({ drawLimitOpen: true })
+    const draw = this.homeDrawWindow()
+    const entries = this.refreshDrawWindow(draw.start)
+    if (entries.length >= store.HOME_DRAW_LIMIT) return this.setData({ drawLimitOpen: true })
+    if (this.drawResetTimer != null) this.scheduleDrawReset()
     const drawn = new Set(entries.map(item => item.id))
     const drawnRecipes = new Set(entries.map(item => item.recipeId || (item.recommend ? item.id : '')))
     const drawnNames = new Set(entries.map(item => store.nameKey(item.name)))
@@ -514,12 +558,14 @@ Page({
     const dish = this.data.dish
     if (!dish || this.data.rolling || this.favoriteBusy) return
     this.favoriteBusy = true
+    const start = this.homeDrawWindow().start
     try {
       if (!dish.recommend) {
         const owned = store.getDish(dish.id)
         if (!owned) return
         const starred = !owned.starred
         await store.saveDish({ id: owned.id, starred })
+        store.markHomeDrawFavorite(start, dish, starred)
         wx.showToast({ title: starred ? '已收藏' : '已取消收藏', icon: 'none' })
         this.render()
         return
@@ -527,6 +573,7 @@ Page({
       const favorite = store.getRecipeFavorite(dish.id)
       if (favorite) {
         await store.deleteDish(favorite.id)
+        store.markHomeDrawFavorite(start, dish, false)
         wx.showToast({ title: '已取消收藏', icon: 'none' })
       } else {
         const result = await store.saveFromRecipe(dish.id)
@@ -534,6 +581,7 @@ Page({
           wx.showToast({ title: result.reason === 'exists' ? '菜谱里已有同名菜' : '收藏失败，请重试', icon: 'none' })
           return
         }
+        store.markHomeDrawFavorite(start, dish, true)
         wx.showToast({ title: '已收藏' })
       }
       this.render()

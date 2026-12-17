@@ -113,8 +113,15 @@ async function main() {
 }
 
 async function testDrawHistory() {
-  const dates = require('../../utils/checkin')
-  const savedToday = dates.today
+  let now = new Date(2026, 11, 17, 12, 59, 59)
+  const clock = () => store.getHomeDrawWindow(now)
+  const start = (day, hour) => new Date(2026, 11, day, hour).getTime()
+  const boundaries = [[17, 0, 16, 19, 17, 6], [17, 6, 17, 6, 17, 8], [17, 8, 17, 8, 17, 13], [17, 13, 17, 13, 17, 19], [17, 19, 17, 19, 18, 6]]
+  for (const [day, hour, startDay, startHour, nextDay, nextHour] of boundaries) {
+    assert.deepEqual(store.getHomeDrawWindow(new Date(2026, 11, day, hour)), {
+      start: start(startDay, startHour), next: start(nextDay, nextHour)
+    })
+  }
   const originalSetTimeout = global.setTimeout
   const originalClearTimeout = global.clearTimeout
   const timers = new Map()
@@ -129,15 +136,19 @@ async function testDrawHistory() {
     }
   }
   try {
-    dates.today = () => '2026-12-17'
     const page = mount('../../pages/index/index')
+    page.homeDrawWindow = clock
     page.render()
     assert.equal(page.data.remainingDraws, 10)
     assert.equal(page.data.drawHistory.length, 0, '初始卡片不计入点击记录')
-    const meal = page.currentMeal()
     page.handlePick()
     flush()
     const first = page.data.dish
+    assert.equal(page.data.favoriteDraws.length, 0)
+    await page.toggleFavorite()
+    assert.equal(page.data.favoriteDraws[0].id, first.id)
+    await page.toggleFavorite()
+    assert.equal(page.data.favoriteDraws.length, 0, '取消收藏后回到其他菜品')
     const normalCandidates = page.getCandidates
     page.getCandidates = () => [{ ...first, id: 'alternate-id', name: ` ${first.name} ` }]
     page.handlePick()
@@ -175,24 +186,44 @@ async function testDrawHistory() {
     page.selectDrawHistory({ currentTarget: { dataset: { index: 0 } } })
     assert.equal(page.data.historyOpen, false)
     assert.equal(page.data.dish.id, page.data.drawHistory[0].id)
+    const bookmarked = page.data.dish
+    await page.toggleFavorite()
+    page.openDrawHistory()
+    assert.equal(page.data.favoriteDraws[0].id, bookmarked.id)
+    assert.equal(page.data.otherDraws.length, 9)
+    page.selectDrawHistory({ currentTarget: { dataset: { index: page.data.favoriteDraws[0].historyIndex } } })
+    assert.equal(page.data.dish.id, bookmarked.id, '收藏分组仍能按原索引选择')
     const reopened = mount('../../pages/index/index')
+    reopened.homeDrawWindow = clock
     reopened.render()
     assert.equal(reopened.data.remainingDraws, 0, '重新进首页不能重置本餐')
     assert.equal(reopened.data.drawHistory.length, 10)
-    const other = store.MEALS.find(item => item !== meal)
-    assert.ok(other)
+    const other = store.MEALS.find(item => item !== page.currentMeal())
     page.applyFilters({ ...page.data.filters, meal: [other] })
-    assert.equal(page.data.remainingDraws, 10, '换餐次有独立额度')
-    const getCandidates = page.getCandidates
+    assert.equal(page.data.remainingDraws, 0, '同一时段换餐次不重置')
+    now = new Date(2026, 11, 17, 13)
+    reopened.openDrawHistory()
+    assert.equal(reopened.data.remainingDraws, 10)
+    assert.equal(reopened.data.drawHistory.length, 0)
+    assert.equal(reopened.data.favoriteDraws.length, 0)
+    assert.equal(reopened.data.otherDraws.length, 0)
+    assert.ok(bookmarked.recommend ? store.getRecipeFavorite(bookmarked.id) : store.getDish(bookmarked.id).starred, '清空历史不删除收藏')
+    for (const [at, after] of [[new Date(2026, 11, 17, 19), new Date(2026, 11, 18, 0)], [new Date(2026, 11, 18, 6), new Date(2026, 11, 18, 7)]]) {
+      now = at
+      reopened.refreshDrawWindow()
+      assert.equal(reopened.data.remainingDraws, 10)
+      store.appendHomeDraw(clock().start, first)
+      now = after
+      reopened.refreshDrawWindow()
+      assert.equal(reopened.data.remainingDraws, 9, '段内含午夜不重置')
+    }
+    now = new Date(2026, 11, 18, 8)
+    reopened.refreshDrawWindow()
+    assert.equal(reopened.data.remainingDraws, 10)
     page.getCandidates = () => []
     page.handlePick()
     assert.equal(page.data.remainingDraws, 10, '无候选时不扣次数')
     assert.equal(page.data.drawHistory.length, 0)
-    page.getCandidates = getCandidates
-    assert.equal(store.getHomeDraws(dates.today(), meal).length, 10)
-    dates.today = () => '2026-12-18'
-    reopened.render()
-    assert.equal(reopened.data.remainingDraws, 10, '跨日恢复默认次数')
     const wxml = readFileSync(resolve(root, 'pages/index/index.wxml'), 'utf8')
     assert.match(wxml, /class="food-emoji food-detail-entry"[^>]*bindtap="viewDetail"/)
     assert.match(wxml, /bindtap="viewDetail">查看详情/)
@@ -204,7 +235,6 @@ async function testDrawHistory() {
   } finally {
     global.setTimeout = originalSetTimeout
     global.clearTimeout = originalClearTimeout
-    dates.today = savedToday
   }
 }
 async function testMyDishesRemoval() {
