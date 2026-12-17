@@ -1,6 +1,7 @@
 const store = require('../../utils/store')
 const repository = require('../../utils/recipe_repository')
 const { clampServings, scaleIngredients } = require('../../utils/recipe_scale')
+const { recipeIconPath, cookwareIconPath } = require('../../utils/recipe_visuals')
 
 function difficultyText(value) {
   return ({ 1: '简单', 2: '中等', 3: '进阶' })[Number(value)] || '未标注'
@@ -22,6 +23,7 @@ Page({
     completedSteps: {},
     keepScreenOn: false,
     locked: false,
+    favorited: false,
     attributionMode: 'anonymous',
     submittingRecipe: false,
     submissionMessage: ''
@@ -36,6 +38,7 @@ Page({
   },
   onShow() {
     if (this.data.kind === 'public') {
+      this.setData({ favorited: store.isRecipeFavorite(this.data.recipeId) })
       if (this.data.status === 'ready' && this.data.keepScreenOn) this.setScreenOn(true)
       return
     }
@@ -51,6 +54,8 @@ Page({
       const recipe = {
         ...result.recipe,
         emoji: result.recipe.emoji || '🍳',
+        iconPath: recipeIconPath(result.recipe),
+        cookwareIconPath: cookwareIconPath(result.recipe.cookwareHint),
         difficultyText: difficultyText(result.recipe.difficulty),
         sourceText: result.source === 'cache' ? '本地缓存' : '云端菜谱'
       }
@@ -64,7 +69,8 @@ Page({
         prepSteps: Array.isArray(recipe.prepSteps) ? recipe.prepSteps : [],
         cookSteps: this.stepViews(recipe.cookSteps),
         pitfallTips: Array.isArray(recipe.pitfallTips) ? recipe.pitfallTips : [],
-        locked: Boolean(lockedItem)
+        locked: Boolean(lockedItem),
+        favorited: store.isRecipeFavorite(recipeId)
       })
       return result
     } catch (error) {
@@ -140,6 +146,12 @@ Page({
   },
   onUnload() {
     this.setScreenOn(false, false)
+  },
+  toggleFavorite() {
+    if (!this.recipe || this.data.kind !== 'public') return
+    const result = store.toggleRecipeFavorite(this.data.recipeId)
+    this.setData({ favorited: result.favorited })
+    wx.showToast({ title: result.favorited ? '已收藏' : '已取消收藏', icon: 'none' })
   },
   toggleMenu() {
     if (!this.recipe) return

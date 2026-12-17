@@ -1,3 +1,5 @@
+const { recipeIconPath } = require('./recipe_visuals')
+
 const EAT_MODE_BY_TYPE = { 自己做: 'home_cook', 外卖: 'takeout', 堂食: 'dine_in' }
 const EAT_TYPE_BY_MODE = { home_cook: '自己做', takeout: '外卖', dine_in: '堂食' }
 const SOURCE_PRIORITY = { personal: 3, public: 2, recommend: 1 }
@@ -38,7 +40,7 @@ function normalize(item, fields) {
 
 function normalizePublicRecipe(item) {
   const recipeId = String((item && (item.recipeId || item.id)) || '').trim()
-  return normalize(item, { id: recipeId, candidateKey: `recipe:${recipeId}`, sourceType: 'public', recipeId })
+  return { ...normalize(item, { id: recipeId, candidateKey: `recipe:${recipeId}`, sourceType: 'public', recipeId }), iconPath: recipeIconPath(item) }
 }
 
 function normalizeDish(item) {

@@ -8,7 +8,8 @@ page {
   flex-direction: column;
 }
 .detail-page {
-  padding-bottom: 60rpx;
+  padding-bottom: 160rpx;
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
 }
 .hero {
   text-align: center;
@@ -36,6 +37,10 @@ page {
 }
 .hero-emoji {
   font-size: 130rpx;
+}
+.hero-food-icon {
+  width: 120rpx;
+  height: 120rpx;
 }
 .dish-name {
   margin: 8rpx 0 10rpx;
@@ -393,9 +398,34 @@ page {
   border-radius: 24rpx;
   font-size: 27rpx;
 }
-.lock-btn {
+.detail-actions {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  gap: 16rpx;
+  padding: 20rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: var(--c-bg);
+  border-top: 1rpx solid var(--c-line);
+}
+.detail-actions .favorite-btn,
+.detail-actions .lock-btn {
+  min-width: 0;
   min-height: 96rpx;
-  margin-top: 20rpx;
+  margin: 0;
+}
+.detail-actions .favorite-btn {
+  flex: 0.8;
+}
+.detail-actions .favorite-btn.active {
+  background: var(--c-brand-soft);
+  color: var(--c-brand-dark);
+}
+.detail-actions .lock-btn {
+  flex: 1.2;
 }
 .action-mask {
   position: fixed;

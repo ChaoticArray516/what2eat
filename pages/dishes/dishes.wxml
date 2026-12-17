@@ -46,7 +46,7 @@
     <block wx:else>
       <view wx:if="{{followList.length}}" class="dish-list">
         <view wx:for="{{followList}}" wx:key="id" class="dish-card card follow-card" data-id="{{item.id}}" aria-role="button" aria-label="{{item.name}}，{{item.category}}，{{item.cookTimeMin || '耗时待定'}}，打开跟做详情" bindtap="openFollowRecipe">
-          <image class="dish-emoji follow-emoji follow-icon" src="/images/cookware/pot.svg" mode="aspectFit" />
+          <image class="dish-emoji follow-emoji follow-icon" src="{{item.iconPath}}" mode="aspectFit" />
           <view class="dish-main"><view class="dish-name">{{item.name}}</view><view class="dish-meta">{{item.category}} · {{item.cookTimeMin ? item.cookTimeMin + ' 分钟' : '耗时待定'}}</view><view class="follow-caption">配料 · 火候 · 步骤 · 防翻车</view></view>
           <text class="arrow">›</text>
         </view>

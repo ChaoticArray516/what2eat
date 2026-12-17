@@ -34,7 +34,8 @@
         <block wx:if="{{item.candidate}}">
           <view class="slot-main">
             <text class="slot-index">{{index + 1}}</text>
-            <view class="food-emoji">{{item.candidate.emoji}}</view>
+            <image wx:if="{{item.candidate.sourceType === 'public'}}" class="food-icon" src="{{item.candidate.iconPath}}" mode="aspectFit" />
+            <view wx:else class="food-emoji">{{item.candidate.emoji}}</view>
             <view class="slot-copy">
               <view class="food-name">{{item.candidate.name}}</view>
               <view class="meta">{{item.candidate.category}} · {{item.candidate.cookTimeMin ? item.candidate.cookTimeMin + ' 分钟' : '耗时待定'}} · {{item.candidate.sourceType === 'public' ? '公共菜谱' : item.candidate.sourceType === 'personal' ? '我的私房菜' : '推荐菜谱'}}</view>

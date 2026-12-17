@@ -2,6 +2,7 @@ const { scaleIngredients } = require('./recipe_scale')
 
 const AISLE_ORDER = ['蔬菜菌菇', '肉禽蛋奶', '干货调料', '主食其他']
 const SOURCE_COLORS = ['#E85D3F', '#2E9E5B', '#D99A20', '#3B82F6']
+const PANTRY_NAMES = new Set(['盐', '油', '食用油', '生抽', '老抽', '料酒', '白糖', '醋', '淀粉', '胡椒粉'])
 
 function buildSourceLegend(menuItems) {
   return (Array.isArray(menuItems) ? menuItems : []).map((item, index) => ({
@@ -100,6 +101,7 @@ function mergeIngredients(recipes, servingsMap, options) {
         displayName: item.displayName,
         aisle: item.aisle,
         aisleUnknown: item.aisleUnknown,
+        pantry: PANTRY_NAMES.has(item.normName),
         amountText: amountParts.join(' + ') || '用量待核',
         recipeIds: item.recipeIds,
         sources: item.sources,

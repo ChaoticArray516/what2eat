@@ -21,7 +21,7 @@
 
   <view wx:if="{{status === 'ready' && kind === 'public'}}" class="page-pad detail-page">
     <view class="hero card">
-      <view class="hero-emoji">{{recipe.emoji}}</view>
+      <image class="hero-food-icon" src="{{recipe.iconPath}}" mode="aspectFit" />
       <view class="dish-name">{{recipe.name}}</view>
       <view class="muted">{{recipe.category}} · {{recipe.sourceText}}</view>
       <view wx:if="{{recipe.tags.length}}" class="tag-wrap"><text wx:for="{{recipe.tags}}" wx:key="*this" class="pill">{{item}}</text></view>
@@ -36,7 +36,7 @@
     </view>
 
     <view wx:if="{{recipe.cookwareHint}}" class="cookware card">
-      <image class="cookware-icon" src="/images/cookware/pot.svg" mode="aspectFit" />
+      <image class="cookware-icon" src="{{recipe.cookwareIconPath}}" mode="aspectFit" />
       <view class="cookware-copy"><text class="section-title">建议锅具</text><text class="cookware-name">{{recipe.cookwareHint}}</text></view>
     </view>
 
@@ -77,7 +77,10 @@
     </view>
 
     <button class="screen-toggle" aria-pressed="{{keepScreenOn}}" bindtap="toggleKeepScreen">{{keepScreenOn ? '✓ 已开启防熄屏' : '开启防熄屏，边做边看'}}</button>
-    <button class="primary-btn lock-btn" bindtap="toggleMenu">{{locked ? '✓ 已锁定到今日菜单，点按移除' : '锁定到今日菜单'}}</button>
+    <view class="detail-actions">
+      <button class="ghost-btn favorite-btn {{favorited ? 'active' : ''}}" aria-pressed="{{favorited}}" bindtap="toggleFavorite">{{favorited ? '✓ 已收藏' : '☆ 收藏'}}</button>
+      <button class="primary-btn lock-btn" bindtap="toggleMenu">{{locked ? '✓ 已锁定，点按移除' : '锁定到今日菜单'}}</button>
+    </view>
   </view>
 
   <view wx:if="{{status === 'ready' && kind === 'personal' && dish}}" class="page-pad detail-page">

@@ -1081,6 +1081,11 @@ page {
   font-size: 44rpx;
   line-height: 1.2;
 }
+.food-icon {
+  flex: none;
+  width: 56rpx;
+  height: 56rpx;
+}
 .slot-copy {
   flex: 1;
   min-width: 0;

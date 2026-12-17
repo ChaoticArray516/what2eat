@@ -24,6 +24,7 @@ const KEYS = {
   todayMenu: 'wte_today_menu_v1',
   weeklyPlan: 'wte_weekly_plan_v1',
   shoppingOwned: 'wte_shopping_owned_v1',
+  recipeFavorites: 'wte_recipe_favorites_v1',
   // 本机已删、云端还没删掉的条目（删除墓碑），见 applyTombstones
   tombstones: 'wte_tombstones_v1',
   // 订阅授权成功但当时离线、还没记到云端的推送额度增量，见 flushQuotaPending
@@ -931,6 +932,26 @@ function findOwnedDish(recipe) {
   if (!recipe) return undefined
   const target = nameKey(recipe.name)
   return getDishes().find(item => (item.fromRecipe && item.fromRecipe === recipe.id) || nameKey(item.name) === target)
+}
+
+function getFavoriteRecipeIds() {
+  const value = wx.getStorageSync(KEYS.recipeFavorites)
+  if (!Array.isArray(value)) return []
+  return [...new Set(value.filter(item => typeof item === 'string').map(item => item.trim()).filter(Boolean))]
+}
+
+function isRecipeFavorite(recipeId) {
+  const id = String(recipeId || '').trim()
+  return Boolean(id) && getFavoriteRecipeIds().includes(id)
+}
+
+function toggleRecipeFavorite(recipeId) {
+  const id = String(recipeId || '').trim()
+  if (!id) return { favorited: false, recipeId: '' }
+  const current = getFavoriteRecipeIds()
+  const favorited = !current.includes(id)
+  set(KEYS.recipeFavorites, favorited ? current.concat(id) : current.filter(item => item !== id))
+  return { favorited, recipeId: id }
 }
 
 // ---------- 首页当前显示的那道菜 ----------
@@ -2660,6 +2681,9 @@ module.exports = {
   saveFromRecipe,
   ownedRecipeKeys,
   isRecipeOwned,
+  getFavoriteRecipeIds,
+  isRecipeFavorite,
+  toggleRecipeFavorite,
   getHomePick,
   saveHomePick,
   getHomeRules,

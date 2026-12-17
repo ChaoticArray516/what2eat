@@ -9,6 +9,9 @@ Page({
   data: {
     items: [],
     groups: [],
+    displayGroups: [],
+    pantryGroup: { aisle: '常备调料', items: [] },
+    pantryCollapsed: true,
     legend: [],
     empty: true,
     status: 'idle',
@@ -49,7 +52,7 @@ Page({
     const menuItems = store.getTodayMenu()
     if (!menuItems.length) {
       this.loadedRecipes = []
-      this.setData({ items: [], groups: [], legend: [], empty: true, status: 'ready', loadErrors: [], loadErrorPreview: [], hiddenErrorCount: 0, missingItems: [], missingText: '' })
+      this.setData({ items: [], groups: [], displayGroups: [], pantryGroup: { aisle: '常备调料', items: [] }, legend: [], empty: true, status: 'ready', loadErrors: [], loadErrorPreview: [], hiddenErrorCount: 0, missingItems: [], missingText: '' })
       return
     }
     this.setData({ items: menuItems, empty: false, status: 'loading', loadErrors: [], missingItems: [] })
@@ -92,11 +95,21 @@ Page({
         dimmed: Boolean(active) && !item.sources.some(source => source.candidateKey === active)
       }))
     }))
+    const pantryItems = visibleGroups.flatMap(group => group.items).filter(item => item.pantry)
+    const displayGroups = visibleGroups.map(group => ({
+      ...group,
+      items: group.items.filter(item => !item.pantry)
+    })).filter(group => group.items.length)
     this.setData({
       groups: visibleGroups,
+      displayGroups,
+      pantryGroup: { aisle: '常备调料', items: pantryItems },
       legend: shopping.buildSourceLegend(menuItems).map(item => ({ ...item, active: item.candidateKey === active })),
       items: menuItems
     })
+  },
+  togglePantry() {
+    this.setData({ pantryCollapsed: !this.data.pantryCollapsed })
   },
   async adjustServings(e) {
     const id = e.currentTarget.dataset.id

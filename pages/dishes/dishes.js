@@ -2,6 +2,11 @@ const store = require('../../utils/store')
 const recipes = require('../../utils/recipes')
 const recipeRepository = require('../../utils/recipe_repository')
 const tabbar = require('../../utils/tabbar')
+const { recipeIconPath } = require('../../utils/recipe_visuals')
+
+function withRecipeVisual(item) {
+  return { ...item, iconPath: recipeIconPath(item) }
+}
 
 /** 人群选项（不含「全部」：「全部」= 一个都没选，见 crowdRows 的注释） */
 const CROWD_OPTIONS = recipes.CROWDS.map(item => ({ key: item.key, label: item.label, note: item.note }))
@@ -157,7 +162,7 @@ Page({
       !keyword || item.name.toLowerCase().includes(keyword) || (item.tags || []).join(' ').toLowerCase().includes(keyword)
     )
     const page = recipeRepository.getRecipeIndexPage({ offset: 0, limit: 20 })
-    const items = keyword ? filtered.slice(0, 20) : page.items
+    const items = (keyword ? filtered.slice(0, 20) : page.items).map(withRecipeVisual)
     this.setData({ followList: items, followTotal: filtered.length, followVisibleCount: items.length })
   },
   /** 跟做列表只追加本页新增字段，避免重发整份数组 */
@@ -169,7 +174,7 @@ Page({
       const filtered = recipeRepository.RECIPE_INDEX.filter(item =>
         !keyword || item.name.toLowerCase().includes(keyword) || (item.tags || []).join(' ').toLowerCase().includes(keyword)
       )
-      const items = filtered.slice(offset, offset + 20)
+      const items = filtered.slice(offset, offset + 20).map(withRecipeVisual)
       const patch = { followVisibleCount: offset + items.length }
       items.forEach((item, index) => { patch[`followList[${offset + index}]`] = item })
       this.setData(patch)
