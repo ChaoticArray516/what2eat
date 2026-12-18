@@ -1,29 +1,178 @@
 const store = require('../../utils/store')
-const recipes = require('../../utils/recipes')
+const repository = require('../../utils/recipe_repository')
+const { clampServings, scaleIngredients } = require('../../utils/recipe_scale')
+const { recipeIconPath, cookwareIconPath } = require('../../utils/recipe_visuals')
+
+function difficultyText(value) {
+  return ({ 1: '简单', 2: '中等', 3: '进阶' })[Number(value)] || '未标注'
+}
 
 Page({
-  data: { id: '', recipeId: '', sheetOpen: false, readOnly: false },
-  onLoad(options = {}) {
-    this.setData({ id: options.id || '', recipeId: options.recipeId || '', readOnly: Boolean(options.recipeId) })
+  data: {
+    id: '',
+    recipeId: '',
+    kind: '',
+    status: 'idle',
+    errorMessage: '',
+    sheetOpen: false,
+    servings: 1,
+    ingredients: [],
+    prepSteps: [],
+    cookSteps: [],
+    pitfallTips: [],
+    completedSteps: {},
+    keepScreenOn: false,
+    locked: false,
+    favorited: false,
+    attributionMode: 'anonymous',
+    submittingRecipe: false,
+    submissionMessage: ''
+  },
+  onLoad(options) {
+    const recipeId = String((options && options.recipeId) || '')
+    const id = String((options && options.id) || '')
+    this.setData({ id, recipeId })
+    if (recipeId) return this.loadPublicRecipe()
+    this.setData({ kind: 'personal' })
+    this.render()
   },
   onShow() {
-    // 先用本地缓存把页面画出来，别为了等云同步让详情页白屏一两秒
+    if (this.data.kind === 'public') {
+      this.setData({ favorited: store.isRecipeFavorite(this.data.recipeId) })
+      if (this.data.status === 'ready' && this.data.keepScreenOn) this.setScreenOn(true)
+      return
+    }
     this.render()
     store.syncThen(() => this.render())
   },
-  render() {
+  async loadPublicRecipe() {
     const recipeId = this.data.recipeId
-    const recipe = recipeId ? recipes.getRecipe(recipeId) : null
-    const dish = recipe
-      ? { ...recipe, ...store.getRecipeRecordStats(recipe.id), remark: recipe.why }
-      : store.getDish(this.data.id)
-    if (!dish) return
+    this.setData({ kind: 'public', status: 'loading', errorMessage: '' })
+    try {
+      const result = await repository.getRecipeDetail(recipeId)
+      const lockedItem = store.getTodayMenu().find(item => item.recipeId === recipeId)
+      const recipe = {
+        ...result.recipe,
+        emoji: result.recipe.emoji || '🍳',
+        iconPath: recipeIconPath(result.recipe),
+        cookwareIconPath: cookwareIconPath(result.recipe.cookwareHint),
+        difficultyText: difficultyText(result.recipe.difficulty),
+        sourceText: result.source === 'cache' ? '本地缓存' : '云端菜谱'
+      }
+      this.recipe = recipe
+      const servings = lockedItem ? lockedItem.servings : clampServings(recipe.servingsBase || 1)
+      this.setData({
+        status: 'ready',
+        recipe,
+        servings,
+        ingredients: scaleIngredients(recipe.ingredients, recipe.servingsBase, servings),
+        prepSteps: Array.isArray(recipe.prepSteps) ? recipe.prepSteps : [],
+        cookSteps: this.stepViews(recipe.cookSteps),
+        pitfallTips: Array.isArray(recipe.pitfallTips) ? recipe.pitfallTips : [],
+        locked: Boolean(lockedItem),
+        favorited: store.isRecipeFavorite(recipeId)
+      })
+      return result
+    } catch (error) {
+      this.setData({
+        status: error && error.code === 'NOT_FOUND' ? 'empty' : 'error',
+        errorMessage: error && error.code === 'CLOUD_ERROR' ? '菜谱加载失败，请检查网络后重试' : (error && error.message) || '菜谱加载失败'
+      })
+      return null
+    }
+  },
+  stepViews(steps, completedSteps) {
+    const completed = completedSteps || this.data.completedSteps
+    return (Array.isArray(steps) ? steps : []).map((step, index) => ({
+      ...step,
+      durationText: step.durationRaw || (Number.isFinite(Number(step.durationMin)) && step.durationMin !== null ? `约 ${step.durationMin} 分钟` : ''),
+      completed: Boolean(completed[index])
+    }))
+  },
+  retry() {
+    if (this.data.kind === 'public') return this.loadPublicRecipe()
+    this.render()
+  },
+  goList() {
+    wx.switchTab({ url: '/pages/dishes/dishes' })
+  },
+  setServings(value) {
+    if (!this.recipe) return
+    const servings = clampServings(value, this.data.servings)
+    this.setData({
+      servings,
+      ingredients: scaleIngredients(this.recipe.ingredients, this.recipe.servingsBase, servings)
+    })
+    if (this.data.locked) store.updateTodayMenuServings(this.data.recipeId, servings)
+  },
+  decreaseServings() {
+    this.setServings(this.data.servings - 1)
+  },
+  increaseServings() {
+    this.setServings(this.data.servings + 1)
+  },
+  toggleStep(e) {
+    const index = Number(e.currentTarget.dataset.index)
+    if (!this.recipe || !this.recipe.cookSteps[index]) return
+    const completedSteps = { ...this.data.completedSteps, [index]: !this.data.completedSteps[index] }
+    this.setData({ completedSteps, cookSteps: this.stepViews(this.recipe.cookSteps, completedSteps) })
+  },
+  setScreenOn(keepScreenOn, notify) {
+    if (typeof wx.setKeepScreenOn !== 'function') {
+      if (notify) {
+        this.setData({ keepScreenOn: false })
+        wx.showToast({ title: '当前版本不支持防熄屏', icon: 'none' })
+      }
+      return
+    }
+    const fail = () => {
+      if (!notify) return
+      this.setData({ keepScreenOn: false })
+      wx.showToast({ title: '防熄屏开启失败，请重试', icon: 'none' })
+    }
+    try {
+      wx.setKeepScreenOn({ keepScreenOn, fail })
+    } catch (error) {
+      fail()
+    }
+  },
+  toggleKeepScreen() {
+    const keepScreenOn = !this.data.keepScreenOn
+    this.setData({ keepScreenOn })
+    this.setScreenOn(keepScreenOn, true)
+  },
+  onHide() {
+    this.setScreenOn(false, false)
+  },
+  onUnload() {
+    this.setScreenOn(false, false)
+  },
+  toggleFavorite() {
+    if (!this.recipe || this.data.kind !== 'public') return
+    const result = store.toggleRecipeFavorite(this.data.recipeId)
+    this.setData({ favorited: result.favorited })
+    wx.showToast({ title: result.favorited ? '已收藏' : '已取消收藏', icon: 'none' })
+  },
+  toggleMenu() {
+    if (!this.recipe) return
+    const result = store.toggleTodayMenu(this.recipe, this.data.servings)
+    this.setData({ locked: result.locked })
+    wx.showToast({ title: result.locked ? '已锁定到今日菜单' : '已移出今日菜单', icon: 'none' })
+  },
+  render() {
+    if (this.data.kind !== 'personal') return
+    const dish = store.getDish(this.data.id)
+    if (!dish) {
+      this.setData({ status: 'empty', dish: null })
+      return
+    }
     const records = store
       .getRecords()
-      .filter(item => item.dishId === dish.id || (recipe && item.recipeId === recipe.id))
+      .filter(item => item.dishId === dish.id)
       .slice(0, 5)
       .map(item => ({ ...item, timeText: store.recordClock(item) }))
     this.setData({
+      status: 'ready',
       dish: {
         ...dish,
         scoreText: dish.score ? Number(dish.score).toFixed(1) : '暂无评分',
@@ -34,7 +183,6 @@ Page({
       records
     })
   },
-  /** 右上角「⋯」：编辑与删除都收进底部弹层，删除项单独标红 */
   openActions() {
     this.setData({ sheetOpen: true })
   },
@@ -51,12 +199,48 @@ Page({
   edit() {
     wx.navigateTo({ url: `/pages/dish-form/dish-form?id=${this.data.id}` })
   },
-  eat() {
-    const { id, recipeId } = this.data
-    const target = recipeId ? `recipeId=${encodeURIComponent(recipeId)}` : `dishId=${encodeURIComponent(id)}`
-    wx.navigateTo({ url: `/pages/record-form/record-form?${target}` })
+  chooseAttribution(e) {
+    const value = e.currentTarget.dataset.value
+    if (value !== 'anonymous' && value !== 'named') return
+    this.setData({ attributionMode: value, submissionMessage: '' })
   },
-  /** 和记录页同一个动作：有坐标就跳微信内置地图，没坐标只提示不报错 */
+  async submitRecipe() {
+    if (this.data.submittingRecipe) return false
+    const dish = this.data.kind === 'personal' ? store.getDish(this.data.id) : null
+    if (!dish) {
+      this.setData({ submissionMessage: '请先保存私房菜，再提交人工审核' })
+      return false
+    }
+    this.setData({ submittingRecipe: true, submissionMessage: '' })
+    try {
+      if (!wx.cloud || typeof wx.cloud.callFunction !== 'function') throw new Error('当前环境不支持云端投稿')
+      const response = await wx.cloud.callFunction({
+        name: 'feedbackSubmit',
+        data: {
+          type: 'recipe_submission',
+          submission: dish,
+          attribution: {
+            mode: this.data.attributionMode,
+            nickname: this.data.attributionMode === 'named' ? store.getSettings().nickname : ''
+          }
+        }
+      })
+      const result = (response && response.result) || {}
+      if (!result.ok) throw new Error(result.message || '投稿失败，请稍后重试')
+      this.setData({ submissionMessage: '已提交，等待人工审核；不会直接公开' })
+      wx.showToast({ title: '已提交人工审核', icon: 'none' })
+      return true
+    } catch (error) {
+      console.error('投稿失败', error)
+      this.setData({ submissionMessage: String((error && error.message) || '投稿失败，请稍后重试') })
+      return false
+    } finally {
+      this.setData({ submittingRecipe: false })
+    }
+  },
+  eat() {
+    wx.navigateTo({ url: `/pages/record-form/record-form?dishId=${this.data.id}` })
+  },
   openPlace(e) {
     const { name, lat, lng } = e.currentTarget.dataset
     const latitude = Number(lat)

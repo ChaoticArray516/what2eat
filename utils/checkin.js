@@ -182,6 +182,29 @@ function counters(checkins, fromDate) {
   return { total, monthCount }
 }
 
+function normalizeCheckinDishes(value) {
+  const seen = new Set()
+  return (Array.isArray(value) ? value : []).reduce((result, item) => {
+    if (!item || typeof item !== 'object') return result
+    const id = String(item.id || item.recipeId || item.dishId || '').trim()
+    const name = String(item.name || '').trim()
+    const sourceType = item.sourceType === 'personal' || item.dishId ? 'personal' : 'public'
+    const key = `${sourceType}:${id}`
+    if (!id || !name || seen.has(key)) return result
+    seen.add(key)
+    result.push({ id, name, sourceType })
+    return result
+  }, [])
+}
+
+function checkinDishText(record) {
+  const names = (Array.isArray(record && record.dishSnapshots) ? record.dishSnapshots : [])
+    .map(item => String((item && item.name) || '').trim())
+    .filter(Boolean)
+  if (names.length) return [...new Set(names)].join('、')
+  return String((record && record.diet) || '')
+}
+
 /** 列表页 / 首页 / 我的页共用的概览数据 */
 function overview(checkins, fromDate) {
   const start = isDateText(fromDate) ? fromDate : today()
@@ -222,5 +245,7 @@ module.exports = {
   buildStrip,
   moodTally,
   counters,
+  normalizeCheckinDishes,
+  checkinDishText,
   overview
 }

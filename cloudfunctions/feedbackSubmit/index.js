@@ -15,12 +15,13 @@
 const cloud = require('wx-server-sdk')
 const https = require('https')
 const crypto = require('crypto')
+const { buildRecipeSubmission } = require('./lib/recipe_submission')
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 
 const COLLECTION = 'feedbacks'
-const TYPE_TEXT = { idea: '功能建议', bug: '遇到问题', other: '其他' }
+const TYPE_TEXT = { idea: '功能建议', bug: '遇到问题', other: '其他', recipe_submission: '菜谱投稿' }
 const CONTENT_LIMIT = 500
 /**
  * 只收邮箱，**不要**收微信号 / QQ 号 / 手机号。
@@ -268,8 +269,17 @@ exports.main = async event => {
   const openid = String((cloud.getWXContext() || {}).OPENID || '')
   if (!openid) return { ok: false, message: '拿不到用户身份' }
 
-  const type = TYPE_TEXT[event && event.type] ? event.type : 'other'
-  const content = text(event && event.content, CONTENT_LIMIT)
+  const isRecipeSubmission = Boolean(event && event.type === 'recipe_submission')
+  let recipePayload = null
+  if (isRecipeSubmission) {
+    try {
+      recipePayload = buildRecipeSubmission(event)
+    } catch (error) {
+      return { ok: false, message: error.message || '投稿内容不完整' }
+    }
+  }
+  const type = isRecipeSubmission ? 'recipe_submission' : TYPE_TEXT[event && event.type] ? event.type : 'other'
+  const content = recipePayload ? recipePayload.content : text(event && event.content, CONTENT_LIMIT)
   if (content.length < 2) return { ok: false, message: '内容太短，写两句再发' }
 
   // 图片只认本环境的 fileID：传任意 http 地址进来会把通知变成钓鱼链接的载体
@@ -279,9 +289,7 @@ exports.main = async event => {
 
   const document = {
     _openid: openid,
-    type,
-    content,
-    email: text(event && event.email, EMAIL_LIMIT),
+    ...(recipePayload || { type, content, email: text(event && event.email, EMAIL_LIMIT) }),
     images,
     version: text(event && event.version, 40),
     model: text(event && event.model, 80),

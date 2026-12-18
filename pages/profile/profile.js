@@ -25,7 +25,6 @@ Page({
     reminderText: '',
     pushTip: '',
     storageText: '',
-    myDishRemoveConfirm: true,
     appVersion: version.APP_VERSION,
     tabbar: tabbar.create(3)
   },
@@ -69,7 +68,6 @@ Page({
     const usage = store.storageUsage()
     this.setData({
       settings,
-      myDishRemoveConfirm: !store.skipsMyDishRemoveConfirm(),
       nickname: settings.nickname || '微信用户',
       avatarUrl: settings.avatarFileId || '',
       reminderBadge: todayReminders,
@@ -90,17 +88,23 @@ Page({
       }
     })
   },
-  changeMyDishRemoveConfirm(e) {
-    try {
-      store.setMyDishRemoveConfirm(e.detail.value)
-    } catch (error) {
-      console.error('保存取消收藏确认设置失败', error)
-      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
-    }
-    this.setData({ myDishRemoveConfirm: !store.skipsMyDishRemoveConfirm() })
+  openPlan() {
+    wx.navigateTo({ url: '/pages/plan/index' })
+  },
+  openRecords() {
+    wx.navigateTo({ url: '/pages/records/records' })
+  },
+  openPlaces() {
+    wx.navigateTo({ url: '/pages/places/places' })
   },
   openReport() {
     wx.navigateTo({ url: '/pages/report/report' })
+  },
+  openCheckins() {
+    wx.navigateTo({ url: '/pages/checkins/checkins' })
+  },
+  openDishes() {
+    wx.switchTab({ url: '/pages/dishes/dishes' })
   },
   /**
    * 导出全部数据成文件，然后直接调起微信转发面板发给联系人（发给自己也行）。

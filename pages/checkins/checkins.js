@@ -47,6 +47,7 @@ Page({
         icon: mood.icon,
         moodLabel: mood.label,
         note: item.note || '',
+        dishText: checkinLib.checkinDishText(item),
         isToday: item.date === info.today
       }
     })
@@ -54,7 +55,7 @@ Page({
       today: info.today,
       checkedToday: info.checkedToday,
       todayMood: info.todayMood,
-      todayRecord: info.todayRecord ? { ...info.todayRecord, note: info.todayRecord.note || '' } : null,
+      todayRecord: info.todayRecord ? { ...info.todayRecord, note: info.todayRecord.note || '', dishText: checkinLib.checkinDishText(info.todayRecord) } : null,
       streak: info.streak,
       total: info.total,
       monthCount: info.monthCount,

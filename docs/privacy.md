@@ -70,6 +70,11 @@
 | `wx.cloud.uploadFile`、`wx.cloud.callFunction` | 多处 | 云开发自有能力，不在清单内 |
 | `wx.requestSubscribeMessage` | `utils/subscribe.js` | 订阅消息授权，不属于用户隐私接口 |
 
+切片 D 新增两项实际行为：
+
+- `wx.addPhoneCalendar`：只在用户主动点击「写入手机系统日历」时创建买菜日程，不读取、修改或删除其他日程。`app.json` 已声明 `scope.addPhoneCalendar` 用途；后台是否出现对应隐私条目，以官方映射和实际扫描结果为准，不擅自多勾。
+- `recipe_submission`：只在用户主动投稿时，将所选私房菜内容与匿名/署名选择写入开发者的 `feedbacks` 审核工单，不直接公开，也不进入公共 `recipes`。普通意见反馈仍不携带昵称、头像或饮食记录。
+
 **一个容易勾错的**：反馈页 `wx.chooseMedia` 的 `sourceType` 写的是 `['album', 'camera']`，看起来像要用摄像头。但官方把 `wx.chooseMedia` 整体归入「收集你选中的照片或视频信息」，「访问你的摄像头」那一类只对应 `scope.camera`、`<camera>`、`wx.createVKSession`、`<live-pusher>` 这些。**所以不需要额外勾摄像头。**
 
 **但设备信息建议在「补充说明」里主动提一句**，这是诚实原则，也省得审核来问：
@@ -133,8 +138,8 @@
 
 【日期】
 
-更新日期：2026-10-31
-生效日期：2026-10-31
+更新日期：2026-12-16
+生效日期：2026-12-16
 ```
 
 ---

@@ -1,5 +1,7 @@
 const reminderLib = require('./reminder')
 const recipes = require('./recipes')
+const weeklyPlan = require('./weekly_plan')
+const { clampServings } = require('./recipe_scale')
 
 const KEYS = {
   dishes: 'wte_dishes_v1',
@@ -17,8 +19,12 @@ const KEYS = {
   reminders: 'wte_reminders_v1',
   checkins: 'wte_checkins_v1',
   homePick: 'wte_home_pick_v1',
-  homeDraws: 'wte_home_draws_v1',
-  skipMyDishRemoveConfirm: 'wte_skip_my_dish_remove_confirm_v1',
+  homeRules: 'wte_home_rules_v1',
+  homeSlots: 'wte_home_slots_v1',
+  todayMenu: 'wte_today_menu_v1',
+  weeklyPlan: 'wte_weekly_plan_v1',
+  shoppingOwned: 'wte_shopping_owned_v1',
+  recipeFavorites: 'wte_recipe_favorites_v1',
   // 本机已删、云端还没删掉的条目（删除墓碑），见 applyTombstones
   tombstones: 'wte_tombstones_v1',
   // 订阅授权成功但当时离线、还没记到云端的推送额度增量，见 flushQuotaPending
@@ -862,13 +868,6 @@ async function deleteDish(id) {
   if (dish) scheduleCloudDelete('dishes', dish, '删除菜品')
 }
 
-function skipsMyDishRemoveConfirm() {
-  return get(KEYS.skipMyDishRemoveConfirm, false) === true
-}
-function setMyDishRemoveConfirm(enabled) {
-  set(KEYS.skipMyDishRemoveConfirm, !enabled)
-}
-
 /**
  * 把一道推荐菜谱收进自己的菜品库。
  *
@@ -935,17 +934,24 @@ function findOwnedDish(recipe) {
   return getDishes().find(item => (item.fromRecipe && item.fromRecipe === recipe.id) || nameKey(item.name) === target)
 }
 
-// 取消收藏只针对从推荐库收进来的条目；不能误删手动添加的同名菜。
-function getRecipeFavorite(recipeId) {
-  return getDishes().find(dish => dish.fromRecipe === recipeId)
+function getFavoriteRecipeIds() {
+  const value = wx.getStorageSync(KEYS.recipeFavorites)
+  if (!Array.isArray(value)) return []
+  return [...new Set(value.filter(item => typeof item === 'string').map(item => item.trim()).filter(Boolean))]
 }
 
-function getRecipeRecordStats(recipeId, favorite) {
-  return dishStatsFromRecords(
-    getRecords().filter(
-      record => record.recipeId === recipeId || record.dishId === recipeId || (favorite && record.dishId === favorite.id)
-    )
-  )
+function isRecipeFavorite(recipeId) {
+  const id = String(recipeId || '').trim()
+  return Boolean(id) && getFavoriteRecipeIds().includes(id)
+}
+
+function toggleRecipeFavorite(recipeId) {
+  const id = String(recipeId || '').trim()
+  if (!id) return { favorited: false, recipeId: '' }
+  const current = getFavoriteRecipeIds()
+  const favorited = !current.includes(id)
+  set(KEYS.recipeFavorites, favorited ? current.concat(id) : current.filter(item => item !== id))
+  return { favorited, recipeId: id }
 }
 
 // ---------- 首页当前显示的那道菜 ----------
@@ -963,51 +969,218 @@ function saveHomePick(dishId) {
   return set(KEYS.homePick, String(dishId))
 }
 
-// 随机次数和历史按设备本地时间分段；午夜仍属于前一天 19:00 开始的时段。
-const HOME_DRAW_LIMIT = 10
-const HOME_DRAW_RESET_HOURS = [6, 8, 13, 19]
-function getHomeDrawWindow(now = new Date()) {
-  const start = new Date(now)
-  const hour = HOME_DRAW_RESET_HOURS.filter(value => value <= now.getHours()).pop()
-  if (hour === undefined) start.setDate(start.getDate() - 1)
-  start.setHours(hour === undefined ? 19 : hour, 0, 0, 0)
+const HOME_RULE_DEFAULTS = { eatMode: 'home_cook', count: 1, avoidTags: [], maxCookTimeMin: 0 }
+const HOME_EAT_MODES = ['home_cook', 'takeout', 'dine_in']
 
-  const next = new Date(now)
-  const nextHour = HOME_DRAW_RESET_HOURS.find(value => value > now.getHours())
-  if (nextHour === undefined) next.setDate(next.getDate() + 1)
-  next.setHours(nextHour === undefined ? 6 : nextHour, 0, 0, 0)
-  return { start: start.getTime(), next: next.getTime() }
-}
-function getHomeDraws(start) {
-  const state = get(KEYS.homeDraws, null)
-  return state && state.start === start && Array.isArray(state.entries) ? state.entries.slice(0, HOME_DRAW_LIMIT) : []
-}
-function clearExpiredHomeDraws(start) {
-  const state = get(KEYS.homeDraws, null)
-  if (state && state.start !== start) removeKey(KEYS.homeDraws)
-}
-function appendHomeDraw(start, dish) {
-  if (!Number.isFinite(start) || !dish || !dish.id) return null
-  const entries = getHomeDraws(start)
-  if (entries.length >= HOME_DRAW_LIMIT) return null
-  const next = entries.concat({
-    drawNumber: entries.length + 1,
-    id: dish.id,
-    name: dish.name,
-    recipeId: dish.__recommend ? dish.id : dish.fromRecipe || '',
-    emoji: dish.emoji || '🍽️',
-    recommend: !!dish.__recommend
-  })
-  set(KEYS.homeDraws, { start, entries: next })
-  return next
+function normalizeHomeRules(input) {
+  const raw = input && typeof input === 'object' && !Array.isArray(input) ? input : {}
+  const count = Math.min(4, Math.max(1, Math.round(Number(raw.count) || HOME_RULE_DEFAULTS.count)))
+  const maxCookTimeMin = Math.max(0, Number(raw.maxCookTimeMin) || 0)
+  const settings = getSettings()
+  return {
+    eatMode: HOME_EAT_MODES.includes(raw.eatMode) ? raw.eatMode : HOME_RULE_DEFAULTS.eatMode,
+    count,
+    avoidTags: Array.isArray(raw.avoidTags) ? [...new Set(raw.avoidTags.map(String).filter(Boolean))] : [],
+    maxCookTimeMin,
+    allowRepeat: typeof raw.allowRepeat === 'boolean' ? raw.allowRepeat : settings.allowRepeat,
+    recentDays: Math.max(1, Math.round(Number(raw.recentDays) || settings.recentDays || 7))
+  }
 }
 
-function markHomeDrawFavorite(start, dish, starred) {
-  const entries = getHomeDraws(start)
-  const recipeId = dish.recommend ? dish.id : dish.fromRecipe
-  const match = entry => entry.id === dish.id || (recipeId && entry.recipeId === recipeId)
-  if (!entries.some(match)) return
-  set(KEYS.homeDraws, { start, entries: entries.map(entry => (match(entry) ? { ...entry, starredThisWindow: starred } : entry)) })
+function getHomeRules() {
+  return normalizeHomeRules(wx.getStorageSync(KEYS.homeRules))
+}
+
+function saveHomeRules(input) {
+  const current = getHomeRules()
+  const merged = { ...current, ...(input && typeof input === 'object' ? input : {}) }
+  if (input && input.eatMode !== undefined && !HOME_EAT_MODES.includes(input.eatMode)) merged.eatMode = current.eatMode
+  const value = normalizeHomeRules(merged)
+  set(KEYS.homeRules, value)
+  return value
+}
+
+function normalizeHomeSlots(value) {
+  const seen = new Set()
+  return (Array.isArray(value) ? value : []).filter(item => {
+    const slotId = String((item && item.slotId) || '')
+    if (!slotId || seen.has(slotId)) return false
+    seen.add(slotId)
+    return true
+  }).map(item => ({
+    slotId: String(item.slotId),
+    candidateKey: String(item.candidateKey || ''),
+    locked: Boolean(item.locked)
+  }))
+}
+
+function getHomeSlots() {
+  return clone(normalizeHomeSlots(wx.getStorageSync(KEYS.homeSlots)))
+}
+
+function saveHomeSlots(slots) {
+  const items = normalizeHomeSlots(slots)
+  set(KEYS.homeSlots, items)
+  return items
+}
+
+function resizeHomeSlots(count) {
+  const target = Math.min(4, Math.max(1, Math.round(Number(count) || 1)))
+  let items = getHomeSlots()
+  const lockedCount = items.filter(item => item.locked).length
+  const keptSize = Math.max(target, lockedCount)
+  if (items.length > keptSize) {
+    items = items.filter(item => item.locked).concat(items.filter(item => !item.locked)).slice(0, keptSize)
+  }
+  while (items.length < target) {
+    const usedIds = new Set(items.map(item => item.slotId))
+    let index = 0
+    while (usedIds.has(`slot_${index}`)) index += 1
+    items.push({ slotId: `slot_${index}`, candidateKey: '', locked: false })
+  }
+  saveHomeSlots(items)
+  return {
+    slots: items,
+    notice: lockedCount > target ? '锁定菜品已超过目标数量，请减少锁定或增加数量' : ''
+  }
+}
+
+function normalizeMenuItem(item) {
+  const recipeId = String((item && item.recipeId) || '').trim()
+  const dishId = String((item && item.dishId) || '').trim()
+  const candidateKey = String((item && item.candidateKey) || (recipeId ? `recipe:${recipeId}` : dishId ? `dish:${dishId}` : '')).trim()
+  const name = String((item && item.name) || '').trim()
+  if (!candidateKey || !name) return null
+  const normalized = {
+    recipeId,
+    dishId,
+    candidateKey,
+    name,
+    sourceType: item.sourceType || (dishId ? 'personal' : 'public'),
+    servings: clampServings(item.servings)
+  }
+  if (item.origin === 'weekly_plan') normalized.origin = 'weekly_plan'
+  if (!recipeId) delete normalized.recipeId
+  if (!dishId) delete normalized.dishId
+  return normalized
+}
+
+function getTodayMenu() {
+  return clone(get(KEYS.todayMenu, []).map(normalizeMenuItem).filter(Boolean))
+}
+
+function getWeeklyPlan() {
+  const plan = weeklyPlan.normalizePlan(get(KEYS.weeklyPlan, ''))
+  return plan ? clone(plan) : null
+}
+
+function saveWeeklyPlan(plan) {
+  const normalized = weeklyPlan.normalizePlan(plan)
+  if (!normalized) throw new Error('周计划数据不完整')
+  set(KEYS.weeklyPlan, normalized)
+  return clone(normalized)
+}
+
+function importWeeklyPlan(input) {
+  const plan = weeklyPlan.normalizePlan(input)
+  const current = getTodayMenu()
+  if (!plan) return { ok: false, code: 'INVALID_PLAN', items: current }
+
+  const manualItems = current.filter(item => item.origin !== 'weekly_plan')
+  const previousWeekly = current.filter(item => item.origin === 'weekly_plan')
+  const previousByKey = new Map(previousWeekly.map(item => [item.candidateKey, item]))
+  const manualKeys = new Set(manualItems.map(item => item.candidateKey))
+  const seen = new Set()
+  const weeklyItems = []
+  let addedCount = 0
+  let refreshedCount = 0
+  let skippedManualCount = 0
+
+  for (const slot of plan.slots) {
+    const candidate = slot.candidate
+    const key = candidate.candidateKey
+    if (seen.has(key)) continue
+    seen.add(key)
+    if (manualKeys.has(key)) {
+      skippedManualCount += 1
+      continue
+    }
+    const previous = previousByKey.get(key)
+    const item = normalizeMenuItem({
+      ...candidate,
+      servings: previous ? previous.servings : 2,
+      origin: 'weekly_plan'
+    })
+    if (!item) continue
+    weeklyItems.push(item)
+    if (previous) refreshedCount += 1
+    else addedCount += 1
+  }
+
+  const items = manualItems.concat(weeklyItems)
+  set(KEYS.todayMenu, items)
+  return { ok: true, items: clone(items), addedCount, refreshedCount, skippedManualCount }
+}
+
+function isTodayMenuLocked(id) {
+  return getTodayMenu().some(item => item.candidateKey === id || item.recipeId === id || item.dishId === id)
+}
+
+function setTodayMenuLocked(recipe, locked, servings) {
+  const normalized = normalizeMenuItem({ ...recipe, servings: servings || (recipe && recipe.servings) })
+  let items = getTodayMenu()
+  if (!normalized) return { locked: false, items }
+  items = items.filter(item => item.candidateKey !== normalized.candidateKey)
+  if (locked) items.push(normalized)
+  set(KEYS.todayMenu, items)
+  return { locked: Boolean(locked), items }
+}
+
+function toggleTodayMenu(recipe, servings) {
+  const key = String((recipe && recipe.candidateKey) || ((recipe && recipe.recipeId) ? `recipe:${recipe.recipeId}` : (recipe && recipe.dishId) ? `dish:${recipe.dishId}` : ''))
+  return setTodayMenuLocked(recipe, !isTodayMenuLocked(key), servings)
+}
+
+function updateTodayMenuServings(id, servings) {
+  const items = getTodayMenu().map(item =>
+    item.candidateKey === id || item.recipeId === id || item.dishId === id ? { ...item, servings: clampServings(servings) } : item
+  )
+  set(KEYS.todayMenu, items)
+  return items
+}
+
+function removeTodayMenu(candidateKey) {
+  const items = getTodayMenu().filter(item => item.candidateKey !== candidateKey)
+  set(KEYS.todayMenu, items)
+  saveHomeSlots(getHomeSlots().map(item => item.candidateKey === candidateKey ? { ...item, locked: false } : item))
+  return items
+}
+
+function getShoppingOwned() {
+  const value = wx.getStorageSync(KEYS.shoppingOwned)
+  return Array.isArray(value) ? [...new Set(value.map(String).filter(Boolean))] : []
+}
+
+function toggleShoppingOwned(key) {
+  const normalized = String(key || '').trim()
+  let items = getShoppingOwned()
+  if (!normalized) return { items, owned: false }
+  const owned = !items.includes(normalized)
+  items = owned ? items.concat(normalized) : items.filter(item => item !== normalized)
+  set(KEYS.shoppingOwned, items)
+  return { items, owned }
+}
+
+function setHomeSlotLocked(slotId, recipe, servings) {
+  const slots = getHomeSlots()
+  const index = slots.findIndex(item => item.slotId === slotId)
+  if (index < 0) return { locked: false, slots, items: getTodayMenu() }
+  const locked = !slots[index].locked
+  const candidateKey = String((recipe && recipe.candidateKey) || slots[index].candidateKey || '')
+  slots[index] = { ...slots[index], candidateKey, locked }
+  saveHomeSlots(slots)
+  const result = setTodayMenuLocked({ ...recipe, candidateKey }, locked, servings)
+  return { locked, slots, items: result.items }
 }
 
 /** 全部记录，按日期倒序（跨所有年份分片合并后排序） */
@@ -1605,7 +1778,10 @@ async function saveReminder(input) {
     if (index >= 0) {
       const previous = reminders[index]
       const merged = { ...previous, ...input, updatedAt: now }
-      if (triggerSignature(previous) !== triggerSignature(merged)) merged.lastPushed = ''
+      if (triggerSignature(previous) !== triggerSignature(merged)) {
+        merged.lastPushed = ''
+        merged.retryCount = 0
+      }
       reminders[index] = merged
       saved = merged
     }
@@ -1617,6 +1793,7 @@ async function saveReminder(input) {
       advanceDays: [0],
       time: '09:00',
       lastPushed: '',
+      retryCount: 0,
       ...input,
       id: uid('reminder'),
       createdAt: now,
@@ -2501,22 +2678,31 @@ module.exports = {
   dishCategories,
   saveDish,
   deleteDish,
-  skipsMyDishRemoveConfirm,
-  setMyDishRemoveConfirm,
   saveFromRecipe,
-  getRecipeFavorite,
-  getRecipeRecordStats,
-  nameKey,
   ownedRecipeKeys,
   isRecipeOwned,
+  getFavoriteRecipeIds,
+  isRecipeFavorite,
+  toggleRecipeFavorite,
   getHomePick,
   saveHomePick,
-  HOME_DRAW_LIMIT,
-  getHomeDrawWindow,
-  getHomeDraws,
-  clearExpiredHomeDraws,
-  appendHomeDraw,
-  markHomeDrawFavorite,
+  getHomeRules,
+  saveHomeRules,
+  getHomeSlots,
+  saveHomeSlots,
+  resizeHomeSlots,
+  setHomeSlotLocked,
+  getTodayMenu,
+  getWeeklyPlan,
+  saveWeeklyPlan,
+  importWeeklyPlan,
+  isTodayMenuLocked,
+  toggleTodayMenu,
+  setTodayMenuLocked,
+  updateTodayMenuServings,
+  removeTodayMenu,
+  getShoppingOwned,
+  toggleShoppingOwned,
   getRecords,
   getRecord,
   saveRecord,

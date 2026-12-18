@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import etl_paths as paths  # noqa: E402
 import howtocook_parser as htc  # noqa: E402
 import sqlite_sample as sql  # noqa: E402
+import stage2a_export as stage2a  # noqa: E402
 
 
 def main(argv=None):
@@ -40,6 +41,12 @@ def main(argv=None):
         if not args.source.is_dir():
             parser.error(f"找不到 HowToCook 源目录：{args.source}")
         result["howtocook"] = htc.build_dataset(args.source, args.out, commit=args.commit)
+        records = json.loads((args.out / "howtocook_recipes.json").read_text(encoding="utf-8"))
+        result["stage2a"] = stage2a.build_artifacts(records, args.out)
+        if args.out.resolve() == paths.ARTIFACTS_DIR.resolve():
+            index_target = paths.WORKSPACE_DIR / "data" / "recipes_index.js"
+            index_target.parent.mkdir(parents=True, exist_ok=True)
+            index_target.write_bytes((args.out / "recipes_index.js").read_bytes())
 
     if args.only in ("sqlite", "all"):
         if not args.sqlite.exists():

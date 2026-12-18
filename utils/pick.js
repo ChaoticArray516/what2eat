@@ -43,6 +43,10 @@ function daysSince(dateText, todayText) {
  * @param {string} todayText 今天 YYYY-MM-DD
  * @param {{recentDays?: number}} options recentDays > 0 时对「最近吃过」再压一档
  */
+function moodFactor(dish, moodTag) {
+  return moodTag && dish && Array.isArray(dish.moodTags) && dish.moodTags.includes(moodTag) ? 1.1 : 1
+}
+
 function dishWeight(dish, todayText, options) {
   if (!dish) return WEIGHT_MIN
   const opts = options || {}
@@ -60,7 +64,7 @@ function dishWeight(dish, todayText, options) {
   const recentDays = Number(opts.recentDays) || 0
   const repeatFactor = recentDays > 0 && days < recentDays ? 0.25 : 1
 
-  return Math.max(WEIGHT_MIN, scoreFactor * gapFactor * countFactor * repeatFactor)
+  return Math.max(WEIGHT_MIN, scoreFactor * gapFactor * countFactor * repeatFactor * moodFactor(dish, opts.moodTag))
 }
 
 /**
@@ -89,4 +93,40 @@ function pickWeighted(list, todayText, options) {
   return items[items.length - 1]
 }
 
-module.exports = { WEIGHT_MIN, GAP_CAP_DAYS, COUNT_CAP, daysSince, dishWeight, pickWeighted }
+function rerollUnlocked(slots, candidates, options) {
+  const opts = options || {}
+  const pool = [...new Map((Array.isArray(candidates) ? candidates : [])
+    .filter(item => item && item.candidateKey)
+    .map(item => [item.candidateKey, item])).values()]
+  const used = new Set()
+  const nextSlots = (Array.isArray(slots) ? slots : []).map(slot => {
+    const next = { ...slot, candidateKey: (slot && slot.candidateKey) || (slot && slot.candidate && slot.candidate.candidateKey) || '' }
+    if (slot && slot.candidate && slot.candidate.candidateKey) used.add(slot.candidate.candidateKey)
+    return next
+  })
+  const changedSlotIds = []
+  let exhausted = false
+
+  nextSlots.forEach(slot => {
+    if (slot.locked) return
+    const available = pool.filter(item => !used.has(item.candidateKey))
+    if (!available.length) {
+      exhausted = true
+      return
+    }
+    const previousKey = slot.candidate && slot.candidate.candidateKey
+    const selected = pickWeighted(available, opts.todayText, opts)
+    if (!selected) {
+      exhausted = true
+      return
+    }
+    slot.candidate = selected
+    slot.candidateKey = selected.candidateKey
+    used.add(selected.candidateKey)
+    if (selected.candidateKey !== previousKey) changedSlotIds.push(slot.slotId)
+  })
+
+  return { slots: nextSlots, changedSlotIds, exhausted }
+}
+
+module.exports = { WEIGHT_MIN, GAP_CAP_DAYS, COUNT_CAP, daysSince, moodFactor, dishWeight, pickWeighted, rerollUnlocked }

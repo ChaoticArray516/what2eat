@@ -13,6 +13,7 @@ const cloud = require('wx-server-sdk')
 const reminderLib = require('./lib/reminder')
 const notify = require('./lib/notify')
 const { TEMPLATE_ID, TEMPLATE_FIELDS, CATEGORY_TEXT, PAGE, MINIPROGRAM_STATE, SUBSCRIBE_MODE } = require('./lib/config')
+const pushRetry = require('./lib/push_retry')
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
@@ -163,7 +164,7 @@ async function markPushed(reminder, dateText) {
   await db
     .collection('reminders')
     .doc(reminder._id)
-    .update({ data: { lastPushed: dateText, nextTriggerDate, updatedAt: Date.now() } })
+    .update({ data: { lastPushed: dateText, nextTriggerDate, retryCount: pushRetry.resetRetryCount(), updatedAt: Date.now() } })
     .catch(error => console.error('写入推送标记失败', reminder._id, error))
 }
 
@@ -345,8 +346,17 @@ async function pushOne(item, dateText, stats, quotaCache, spent) {
       await markPushed(reminder, dateText)
       return
     }
-    // 网络抖动、超时这类临时失败：故意不写 lastPushed，
-    // 下一个窗口（15 分钟内还有两次）会重新推，避免一次失败就整天收不到
-    console.warn('推送失败但原因可能是临时的，本次不标记已推送，等待下一轮重试', reminder._id, code)
+    const failure = pushRetry.nextTemporaryFailure(reminder.retryCount)
+    await db
+      .collection('reminders')
+      .doc(reminder._id)
+      .update({ data: { retryCount: failure.retryCount, updatedAt: Date.now() } })
+      .catch(updateError => console.error('写入重试次数失败', reminder._id, updateError))
+    if (!failure.shouldRetry) {
+      await markPushed(reminder, dateText)
+      return
+    }
+    // 网络抖动、超时这类临时失败：最多额外重试两次，不写 lastPushed。
+    console.warn('推送失败但原因可能是临时的，等待下一轮有限重试', reminder._id, code, failure.retryCount)
   }
 }

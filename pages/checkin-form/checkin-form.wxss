@@ -122,6 +122,26 @@ page {
   font-size: 25rpx;
 }
 
+.dish-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+.dish-choice {
+  min-height: 68rpx;
+  margin: 0;
+  padding: 0 22rpx;
+  background: var(--c-fill-2);
+  color: var(--c-text-2);
+  border-radius: 18rpx;
+  font-size: 25rpx;
+}
+.dish-choice.active {
+  background: var(--c-brand-soft);
+  color: var(--c-brand-dark);
+  font-weight: 650;
+}
+
 .save-btn {
   height: 92rpx;
   line-height: 92rpx;

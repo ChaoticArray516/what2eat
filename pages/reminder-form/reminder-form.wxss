@@ -272,6 +272,39 @@ page {
   line-height: 1.55;
 }
 
+.shopping-reminder-card {
+  margin-top: 22rpx;
+  padding: 26rpx 28rpx;
+}
+.shopping-presets {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 20rpx;
+}
+.shopping-preset {
+  flex: 1;
+  min-height: 76rpx;
+  margin: 0;
+  background: var(--c-brand-soft);
+  color: var(--c-brand-dark);
+  border-radius: 18rpx;
+  font-size: 24rpx;
+}
+.shopping-summary {
+  max-height: 260rpx;
+  margin-top: 20rpx;
+  overflow: hidden;
+  color: var(--c-text-3);
+  font-size: 23rpx;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.calendar-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  margin-top: 24rpx;
+}
 .save-btn {
   height: 92rpx;
   line-height: 92rpx;
