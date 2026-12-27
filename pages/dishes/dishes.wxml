@@ -5,7 +5,7 @@
     <view class="title-row">
       <view class="title-main">
         <view class="page-title">{{tab === 'mine' ? '我的私房菜' : tab === 'follow' ? '公共菜谱 · 只读' : '推荐菜谱 · 只读'}}</view>
-        <view class="muted count">{{tab === 'mine' ? total + ' 道 · 仅自己可见，可增删改' : tab === 'follow' ? followTotal + ' 道公共菜谱 · 配料、步骤和防翻车提示' : recipeTotal + ' 道 · 可收藏到我的私房菜'}}</view>
+        <view class="muted count">{{tab === 'mine' ? total + ' 道 · 仅自己可见，可增删改' : tab === 'follow' ? followTotal + ' 道公共菜谱 · 配料、步骤和防翻车提示' : recipeTotal + ' 道 · 可⭐收藏或加入私房菜'}}</view>
       </view>
       <view wx:if="{{tab === 'mine'}}" class="add-btn" hover-class="add-btn-hover" aria-role="button" aria-label="添加菜品" bindtap="addDish">＋ 添加</view>
     </view>
@@ -20,9 +20,10 @@
       <view class="category-row"><view wx:for="{{categories}}" wx:key="*this" class="category {{activeCategory === item ? 'active' : ''}}" data-value="{{item}}" aria-role="button" aria-label="{{item}}{{activeCategory === item ? '，已选中' : ''}}" bindtap="chooseCategory">{{item}}</view></view>
       <view class="list-head"><text class="section-title">{{activeCategory}}</text><picker range="{{sortOptions}}" bindchange="changeSort"><view class="sort"><text>{{sort}}</text><view class="sort-caret"></view></view></picker></view>
       <view wx:if="{{dishes.length}}" class="dish-list">
-        <view wx:for="{{dishes}}" wx:key="id" class="dish-card card" data-id="{{item.id}}" aria-role="button" aria-label="{{item.name}}，{{item.category}}，{{item.eatTypes[0] || '未设置方式'}}，评分 {{item.scoreText}}，吃过 {{item.eatCount}} 次" bindtap="openDish">
+        <view wx:for="{{dishes}}" wx:key="id" class="dish-card card" data-id="{{item.id}}" aria-role="button" aria-label="{{item.name}}，{{item.category}}，{{item.eatTypes[0] || '未设置方式'}}，{{item.scoreText}}，吃过 {{item.eatCount}} 次" bindtap="openDish">
           <view class="dish-emoji">{{item.emoji}}</view><view class="dish-main"><view class="dish-name">{{item.name}}</view><view class="dish-meta">{{item.category}} · {{item.eatTypes[0] || '未设置方式'}}</view><view class="tag-line"><text>{{item.tagText}}</text></view></view>
-          <view class="dish-side"><text class="score">★ {{item.scoreText}}</text><text class="times">吃过 {{item.eatCount}} 次</text><text class="arrow">›</text></view>
+          <view class="dish-side"><text class="score">{{item.scoreText}}</text><text class="times">吃过 {{item.eatCount}} 次</text><text class="arrow">›</text></view>
+          <view class="fav-star {{item.favorited ? 'on' : ''}}" data-id="{{item.id}}" data-source="personal" aria-role="button" aria-pressed="{{item.favorited}}" aria-label="{{item.favorited ? '取消收藏 ' + item.name : '收藏 ' + item.name}}" catchtap="toggleFavorite">{{item.favorited ? '★' : '☆'}}</view>
         </view>
       </view>
       <view wx:else class="empty card">没有找到菜品<br/><text>换个关键词，或者添加一道新菜吧</text></view>
@@ -35,7 +36,10 @@
         <view wx:for="{{recipeList}}" wx:key="id" class="dish-card card recipe-card">
           <view class="dish-emoji">{{item.emoji}}</view>
           <view class="dish-main"><view class="dish-name">{{item.name}}</view><view class="dish-meta">{{item.crowdText}} · {{item.price}}</view><view class="recipe-why">{{item.why}}</view></view>
-          <view class="collect {{item.owned ? 'owned' : ''}}" data-id="{{item.id}}" aria-role="button" aria-label="{{item.owned ? item.name + '，已收藏' : '收藏 ' + item.name}}" bindtap="collectRecipe">{{item.owned ? '已收藏' : '＋ 收藏'}}</view>
+          <view class="recipe-side">
+            <view class="fav-star {{item.favorited ? 'on' : ''}}" data-id="{{item.id}}" data-source="recommend" aria-role="button" aria-pressed="{{item.favorited}}" aria-label="{{item.favorited ? '取消收藏 ' + item.name : '收藏 ' + item.name}}" catchtap="toggleFavorite">{{item.favorited ? '★' : '☆'}}</view>
+            <view class="collect {{item.owned ? 'owned' : ''}}" data-id="{{item.id}}" aria-role="button" aria-label="{{item.owned ? item.name + '，已在私房菜' : '加入私房菜 ' + item.name}}" catchtap="collectRecipe">{{item.owned ? '已加入' : '加入私房菜'}}</view>
+          </view>
         </view>
       </view>
       <view wx:else class="empty card">这一组没有菜<br/><text>换个关键词，或者切到「全部」看看</text></view>
@@ -48,6 +52,7 @@
         <view wx:for="{{followList}}" wx:key="id" class="dish-card card follow-card" data-id="{{item.id}}" aria-role="button" aria-label="{{item.name}}，{{item.category}}，{{item.cookTimeMin || '耗时待定'}}，打开跟做详情" bindtap="openFollowRecipe">
           <image class="dish-emoji follow-emoji follow-icon" src="{{item.iconPath}}" mode="aspectFit" />
           <view class="dish-main"><view class="dish-name">{{item.name}}</view><view class="dish-meta">{{item.category}} · {{item.cookTimeMin ? item.cookTimeMin + ' 分钟' : '耗时待定'}}</view><view class="follow-caption">配料 · 火候 · 步骤 · 防翻车</view></view>
+          <view class="fav-star {{item.favorited ? 'on' : ''}}" data-id="{{item.id}}" data-source="public" aria-role="button" aria-pressed="{{item.favorited}}" aria-label="{{item.favorited ? '取消收藏 ' + item.name : '收藏 ' + item.name}}" catchtap="toggleFavorite">{{item.favorited ? '★' : '☆'}}</view>
           <text class="arrow">›</text>
         </view>
       </view>

@@ -155,9 +155,28 @@ page {
   margin-left: 12rpx;
 }
 .score {
-  color: #e0a023;
+  color: #4a463f;
   font-size: 24rpx;
   font-weight: 700;
+}
+.fav-star {
+  flex: none;
+  align-self: center;
+  width: 56rpx;
+  height: 56rpx;
+  margin-left: 12rpx;
+  line-height: 56rpx;
+  text-align: center;
+  color: #8c877d;
+  font-size: 38rpx;
+}
+.fav-star.on {
+  color: #d99114;
+}
+.recipe-side {
+  flex: none;
+  display: flex;
+  align-items: center;
 }
 .times {
   color: var(--c-text-5);

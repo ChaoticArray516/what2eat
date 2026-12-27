@@ -2,12 +2,10 @@
 <navigation-bar title="偏食记" back="{{false}}" color="#292824" background="#F7F4ED"></navigation-bar>
 <scroll-view class="scrollarea" scroll-y type="list">
   <view class="page-pad home">
-    <view class="hello-row">
+    <view class="hello-copy">
+      <view class="eyebrow">FOOD DECISION</view>
       <view class="headline">这一顿，一起决定</view>
-      <button class="settings-entry" aria-label="随机设置" bindtap="openSettings">⚙</button>
     </view>
-
-    <button class="dice-btn {{rolling ? 'disabled' : ''}}" disabled="{{rolling}}" aria-label="换一换，仅更新未锁定菜品" bindtap="handlePick"><view class="dice-inner"><text class="dice">🎲</text><text class="dice-label">{{rolling ? '正在选择…' : '换一换未锁定菜品'}}</text></view></button>
 
     <view class="scene-seg" aria-label="就餐场景">
       <button class="scene-item {{rules.eatMode === 'home_cook' ? 'on' : ''}}" aria-pressed="{{rules.eatMode === 'home_cook'}}" data-mode="home_cook" bindtap="chooseEatMode">自己做</button>
@@ -18,6 +16,7 @@
     <view class="quick-row" aria-label="快捷筛选">
       <view class="quick-chip {{quickTime ? 'active' : ''}}" aria-role="button" aria-pressed="{{quickTime}}" bindtap="toggleQuickTime">≤15 分钟</view>
       <view wx:for="{{quickViews}}" wx:key="value" class="quick-chip {{item.active ? 'active' : ''}}" aria-role="button" aria-pressed="{{item.active}}" data-value="{{item.value}}" bindtap="toggleQuickTag">{{item.value}}</view>
+      <view class="quick-chip filter-inline {{filterOpen ? 'active' : ''}}" aria-role="button" aria-pressed="{{filterOpen}}" bindtap="toggleFilters">筛选{{filterOpen ? '⌃' : '⌄'}}</view>
     </view>
 
     <view wx:if="{{filterOpen}}" class="filter-card card">
@@ -25,53 +24,66 @@
       <view class="filter-label">餐次</view><view class="chip-row"><view wx:for="{{mealChoices}}" wx:key="value" class="choice {{item.active ? 'active' : ''}}" aria-role="button" data-type="meal" data-value="{{item.value}}" bindtap="chooseFilter">{{item.value}}</view></view>
       <view class="filter-label">类型</view><view class="chip-row"><view wx:for="{{categoryChoices}}" wx:key="value" class="choice {{item.active ? 'active' : ''}}" aria-role="button" data-type="category" data-value="{{item.value}}" bindtap="chooseFilter">{{item.value}}</view></view>
       <view class="filter-label">预算</view><view class="chip-row"><view wx:for="{{priceChoices}}" wx:key="value" class="choice {{item.active ? 'active' : ''}}" aria-role="button" data-type="price" data-value="{{item.value}}" bindtap="chooseFilter">{{item.value}}</view></view>
+      <button class="settings-in-filter" aria-label="随机设置" bindtap="openSettings">随机设置</button>
     </view>
 
-    <view class="slots-heading"><view><text class="section-title">今日推荐</text><text class="slots-count">{{rules.count}} 道 · {{candidateCount}} 道可抽</text></view><button class="filter-toggle" bindtap="toggleFilters">{{filterOpen ? '收起筛选' : '更多筛选'}}</button></view>
-
-    <view class="slots-list card {{rolling ? 'rolling' : ''}}">
-      <view wx:for="{{slots}}" wx:key="slotId" class="slot-card">
-        <block wx:if="{{item.candidate}}">
-          <view class="slot-main">
-            <text class="slot-index">{{index + 1}}</text>
-            <image wx:if="{{item.candidate.sourceType === 'public'}}" class="food-icon" src="{{item.candidate.iconPath}}" mode="aspectFit" />
-            <view wx:else class="food-emoji">{{item.candidate.emoji}}</view>
-            <view class="slot-copy">
-              <view class="food-name">{{item.candidate.name}}</view>
-              <view class="meta">{{item.candidate.category}} · {{item.candidate.cookTimeMin ? item.candidate.cookTimeMin + ' 分钟' : '耗时待定'}} · {{item.candidate.sourceType === 'public' ? '公共菜谱' : item.candidate.sourceType === 'personal' ? '我的私房菜' : '推荐菜谱'}}</view>
-            </view>
+    <view wx:if="{{slots[0]}}" class="hero-card card {{rolling ? 'rolling' : ''}}">
+      <block wx:if="{{slots[0].candidate}}">
+        <view class="hero-top">
+          <text class="hero-badge">来源：{{slots[0].candidate.sourceType === 'public' ? '公共菜谱' : slots[0].candidate.sourceType === 'personal' ? '我的私房菜' : '推荐菜谱'}}</text>
+          <view class="hero-tools">
+            <button class="fav-btn {{slots[0].candidate.favorited ? 'on' : ''}}" data-slot-id="{{slots[0].slotId}}" aria-label="{{slots[0].candidate.favorited ? '取消收藏 ' + slots[0].candidate.name : '收藏 ' + slots[0].candidate.name}}" aria-pressed="{{slots[0].candidate.favorited}}" catchtap="toggleSlotFavorite">{{slots[0].candidate.favorited ? '★ 已收藏' : '★ 收藏'}}</button>
+            <button class="lock-btn {{slots[0].locked ? 'locked' : ''}}" data-slot-id="{{slots[0].slotId}}" aria-label="{{slots[0].locked ? '解锁' : '锁定'}}{{slots[0].candidate.name || '当前主菜'}}" bindtap="toggleSlotLock"><image class="btn-lock-icon" src="/images/icons/lock.svg" /><text>{{slots[0].locked ? '已锁' : '锁定'}}</text></button>
           </view>
-          <view class="slot-actions">
-            <button class="lock-btn {{item.locked ? 'locked' : ''}}" data-slot-id="{{item.slotId}}" aria-label="{{item.locked ? '解锁' : '锁定'}}{{item.candidate.name || '当前槽位'}}" bindtap="toggleSlotLock">{{item.locked ? '已锁' : '锁定'}}</button>
-            <button wx:if="{{item.candidate.sourceType !== 'recommend'}}" class="ghost-btn detail-btn" data-slot-id="{{item.slotId}}" aria-label="查看 {{item.candidate.name}} 详情" bindtap="viewSlotDetail">详情</button>
-            <button class="primary-btn confirm-btn" data-slot-id="{{item.slotId}}" aria-label="{{item.candidate.sourceType === 'public' ? '去看怎么做' : item.candidate.sourceType === 'recommend' ? '收藏并记录' : '就吃这个'}}" bindtap="confirmSlot">{{item.candidate.sourceType === 'recommend' ? '收藏' : '去吃'}}</button>
+        </view>
+        <image wx:if="{{slots[0].candidate.iconPath}}" class="food-icon hero-icon" src="{{slots[0].candidate.iconPath}}" mode="aspectFit" />
+        <view wx:else class="food-emoji hero-emoji">{{slots[0].candidate.emoji}}</view>
+        <view class="food-name hero-name">{{slots[0].candidate.name}}</view>
+        <view class="meta hero-meta">{{slots[0].candidate.category}} · {{slots[0].candidate.cookTimeMin ? slots[0].candidate.cookTimeMin + ' 分钟' : '耗时待定'}} · {{slots[0].candidate.sourceType === 'public' ? '公共菜谱' : slots[0].candidate.sourceType === 'personal' ? '我的私房菜' : '推荐菜谱'}}</view>
+        <view class="hero-facts">
+          <view class="hero-fact"><text class="hero-fact-value"><text wx:if="{{slots[0].candidate.scoreText !== '暂无评分'}}" class="star-mark">★ </text>{{slots[0].candidate.scoreText}}</text><text class="hero-fact-label">我的评分</text></view>
+          <view class="hero-fact-divider"></view>
+          <view class="hero-fact"><text class="hero-fact-value">{{slots[0].candidate.lastEatText}}</text><text class="hero-fact-label">最近一次</text></view>
+        </view>
+        <button class="hero-pick-btn {{pickQuotaExhausted ? 'disabled' : ''}}" style="width: 100%; max-width: none;" disabled="{{pickQuotaExhausted || rolling}}" aria-label="{{pickQuotaExhausted ? '今日 5 次已用完' : '换一换，今日还可换 ' + pickQuotaLeft + ' 次'}}" bindtap="handlePick"><image class="dice-icon" src="/images/icons/dice.svg" /><text>{{rolling ? '正在选择…' : '换一换'}}</text></button>
+        <view class="hero-quota-text {{pickQuotaExhausted ? 'exhausted' : ''}}" role="status">{{pickQuotaText}}</view>
+        <view class="hero-actions">
+          <button wx:if="{{slots[0].candidate.sourceType !== 'recommend'}}" class="hero-text-btn detail-btn" data-slot-id="{{slots[0].slotId}}" aria-label="查看 {{slots[0].candidate.name}} 详情" bindtap="viewSlotDetail">查看详情 ›</button>
+          <button wx:else class="hero-text-btn confirm-text-btn" data-slot-id="{{slots[0].slotId}}" aria-label="加入并记录 {{slots[0].candidate.name}}" bindtap="confirmSlot">加入并记录</button>
+        </view>
+      </block>
+      <view wx:else class="slot-empty hero-empty"><text>还没有可选菜品</text><button class="ghost-btn" bindtap="clearQuickFilters">放宽快捷筛选</button></view>
+    </view>
+
+    <view wx:if="{{slots.length > 1}}" class="subs-section">
+      <view class="subs-heading"><text class="subs-title">搭配副菜（1主卡 + {{slots.length - 1}}副槽）</text><text class="subs-count">{{slots.length - 1}}道菜</text></view>
+      <view class="slots-list {{rolling ? 'rolling' : ''}}">
+        <block wx:for="{{slots}}" wx:key="slotId">
+          <view wx:if="{{index > 0}}" class="slot-card" data-slot-id="{{item.slotId}}" aria-role="button" aria-label="{{item.candidate ? item.candidate.name : '空副槽'}}" bindtap="slotCardTap">
+            <block wx:if="{{item.candidate}}">
+              <image wx:if="{{item.candidate.iconPath}}" class="food-icon" src="{{item.candidate.iconPath}}" mode="aspectFit" />
+              <view wx:else class="food-emoji slot-food-emoji">{{item.candidate.emoji}}</view>
+              <view class="slot-copy">
+                <view class="slot-name">{{item.candidate.name}}</view>
+                <view class="slot-meta">{{item.candidate.category}} · {{item.candidate.cookTimeMin ? item.candidate.cookTimeMin + ' 分钟' : '耗时待定'}} · {{item.candidate.scoreText === '暂无评分' ? '暂无评分' : '★ ' + item.candidate.scoreText}}</view>
+              </view>
+              <view class="slot-actions">
+                <button class="fav-btn icon-btn slot-fav {{item.candidate.favorited ? 'on' : ''}}" data-slot-id="{{item.slotId}}" aria-label="{{item.candidate.favorited ? '取消收藏 ' + item.candidate.name : '收藏 ' + item.candidate.name}}" aria-pressed="{{item.candidate.favorited}}" catchtap="toggleSlotFavorite">★</button>
+                <button class="lock-icon-btn icon-btn {{item.locked ? 'locked' : ''}}" data-slot-id="{{item.slotId}}" aria-label="{{item.locked ? '解锁' : '锁定'}}{{item.candidate.name || '当前槽位'}}" aria-pressed="{{item.locked}}" catchtap="toggleSlotLock"><image class="sub-lock-icon" src="/images/icons/lock.svg" /></button>
+              </view>
+            </block>
+            <view wx:else class="slot-empty"><text>还没有可选菜品</text><button class="ghost-btn" catchtap="clearQuickFilters">放宽快捷筛选</button></view>
           </view>
         </block>
-        <view wx:else class="slot-empty"><text>还没有可选菜品</text><button class="ghost-btn" bindtap="clearQuickFilters">放宽快捷筛选</button></view>
       </view>
+    </view>
+
+    <view class="quick-links">
+      <button class="quick-link" aria-label="今日菜单，{{menuItems.length}} 道" bindtap="openShopping"><image class="quick-link-icon" src="/images/icons/menu.svg" /><text>今日菜单</text><text class="quick-link-count">{{menuItems.length}} 道</text></button>
+      <button class="quick-link" aria-label="购物清单" bindtap="openShopping"><image class="quick-link-icon" src="/images/icons/cart.svg" /><text>购物清单</text></button>
     </view>
 
     <view wx:if="{{notice}}" class="notice" role="status">{{notice}}</view>
-
-    <view class="menu-block card">
-      <view class="menu-head"><text class="section-title">今日菜单</text><text class="menu-count">{{menuItems.length}} 道</text></view>
-      <view wx:if="{{menuItems.length}}" class="menu-list">
-        <view wx:for="{{menuItems}}" wx:key="candidateKey" class="menu-item"><view class="menu-copy"><text class="menu-name">{{item.name}}</text><text class="menu-meta">{{item.servings}} 人份 · {{item.sourceType === 'personal' ? '私房菜' : '公共菜谱'}}</text></view><button class="menu-remove" aria-label="移除 {{item.name}}" data-id="{{item.candidateKey}}" bindtap="removeMenuItem">移除</button></view>
-        <button class="primary-btn shopping-btn" bindtap="openShopping">查看备菜清单 · {{menuItems.length}} 道</button>
-      </view>
-      <view wx:else class="menu-empty">锁定喜欢的菜后，在这里一起去看备菜清单</view>
-    </view>
-
-    <view class="checkin-bar" aria-role="button" aria-label="{{checkin.title}}，{{checkin.sub}}" bindtap="openCheckin">
-      <image wx:if="{{checkin.icon}}" class="checkin-bar-icon" mode="aspectFit" src="{{checkin.icon}}" /><text wx:else class="checkin-bar-emoji">{{checkin.emoji}}</text>
-      <view class="checkin-bar-body"><text class="checkin-bar-title">{{checkin.title}}</text><text class="checkin-bar-sub">{{checkin.sub}}</text></view>
-      <text class="checkin-bar-go">{{checkin.checked ? '看记录' : '去签到'}} ›</text>
-    </view>
-
-    <view wx:if="{{recentDishes.length}}" class="recent-block">
-      <view class="recent-head"><text class="section-title">最近吃过</text><text class="recent-hint">点一下直接记这一餐</text></view>
-      <view class="recent-grid"><view wx:for="{{recentDishes}}" wx:key="id" class="recent-chip" data-id="{{item.id}}" aria-role="button" aria-label="{{item.name}}，点一下记为这一餐" bindtap="quickLog"><text class="recent-emoji">{{item.emoji}}</text><view class="recent-body"><text class="recent-name">{{item.name}}</text><text class="recent-ago">{{item.mealText}} · {{item.agoText}}</text></view></view></view>
-    </view>
   </view>
 </scroll-view>
 

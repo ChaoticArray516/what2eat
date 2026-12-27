@@ -4,8 +4,12 @@ const recipeRepository = require('../../utils/recipe_repository')
 const tabbar = require('../../utils/tabbar')
 const { recipeIconPath } = require('../../utils/recipe_visuals')
 
-function withRecipeVisual(item) {
-  return { ...item, iconPath: recipeIconPath(item) }
+function withRecipeVisual(item, favSet) {
+  return {
+    ...item,
+    iconPath: recipeIconPath(item),
+    favorited: store.isScopedRecipeFavorite('public', item.id, favSet)
+  }
 }
 
 /** 人群选项（不含「全部」：「全部」= 一个都没选，见 crowdRows 的注释） */
@@ -106,10 +110,12 @@ Page({
             ? (b.eatCount || 0) - (a.eatCount || 0)
             : (b.createdAt || 0) - (a.createdAt || 0)
     )
+    const favSet = new Set(store.getRecipeFavoriteKeys())
     this.setData({
       dishes: dishes.map(item => ({
         ...item,
-        scoreText: item.score ? Number(item.score).toFixed(1) : '暂无',
+        favorited: store.isScopedRecipeFavorite('personal', item.id, favSet),
+        scoreText: item.score ? Number(item.score).toFixed(1) + ' 分' : '暂无评分',
         tagText: (item.tags || [])
           .slice(0, 3)
           .map(tag => `#${tag}`)
@@ -140,12 +146,14 @@ Page({
       )
     // 说明只在选中一个人群时显示：多选时几条说明拼一起太长，反而挤掉列表
     const picked = CROWD_OPTIONS.filter(item => crowds.includes(item.key))
+    const favSet = new Set(store.getRecipeFavoriteKeys())
     // 只铺前 visibleCount 条：220 道全量 setData 是 61.9 KB，首屏根本看不完
     this.setData({
       crowdRows: crowdRows(crowds),
       recipeList: list.slice(0, this.data.visibleCount).map(item => ({
         ...item,
         owned: store.isRecipeOwned(item, owned),
+        favorited: store.isScopedRecipeFavorite('recommend', item.id, favSet),
         crowdText: recipes.crowdText(item),
         tagText: (item.tags || [])
           .slice(0, 2)
@@ -162,7 +170,8 @@ Page({
       !keyword || item.name.toLowerCase().includes(keyword) || (item.tags || []).join(' ').toLowerCase().includes(keyword)
     )
     const page = recipeRepository.getRecipeIndexPage({ offset: 0, limit: 20 })
-    const items = (keyword ? filtered.slice(0, 20) : page.items).map(withRecipeVisual)
+    const favSet = new Set(store.getRecipeFavoriteKeys())
+    const items = (keyword ? filtered.slice(0, 20) : page.items).map(item => withRecipeVisual(item, favSet))
     this.setData({ followList: items, followTotal: filtered.length, followVisibleCount: items.length })
   },
   /** 跟做列表只追加本页新增字段，避免重发整份数组 */
@@ -174,7 +183,8 @@ Page({
       const filtered = recipeRepository.RECIPE_INDEX.filter(item =>
         !keyword || item.name.toLowerCase().includes(keyword) || (item.tags || []).join(' ').toLowerCase().includes(keyword)
       )
-      const items = filtered.slice(offset, offset + 20).map(withRecipeVisual)
+      const favSet = new Set(store.getRecipeFavoriteKeys())
+      const items = filtered.slice(offset, offset + 20).map(item => withRecipeVisual(item, favSet))
       const patch = { followVisibleCount: offset + items.length }
       items.forEach((item, index) => { patch[`followList[${offset + index}]`] = item })
       this.setData(patch)
@@ -204,26 +214,36 @@ Page({
     const next = current.includes(key) ? current.filter(item => item !== key) : current.concat(key)
     this.setData({ crowds: next, visibleCount: RECIPE_PAGE_SIZE }, () => this.refreshRecipes())
   },
-  /** 收藏一道推荐菜；已经收藏过的（同名）直接拦掉，别让用户白点 */
+  toggleFavorite(e) {
+    const { id, source } = e.currentTarget.dataset
+    if (!id || ['personal', 'recommend', 'public'].indexOf(source) < 0) return
+    const result = store.toggleScopedRecipeFavorite(source, id)
+    const field = source === 'personal' ? 'dishes' : source === 'recommend' ? 'recipeList' : 'followList'
+    const list = this.data[field] || []
+    const index = list.findIndex(item => item.id === id)
+    if (index >= 0) this.setData({ [`${field}[${index}].favorited`]: result.favorited })
+    wx.showToast({ title: result.favorited ? '已收藏' : '已取消收藏', icon: 'none' })
+  },
+  /** 把推荐菜复制进私房菜；与⭐独立收藏互不代替，同名/fromRecipe 判重直接拦掉 */
   async collectRecipe(e) {
     const id = e.currentTarget.dataset.id
     if (!id) return
     const target = this.data.recipeList.find(item => item.id === id)
     if (!target) return
-    if (target.owned) return wx.showToast({ title: '这道已经在菜谱里了', icon: 'none' })
-    wx.showLoading({ title: '收藏中', mask: true })
+    if (target.owned) return wx.showToast({ title: '这道已经在私房菜里了', icon: 'none' })
+    wx.showLoading({ title: '加入中', mask: true })
     try {
       const result = await store.saveFromRecipe(id)
       if (result.ok) {
-        wx.showToast({ title: '已收进菜谱' })
+        wx.showToast({ title: '已加入私房菜' })
       } else if (result.reason === 'exists') {
-        wx.showToast({ title: '菜谱里已经有一道同名菜', icon: 'none' })
+        wx.showToast({ title: '私房菜里已经有一道同名菜', icon: 'none' })
       } else {
-        wx.showToast({ title: '收藏失败', icon: 'none' })
+        wx.showToast({ title: '加入失败', icon: 'none' })
       }
     } catch (error) {
-      console.error('收藏推荐菜失败', error)
-      wx.showToast({ title: '收藏失败，再试一次', icon: 'none' })
+      console.error('加入私房菜失败', error)
+      wx.showToast({ title: '加入失败，再试一次', icon: 'none' })
     } finally {
       wx.hideLoading()
     }

@@ -19,12 +19,14 @@ const KEYS = {
   reminders: 'wte_reminders_v1',
   checkins: 'wte_checkins_v1',
   homePick: 'wte_home_pick_v1',
+  homePickQuota: 'wte_home_pick_quota_v1',
   homeRules: 'wte_home_rules_v1',
   homeSlots: 'wte_home_slots_v1',
   todayMenu: 'wte_today_menu_v1',
   weeklyPlan: 'wte_weekly_plan_v1',
   shoppingOwned: 'wte_shopping_owned_v1',
   recipeFavorites: 'wte_recipe_favorites_v1',
+  recipeFavoritesScoped: 'wte_recipe_favorites_scoped_v1',
   // 本机已删、云端还没删掉的条目（删除墓碑），见 applyTombstones
   tombstones: 'wte_tombstones_v1',
   // 订阅授权成功但当时离线、还没记到云端的推送额度增量，见 flushQuotaPending
@@ -934,24 +936,83 @@ function findOwnedDish(recipe) {
   return getDishes().find(item => (item.fromRecipe && item.fromRecipe === recipe.id) || nameKey(item.name) === target)
 }
 
+const FAVORITE_SOURCES = ['personal', 'recommend', 'public']
+
+function recipeFavoriteKey(sourceType, recipeId) {
+  if (!FAVORITE_SOURCES.includes(sourceType)) return ''
+  const id = String(recipeId || '').trim()
+  return id ? `${sourceType}:${id}` : ''
+}
+
+function cleanLegacyFavoriteIds(raw) {
+  if (!Array.isArray(raw)) return []
+  return [...new Set(raw.filter(item => typeof item === 'string').map(item => item.trim()).filter(Boolean))]
+}
+
+function cleanScopedFavoriteKeys(raw) {
+  if (!Array.isArray(raw)) return []
+  const keys = new Set()
+  for (const item of raw) {
+    if (typeof item !== 'string') continue
+    const sep = item.indexOf(':')
+    if (sep <= 0) continue
+    const sourceType = item.slice(0, sep)
+    const id = item.slice(sep + 1).trim()
+    if (FAVORITE_SOURCES.includes(sourceType) && id) keys.add(`${sourceType}:${id}`)
+  }
+  return [...keys]
+}
+
+function getRecipeFavoriteKeys() {
+  const scoped = cleanScopedFavoriteKeys(wx.getStorageSync(KEYS.recipeFavoritesScoped))
+  const known = new Set(scoped)
+  let migrated = false
+  for (const id of cleanLegacyFavoriteIds(wx.getStorageSync(KEYS.recipeFavorites))) {
+    const key = `public:${id}`
+    if (!known.has(key)) {
+      known.add(key)
+      scoped.push(key)
+      migrated = true
+    }
+  }
+  if (migrated) set(KEYS.recipeFavoritesScoped, scoped)
+  return scoped
+}
+
+function isScopedRecipeFavorite(sourceType, recipeId, keys) {
+  const key = recipeFavoriteKey(sourceType, recipeId)
+  if (!key) return false
+  const all = keys || getRecipeFavoriteKeys()
+  return typeof all.has === 'function' ? all.has(key) : all.includes(key)
+}
+
+function toggleScopedRecipeFavorite(sourceType, recipeId) {
+  const key = recipeFavoriteKey(sourceType, recipeId)
+  const id = String(recipeId || '').trim()
+  if (!key) return { favorited: false, sourceType: '', recipeId: '' }
+  const current = getRecipeFavoriteKeys()
+  const favorited = !current.includes(key)
+  const next = favorited ? current.concat(key) : current.filter(item => item !== key)
+  set(KEYS.recipeFavoritesScoped, next)
+  const publicIds = next.filter(item => item.indexOf('public:') === 0).map(item => item.slice(7))
+  const legacyIds = cleanLegacyFavoriteIds(wx.getStorageSync(KEYS.recipeFavorites))
+  if (JSON.stringify(publicIds) !== JSON.stringify(legacyIds)) set(KEYS.recipeFavorites, publicIds)
+  return { favorited, sourceType, recipeId: id }
+}
+
 function getFavoriteRecipeIds() {
-  const value = wx.getStorageSync(KEYS.recipeFavorites)
-  if (!Array.isArray(value)) return []
-  return [...new Set(value.filter(item => typeof item === 'string').map(item => item.trim()).filter(Boolean))]
+  return getRecipeFavoriteKeys()
+    .filter(item => item.indexOf('public:') === 0)
+    .map(item => item.slice(7))
 }
 
 function isRecipeFavorite(recipeId) {
-  const id = String(recipeId || '').trim()
-  return Boolean(id) && getFavoriteRecipeIds().includes(id)
+  return isScopedRecipeFavorite('public', recipeId)
 }
 
 function toggleRecipeFavorite(recipeId) {
-  const id = String(recipeId || '').trim()
-  if (!id) return { favorited: false, recipeId: '' }
-  const current = getFavoriteRecipeIds()
-  const favorited = !current.includes(id)
-  set(KEYS.recipeFavorites, favorited ? current.concat(id) : current.filter(item => item !== id))
-  return { favorited, recipeId: id }
+  const result = toggleScopedRecipeFavorite('public', recipeId)
+  return { favorited: result.favorited, recipeId: result.recipeId }
 }
 
 // ---------- 首页当前显示的那道菜 ----------
@@ -960,6 +1021,25 @@ function toggleRecipeFavorite(recipeId) {
  * 不是业务数据。以前每次 onShow 都重抽，用户选好了切个 tab 回来就变，
  * 现在把落定的结果记住，只有点「开始随机选」或这道菜失效时才换。
  */
+const HOME_PICK_DAILY_LIMIT = 5
+
+function getHomePickQuota(dateText) {
+  const todayText = dateText || reminderLib.today()
+  const raw = wx.getStorageSync(KEYS.homePickQuota)
+  const valid = raw && typeof raw === 'object' && !Array.isArray(raw) &&
+    raw.date === todayText && Number.isInteger(raw.count) && raw.count >= 0
+  const count = valid ? Math.min(raw.count, HOME_PICK_DAILY_LIMIT) : 0
+  return { date: todayText, count, remaining: HOME_PICK_DAILY_LIMIT - count, limit: HOME_PICK_DAILY_LIMIT }
+}
+
+function consumeHomePickQuota(dateText) {
+  const current = getHomePickQuota(dateText)
+  if (current.remaining <= 0) return { ok: false, ...current }
+  const count = current.count + 1
+  set(KEYS.homePickQuota, { date: current.date, count })
+  return { ok: true, date: current.date, count, remaining: HOME_PICK_DAILY_LIMIT - count, limit: HOME_PICK_DAILY_LIMIT }
+}
+
 function getHomePick() {
   const value = wx.getStorageSync(KEYS.homePick)
   return typeof value === 'string' ? value : ''
@@ -2684,8 +2764,15 @@ module.exports = {
   getFavoriteRecipeIds,
   isRecipeFavorite,
   toggleRecipeFavorite,
+  recipeFavoriteKey,
+  getRecipeFavoriteKeys,
+  isScopedRecipeFavorite,
+  toggleScopedRecipeFavorite,
   getHomePick,
   saveHomePick,
+  HOME_PICK_DAILY_LIMIT,
+  getHomePickQuota,
+  consumeHomePickQuota,
   getHomeRules,
   saveHomeRules,
   getHomeSlots,

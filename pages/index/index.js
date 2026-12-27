@@ -6,6 +6,7 @@ const tabbar = require('../../utils/tabbar')
 const legacyRecipes = require('../../utils/recipes')
 const repository = require('../../utils/recipe_repository')
 const candidatesLib = require('../../utils/recipe_candidates')
+const recipeVisuals = require('../../utils/recipe_visuals')
 
 function countFilters(filters) {
   return Object.keys(filters || {}).reduce((sum, key) => sum + (filters[key] || []).length, 0)
@@ -29,6 +30,36 @@ function shortAgo(dateText, todayText) {
   return `${Math.floor(diff / 30)} 个月前`
 }
 
+function favoriteTarget(candidate) {
+  if (!candidate) return { sourceType: '', id: '' }
+  const sourceType = candidate.sourceType
+  const id = sourceType === 'public' ? candidate.recipeId || candidate.id : candidate.id
+  return { sourceType, id: String(id || '').trim() }
+}
+
+function decorateSlotsFavorites(slots, favSet) {
+  const todayText = checkinLib.today()
+  return (slots || []).map(slot => {
+    if (!slot.candidate) return slot
+    const { sourceType, id } = favoriteTarget(slot.candidate)
+    const favorited = Boolean(id) && store.isScopedRecipeFavorite(sourceType, id, favSet)
+    const score = Number(slot.candidate.score) || 0
+    const scoreText = score > 0 ? `${score.toFixed(1)} 分` : '暂无评分'
+    const lastEatText = (slot.candidate.lastEatDate && shortAgo(slot.candidate.lastEatDate, todayText)) || '还没吃过'
+    const iconPath = slot.candidate.iconPath || recipeVisuals.recipeIconPath(slot.candidate)
+    return { ...slot, candidate: { ...slot.candidate, favorited, scoreText, lastEatText, iconPath } }
+  })
+}
+
+function pickQuotaView(quota) {
+  const exhausted = quota.remaining <= 0
+  return {
+    pickQuotaLeft: quota.remaining,
+    pickQuotaExhausted: exhausted,
+    pickQuotaText: exhausted ? `今日 ${quota.limit} 次已用完` : `今日还可换 ${quota.remaining} 次`
+  }
+}
+
 Page({
   data: {
     slots: [],
@@ -50,6 +81,9 @@ Page({
     candidateCount: 0,
     notice: '',
     rolling: false,
+    pickQuotaLeft: store.HOME_PICK_DAILY_LIMIT,
+    pickQuotaExhausted: false,
+    pickQuotaText: `今日还可换 ${store.HOME_PICK_DAILY_LIMIT} 次`,
     recentDishes: [],
     checkin: { emoji: '🌤️', checked: false, title: '今天还没签到', sub: '记一餐、记心情，十秒搞定' },
     tabbar: tabbar.create(0)
@@ -121,8 +155,10 @@ Page({
     const rules = store.getHomeRules()
     this.setData({ rules, settings: store.getSettings() })
     const available = this.getCandidates({ rules })
-    const slots = this.reconcileSlots(available)
+    const favSet = new Set(store.getRecipeFavoriteKeys())
+    const slots = decorateSlotsFavorites(this.reconcileSlots(available), favSet)
     this.setData({
+      ...pickQuotaView(store.getHomePickQuota()),
       slots,
       menuItems: store.getTodayMenu(),
       quickViews: this.data.quickOptions.map(value => ({ value, active: this.data.quickTags.includes(value) })),
@@ -143,26 +179,41 @@ Page({
       recentDays: this.data.rules.allowRepeat ? this.data.rules.recentDays : 0,
       random: opts.random
     })
-    store.saveHomeSlots(result.slots)
+    const nextSlots = decorateSlotsFavorites(result.slots, new Set(store.getRecipeFavoriteKeys()))
+    store.saveHomeSlots(nextSlots)
     this.setData({
-      slots: result.slots,
+      slots: nextSlots,
       menuItems: store.getTodayMenu(),
       candidateCount: this.getCandidates().length,
       notice: result.exhausted ? '可选菜品不足，已保留当前菜品；可放宽筛选后再试' : '',
       rolling: false
     })
     if (opts.vibrate && result.changedSlotIds.length && typeof wx.vibrateShort === 'function') wx.vibrateShort({ type: 'light' })
-    return result
+    return { ...result, slots: nextSlots }
   },
   handlePick() {
+    if (this.data.rolling) return false
+    if (!this.getCandidates().length) {
+      this.setData({ notice: '没有符合条件的菜，试试放宽筛选' })
+      return false
+    }
+    const consumed = store.consumeHomePickQuota()
+    if (!consumed.ok) {
+      this.setData({
+        ...pickQuotaView(consumed),
+        notice: `今日 ${store.HOME_PICK_DAILY_LIMIT} 次换菜次数已用完，明天再来吧`,
+        rolling: false
+      })
+      return false
+    }
     subscribe.topUpIfNeeded()
-    if (this.data.rolling) return
     this.stopRolling()
-    this.setData({ rolling: true })
+    this.setData({ ...pickQuotaView(consumed), notice: '', rolling: true })
     this.rollTimer = setTimeout(() => {
       this.rollTimer = null
       this.rerollSlots({ vibrate: true })
     }, 350)
+    return true
   },
   stopRolling() {
     if (this.rollTimer) clearTimeout(this.rollTimer)
@@ -273,10 +324,25 @@ Page({
       })
     })
   },
+  toggleSlotFavorite(e) {
+    const index = this.data.slots.findIndex(item => item.slotId === e.currentTarget.dataset.slotId)
+    if (index < 0 || !this.data.slots[index].candidate) return
+    const { sourceType, id } = favoriteTarget(this.data.slots[index].candidate)
+    if (!id) return
+    const result = store.toggleScopedRecipeFavorite(sourceType, id)
+    this.setData({ [`slots[${index}].candidate.favorited`]: result.favorited })
+    wx.showToast({ title: result.favorited ? '已收藏' : '已取消收藏', icon: 'none' })
+  },
   viewSlotDetail(e) {
     const slot = this.data.slots.find(item => item.slotId === e.currentTarget.dataset.slotId)
     const url = slot && candidatesLib.detailUrl(slot.candidate)
     if (url) wx.navigateTo({ url })
+  },
+  slotCardTap(e) {
+    const slot = this.data.slots.find(item => item.slotId === e.currentTarget.dataset.slotId)
+    if (!slot || !slot.candidate) return
+    if (slot.candidate.sourceType === 'recommend') return this.confirmSlot(e)
+    return this.viewSlotDetail(e)
   },
   async confirmSlot(e) {
     const slot = this.data.slots.find(item => item.slotId === e.currentTarget.dataset.slotId)
@@ -288,7 +354,7 @@ Page({
     if (candidate.sourceType === 'recommend') {
       const result = await store.saveFromRecipe(candidate.id)
       dishId = result.dish ? result.dish.id : ''
-      if (!dishId) return wx.showToast({ title: '收藏失败，再试一次', icon: 'none' })
+      if (!dishId) return wx.showToast({ title: '加入失败，再试一次', icon: 'none' })
     }
     const meal = this.data.filters.meal[0] || store.getSettings().defaultMeal || '午餐'
     wx.navigateTo({ url: `/pages/record-form/record-form?dishId=${dishId}&meal=${meal}` })

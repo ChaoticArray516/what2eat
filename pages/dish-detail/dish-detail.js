@@ -175,7 +175,7 @@ Page({
       status: 'ready',
       dish: {
         ...dish,
-        scoreText: dish.score ? Number(dish.score).toFixed(1) : '暂无评分',
+        scoreText: dish.score ? Number(dish.score).toFixed(1) + ' 分' : '暂无评分',
         lastEatText: dish.lastEatDate || '还没吃过',
         mealTypesText: (dish.mealTypes || []).join(' · ') || '未设置',
         eatTypesText: (dish.eatTypes || []).join(' · ') || '未设置'
