@@ -14,13 +14,18 @@
     </view>
 
     <view class="quick-row" aria-label="快捷筛选">
-      <view class="quick-chip {{quickTime ? 'active' : ''}}" aria-role="button" aria-pressed="{{quickTime}}" bindtap="toggleQuickTime">≤15 分钟</view>
-      <view wx:for="{{quickViews}}" wx:key="value" class="quick-chip {{item.active ? 'active' : ''}}" aria-role="button" aria-pressed="{{item.active}}" data-value="{{item.value}}" bindtap="toggleQuickTag">{{item.value}}</view>
-      <view class="quick-chip filter-inline {{filterOpen ? 'active' : ''}}" aria-role="button" aria-pressed="{{filterOpen}}" bindtap="toggleFilters">筛选{{filterOpen ? '⌃' : '⌄'}}</view>
+      <scroll-view class="quick-filter-scroll" scroll-x enable-flex show-scrollbar="{{false}}" aria-label="快捷筛选条件">
+        <view class="quick-chip {{quickTime ? 'active' : ''}}" aria-role="button" aria-pressed="{{quickTime}}" bindtap="toggleQuickTime">≤15 分钟</view>
+        <view wx:for="{{quickViews}}" wx:key="value" class="quick-chip {{item.active ? 'active' : ''}}" aria-role="button" aria-pressed="{{item.active}}" data-value="{{item.value}}" bindtap="toggleQuickTag">{{item.value}}</view>
+      </scroll-view>
+      <view class="quick-tools">
+        <view class="quick-chip filter-inline {{filterOpen ? 'active' : ''}}" aria-role="button" aria-expanded="{{filterOpen}}" aria-controls="home-filter-panel" bindtap="toggleFilters">筛选<text class="filter-chevron {{filterOpen ? 'open' : ''}}" aria-hidden="true"></text></view>
+        <button size="mini" class="calendar-inline" aria-label="饮食日历" bindtap="openRecords"><image class="calendar-icon" src="/images/icons/calendar.svg" aria-hidden="true" /></button>
+      </view>
     </view>
 
-    <view wx:if="{{filterOpen}}" class="filter-card card">
-      <view class="filter-head"><text class="section-title">更多筛选</text><view class="filter-actions"><button class="text-btn clear" bindtap="clearFilters">清空</button><button class="text-btn collapse" bindtap="toggleFilters">收起</button></view></view>
+    <view wx:if="{{filterOpen}}" class="filter-card card" id="home-filter-panel" role="region" aria-label="更多筛选">
+      <view class="filter-head"><text class="section-title">更多筛选</text><view class="filter-actions"><button size="mini" class="text-btn clear" bindtap="clearFilters">清空</button><button size="mini" class="text-btn collapse" bindtap="toggleFilters">收起</button></view></view>
       <view class="filter-label">餐次</view><view class="chip-row"><view wx:for="{{mealChoices}}" wx:key="value" class="choice {{item.active ? 'active' : ''}}" aria-role="button" data-type="meal" data-value="{{item.value}}" bindtap="chooseFilter">{{item.value}}</view></view>
       <view class="filter-label">类型</view><view class="chip-row"><view wx:for="{{categoryChoices}}" wx:key="value" class="choice {{item.active ? 'active' : ''}}" aria-role="button" data-type="category" data-value="{{item.value}}" bindtap="chooseFilter">{{item.value}}</view></view>
       <view class="filter-label">预算</view><view class="chip-row"><view wx:for="{{priceChoices}}" wx:key="value" class="choice {{item.active ? 'active' : ''}}" aria-role="button" data-type="price" data-value="{{item.value}}" bindtap="chooseFilter">{{item.value}}</view></view>

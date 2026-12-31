@@ -1495,16 +1495,25 @@ page {
 .quick-row {
   flex-wrap: nowrap;
   align-items: center;
+  width: 100%;
   max-width: 100%;
-  overflow: hidden;
+  box-sizing: border-box;
   gap: 8rpx;
   margin: 14rpx 0 18rpx;
+}
+.quick-filter-scroll {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+  height: 44px;
 }
 .quick-chip {
   flex: 0 0 auto;
   width: auto;
-  min-width: 0;
-  min-height: 50rpx;
+  min-width: 44px;
+  min-height: 44px;
   padding: 6rpx 14rpx;
   box-sizing: border-box;
   background: #ffffff;
@@ -1520,12 +1529,101 @@ page {
   border-color: #292824;
   color: #ffffff;
 }
+.quick-tools {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  margin-left: auto;
+  gap: 8rpx;
+}
 .quick-chip.filter-inline {
   flex: none;
-  margin-left: auto;
+  margin-left: 0;
+  min-height: 44px;
   padding: 6rpx 12rpx;
   background: #ffffff;
   border: 1rpx solid #d8d1c4;
+}
+.calendar-inline {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1rpx solid #d8d1c4;
+  border-radius: 50%;
+}
+.calendar-inline::after {
+  border: 0;
+}
+.calendar-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.quick-filter-scroll .quick-chip {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 44px;
+}
+.quick-tools .quick-chip.filter-inline {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 44px;
+}
+.quick-tools .calendar-inline {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+.filter-chevron {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 8rpx;
+  border-left: 7rpx solid transparent;
+  border-right: 7rpx solid transparent;
+  border-top: 9rpx solid #3d3b36;
+}
+.quick-chip.active .filter-chevron {
+  border-top-color: #ffffff;
+}
+.filter-chevron.open {
+  transform: rotate(180deg);
+}
+.filter-head .section-title {
+  flex: none;
+  white-space: nowrap;
+}
+.filter-actions {
+  flex: none;
+}
+.filter-actions .text-btn {
+  flex: none;
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+}
+.quick-filter-scroll .quick-chip.active {
+  background: #292824;
+  border-color: #292824;
+  color: #ffffff;
+}
+.quick-tools .quick-chip.filter-inline.active {
+  background: #292824;
+  border-color: #292824;
+  color: #ffffff;
 }
 .settings-in-filter {
   width: 100%;

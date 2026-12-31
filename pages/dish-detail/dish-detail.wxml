@@ -1,5 +1,10 @@
-<navigation-bar title="{{kind === 'public' ? '跟做菜谱' : '菜品详情'}}" color="#292824" background="#F7F4ED"></navigation-bar>
-<scroll-view class="page-scroll" scroll-y type="list">
+<navigation-bar title="{{kind === 'public' ? '' : '菜品详情'}}" color="#292824" background="#F7F4ED">
+  <view wx:if="{{kind === 'public'}}" slot="center" class="nav-center">
+    <text class="nav-title">菜谱详情</text>
+    <text class="nav-subtitle">偏食记</text>
+  </view>
+</navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list" scroll-into-view="{{scrollIntoView}}">
   <view wx:if="{{status === 'loading'}}" class="state-card card" aria-busy="true" aria-label="正在加载菜谱">
     <view class="state-icon">🍳</view>
     <view class="state-title">正在准备菜谱</view>
@@ -20,39 +25,35 @@
   </view>
 
   <view wx:if="{{status === 'ready' && kind === 'public'}}" class="page-pad detail-page">
-    <view class="hero card">
+    <view class="hero card public-hero">
+      <view class="hero-top">
+        <text class="source-badge">来源：{{recipe.sourceShortText}}</text>
+        <button class="hero-fav favorite-btn {{favorited ? 'active' : ''}}" style="width:auto;max-width:none;" aria-pressed="{{favorited}}" aria-label="{{favorited ? '取消收藏当前公共菜谱' : '收藏当前公共菜谱'}}" bindtap="toggleFavorite">{{favorited ? '★ 已收藏' : '☆ 收藏'}}</button>
+      </view>
       <image class="hero-food-icon" src="{{recipe.iconPath}}" mode="aspectFit" />
+      <view wx:if="{{recipe.isSample}}" class="ai-note">AI 示意图</view>
       <view class="dish-name">{{recipe.name}}</view>
-      <view class="muted">{{recipe.category}} · {{recipe.sourceText}}</view>
+      <view class="hero-meta">{{recipe.category}} · {{recipe.cookTimeText}} · {{recipe.sourceShortText}}</view>
       <view wx:if="{{recipe.tags.length}}" class="tag-wrap"><text wx:for="{{recipe.tags}}" wx:key="*this" class="pill">{{item}}</text></view>
-    </view>
-
-    <view class="stats card">
-      <view><text class="stat-main">{{recipe.cookTimeMin || '待定'}}<text wx:if="{{recipe.cookTimeMin}}" class="stat-unit"> 分钟</text></text><text class="stat-label">预计耗时</text></view>
-      <view class="line"></view>
-      <view><text class="stat-main">{{recipe.difficultyText}}</text><text class="stat-label">操作难度</text></view>
-      <view class="line"></view>
-      <view><text class="stat-main">{{recipe.servingsBase}} 人</text><text class="stat-label">原始份量</text></view>
-    </view>
-
-    <view wx:if="{{recipe.cookwareHint}}" class="cookware card">
-      <image class="cookware-icon" src="{{recipe.cookwareIconPath}}" mode="aspectFit" />
-      <view class="cookware-copy"><text class="section-title">建议锅具</text><text class="cookware-name">{{recipe.cookwareHint}}</text></view>
-    </view>
-
-    <view class="servings-card card">
-      <view><view class="section-title">今天做几人份？</view><view class="muted servings-note">可靠用量会换算，适量等描述保留原文</view></view>
-      <view class="stepper" aria-label="用餐人数">
-        <button class="stepper-btn" aria-label="减少一人" disabled="{{servings <= 1}}" bindtap="decreaseServings">−</button>
-        <text class="stepper-value" aria-live="polite">{{servings}} 人</text>
-        <button class="stepper-btn" aria-label="增加一人" disabled="{{servings >= 12}}" bindtap="increaseServings">＋</button>
+      <view class="hero-rating">
+        <view class="rating-side"><text class="rating-value">{{scoreText}}</text><text class="rating-label">我的评分</text></view>
+        <view class="rating-side rating-right"><view class="rating-line"><image class="clock-icon" src="/images/icons/clock.svg" mode="aspectFit" /><text class="rating-value">{{lastEatText}}</text></view><text class="rating-label">最近一次</text></view>
       </view>
     </view>
 
     <view class="cook-section card">
-      <view class="section-heading"><text class="section-title">备菜清单</text><text class="section-count">{{ingredients.length}} 项</text></view>
+      <view class="section-heading ingredient-heading">
+        <view class="section-title-wrap"><image class="section-icon" src="/images/icons/sprout.svg" mode="aspectFit" /><text class="section-title">备菜清单</text></view>
+        <view class="stepper compact-stepper" aria-label="用餐人数">
+          <button class="stepper-btn minus-btn" aria-label="减少一人" disabled="{{servings <= 1}}" bindtap="decreaseServings"><view class="stepper-glyph minus-glyph">−</view></button>
+          <text class="stepper-value" aria-live="polite">{{servings}}人份</text>
+          <button class="stepper-btn plus-btn" aria-label="增加一人" disabled="{{servings >= 12}}" bindtap="increaseServings"><view class="stepper-glyph plus-glyph">＋</view></button>
+        </view>
+      </view>
       <view wx:for="{{ingredients}}" wx:key="index" class="ingredient-row">
+        <text class="ingredient-dot"></text>
         <text class="ingredient-name">{{item.name}}</text>
+        <view class="ingredient-leader"></view>
         <view class="ingredient-amount"><text>{{item.amountText || '按原文准备'}}</text><text wx:if="{{item.note && item.amountText !== item.note}}" class="ingredient-note">{{item.note}}</text></view>
       </view>
     </view>
@@ -63,23 +64,25 @@
     </view>
 
     <view class="cook-section card">
-      <view class="section-heading"><text class="section-title">分步跟做</text><text class="section-count">点一步标记完成</text></view>
-      <button wx:for="{{cookSteps}}" wx:key="index" class="cook-step {{item.completed ? 'completed' : ''}}" data-index="{{index}}" aria-label="步骤 {{index + 1}}，{{item.text}}{{item.completed ? '，已完成' : '，未完成'}}" bindtap="toggleStep">
-        <view class="step-top"><text class="step-number">{{index + 1}}</text><text wx:if="{{item.heatLevel}}" class="heat-badge">{{item.heatLevel}}</text><text wx:if="{{item.durationText}}" class="duration-badge">{{item.durationText}}</text></view>
-        <text class="step-copy">{{item.text}}</text>
-        <text class="step-status">{{item.completed ? '✓ 已完成' : '点一下标记完成'}}</text>
+      <view class="section-heading">
+        <view class="section-title-wrap"><image class="section-icon" src="/images/icons/recipe-steps.svg" mode="aspectFit" /><text class="section-title">做法步骤</text></view>
+        <text class="section-count">点一步标记完成</text>
+      </view>
+      <view wx:if="{{recipe.cookwareHint}}" class="cookware-line">建议锅具：{{recipe.cookwareHint}}</view>
+      <button wx:for="{{cookSteps}}" wx:key="index" id="cook-step-{{index + 1}}" style="width:100%;max-width:none;" class="cook-step {{item.completed ? 'completed' : ''}}" data-index="{{index}}" aria-label="步骤 {{index + 1}}，{{item.text}}{{item.completed ? '，已完成' : '，未完成'}}" bindtap="toggleStep">
+        <view class="step-line"><text class="step-no">{{item.numberText}}</text><text class="step-copy">{{item.text}}</text></view>
+        <view class="step-subline"><text wx:if="{{item.metaText}}" class="step-meta">{{item.metaText}}</text><text wx:if="{{item.completed}}" class="step-done">已完成</text></view>
       </button>
+      <view wx:if="{{pitfallTips.length}}" class="pitfall-box">
+        <view class="pitfall-badge"><image class="pitfall-icon" src="/images/icons/warning.svg" mode="aspectFit" /><text>防翻车</text></view>
+        <view wx:for="{{pitfallTips}}" wx:key="index" class="pitfall-text">{{item}}</view>
+      </view>
     </view>
 
-    <view wx:if="{{pitfallTips.length}}" class="tips-card card">
-      <view class="section-title">防翻车提示</view>
-      <view wx:for="{{pitfallTips}}" wx:key="index" class="tip-row"><text class="tip-mark">!</text><text>{{item}}</text></view>
-    </view>
-
-    <button class="screen-toggle" aria-pressed="{{keepScreenOn}}" bindtap="toggleKeepScreen">{{keepScreenOn ? '✓ 已开启防熄屏' : '开启防熄屏，边做边看'}}</button>
+    <button class="screen-toggle" style="width:100%;max-width:none;" aria-pressed="{{keepScreenOn}}" bindtap="toggleKeepScreen">{{keepScreenOn ? '已开启防熄屏' : '开启防熄屏，边做边看'}}</button>
     <view class="detail-actions">
-      <button class="ghost-btn favorite-btn {{favorited ? 'active' : ''}}" aria-pressed="{{favorited}}" aria-label="{{favorited ? '取消收藏当前公共菜谱' : '收藏当前公共菜谱'}}" bindtap="toggleFavorite">{{favorited ? '★ 已收藏' : '☆ 收藏'}}</button>
-      <button class="primary-btn lock-btn" bindtap="toggleMenu">{{locked ? '✓ 已锁定，点按移除' : '锁定到今日菜单'}}</button>
+      <button class="ghost-btn lock-btn" bindtap="toggleMenu">{{locked ? '已加入今日菜单' : '加入今日菜单'}}</button>
+      <button class="primary-btn cook-btn" bindtap="startCooking">开始烹饪</button>
     </view>
   </view>
 

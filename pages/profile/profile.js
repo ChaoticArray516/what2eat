@@ -104,6 +104,7 @@ Page({
     wx.navigateTo({ url: '/pages/checkins/checkins' })
   },
   openDishes() {
+    getApp().globalData.pendingDishesTab = 'mine'
     wx.switchTab({ url: '/pages/dishes/dishes' })
   },
   /**

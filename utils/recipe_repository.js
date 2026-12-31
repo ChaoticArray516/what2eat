@@ -4,6 +4,37 @@ const CACHE_PREFIX = 'wte_recipe_detail_v1_'
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 const DEFAULT_PAGE_SIZE = 20
 const MAX_PAGE_SIZE = 30
+const SAMPLE_RECIPE_ID = 'htc_3bb19b1578ee'
+
+function sampleTeriyakiChicken() {
+  return {
+    recipeId: SAMPLE_RECIPE_ID,
+    name: '照烧鸡腿饭',
+    category: '主食',
+    cookTimeMin: 30,
+    difficulty: 2,
+    servingsBase: 2,
+    tags: ['晚餐', '家常', '下饭'],
+    isSample: true,
+    ingredients: [
+      { name: '鸡腿', amount: 2, unit: '只', amountRaw: '2只', scaledByServings: true },
+      { name: '米饭', amount: 2, unit: '碗', amountRaw: '2碗', scaledByServings: true },
+      { name: '西兰花', amount: 100, unit: '克', amountRaw: '100克', scaledByServings: true },
+      { name: '照烧汁', amount: 3, unit: '勺', amountRaw: '3勺', scaledByServings: true },
+      { name: '鸡蛋', amount: 1, unit: '个', amountRaw: '1个', scaledByServings: true },
+      { name: '芝麻', amount: null, unit: '', amountRaw: '少许', scaledByServings: false }
+    ],
+    cookSteps: [
+      { text: '鸡腿擦干，皮朝下中火煎 5 分钟', heatLevel: '中火', durationMin: 5, note: '煎至鸡皮金黄微焦' },
+      { text: '倒入照烧汁，转中小火焖煮 8 分钟', heatLevel: '中小火', durationMin: 8, note: '盖盖焖煮至入味' },
+      { text: '大火收汁至浓稠，鸡腿切块铺在米饭上', heatLevel: '大火', durationMin: 2, note: '最后切块摆盘' }
+    ],
+    cookwareHint: '平底锅',
+    pitfallTips: ['鸡腿先擦干再煎，鸡皮更脆；照烧汁最后收浓，避免发苦。'],
+    prepSteps: [],
+    images: []
+  }
+}
 
 function recipeError(code, message, cause) {
   const error = new Error(message)
@@ -68,6 +99,7 @@ function createRepository(dependencies) {
   async function getRecipeDetail(inputId, options) {
     const recipeId = String(inputId || '').trim()
     if (!recipeId) throw recipeError('INVALID_ID', '缺少菜谱 ID')
+    if (recipeId === SAMPLE_RECIPE_ID) return { recipe: sampleTeriyakiChicken(), source: 'sample' }
     if (!RECIPE_INDEX.some(item => item.id === recipeId)) throw recipeError('NOT_FOUND', '没有找到这道菜谱')
     const cached = readValidCache(recipeId)
     if (cached && !(options && options.forceRefresh)) return { recipe: cached, source: 'cache' }

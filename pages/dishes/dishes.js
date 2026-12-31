@@ -82,6 +82,12 @@ Page({
     return { title: '偏食记 · 两百多道菜，挑一道收进自己的菜谱' }
   },
   onShow() {
+    const app = getApp()
+    const pendingTab = app && app.globalData && app.globalData.pendingDishesTab
+    if (pendingTab) {
+      app.globalData.pendingDishesTab = ''
+      if (pendingTab === 'mine') this.setData({ tab: 'mine' })
+    }
     this.refresh()
     store.syncThen(() => this.refresh())
   },

@@ -193,8 +193,10 @@ Page({
   },
   handlePick() {
     if (this.data.rolling) return false
-    if (!this.getCandidates().length) {
-      this.setData({ notice: '没有符合条件的菜，试试放宽筛选' })
+    const candidates = this.getCandidates()
+    const occupiedKeys = new Set(this.data.slots.map(slot => (slot.candidate && slot.candidate.candidateKey) || slot.candidateKey).filter(Boolean))
+    if (!candidates.length || !this.data.slots.some(slot => !slot.locked) || !candidates.some(item => item && item.candidateKey && !occupiedKeys.has(item.candidateKey))) {
+      this.setData({ notice: '没有可更换的菜，请先解锁或放宽筛选', rolling: false })
       return false
     }
     const consumed = store.consumeHomePickQuota()
@@ -361,6 +363,9 @@ Page({
   },
   openShopping() {
     wx.switchTab({ url: '/pages/shopping-list/index' })
+  },
+  openRecords() {
+    wx.navigateTo({ url: '/pages/records/records' })
   },
   recentViews() {
     const settings = store.getSettings()

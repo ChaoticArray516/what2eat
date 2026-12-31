@@ -88,6 +88,18 @@ page {
   font-weight: 700;
   line-height: 1.3;
 }
+.month-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  box-sizing: border-box;
+}
 .month-arrow.disabled {
   color: #dcd7cd;
 }

@@ -21,6 +21,7 @@ Page({
     cookSteps: [],
     pitfallTips: [],
     completedSteps: {},
+    scrollIntoView: '',
     keepScreenOn: false,
     locked: false,
     favorited: false,
@@ -51,19 +52,27 @@ Page({
     try {
       const result = await repository.getRecipeDetail(recipeId)
       const lockedItem = store.getTodayMenu().find(item => item.recipeId === recipeId)
+      const isSample = result.source === 'sample'
+      const hasCookTime = result.recipe.cookTimeMin !== null && result.recipe.cookTimeMin !== '' && Number.isFinite(Number(result.recipe.cookTimeMin)) && Number(result.recipe.cookTimeMin) > 0
       const recipe = {
         ...result.recipe,
+        isSample,
+        cookTimeText: hasCookTime ? `${Number(result.recipe.cookTimeMin)}分钟` : '耗时待定',
         emoji: result.recipe.emoji || '🍳',
-        iconPath: recipeIconPath(result.recipe),
+        iconPath: isSample ? '/images/recipes/teriyaki-chicken-rice.png' : recipeIconPath(result.recipe),
         cookwareIconPath: cookwareIconPath(result.recipe.cookwareHint),
         difficultyText: difficultyText(result.recipe.difficulty),
-        sourceText: result.source === 'cache' ? '本地缓存' : '云端菜谱'
+        sourceText: result.source === 'sample' ? '本地示例 · 非云端菜谱' : result.source === 'cache' ? '本地缓存' : '云端菜谱',
+        sourceShortText: isSample ? '本地示例' : (result.recipe.source || (result.source === 'cache' ? '本地缓存' : '云端菜谱'))
       }
       this.recipe = recipe
       const servings = lockedItem ? lockedItem.servings : clampServings(recipe.servingsBase || 1)
+      const hasScore = recipe.score !== undefined && recipe.score !== null && recipe.score !== '' && Number.isFinite(Number(recipe.score))
       this.setData({
         status: 'ready',
         recipe,
+        scoreText: hasScore ? Number(recipe.score).toFixed(1) : '暂无评分',
+        lastEatText: recipe.lastEatDate || '还没吃过',
         servings,
         ingredients: scaleIngredients(recipe.ingredients, recipe.servingsBase, servings),
         prepSteps: Array.isArray(recipe.prepSteps) ? recipe.prepSteps : [],
@@ -83,11 +92,19 @@ Page({
   },
   stepViews(steps, completedSteps) {
     const completed = completedSteps || this.data.completedSteps
-    return (Array.isArray(steps) ? steps : []).map((step, index) => ({
-      ...step,
-      durationText: step.durationRaw || (Number.isFinite(Number(step.durationMin)) && step.durationMin !== null ? `约 ${step.durationMin} 分钟` : ''),
-      completed: Boolean(completed[index])
-    }))
+    return (Array.isArray(steps) ? steps : []).map((step, index) => {
+      const hasDuration = step.durationMin !== null && step.durationMin !== undefined && step.durationMin !== '' && Number.isFinite(Number(step.durationMin))
+      const durationShortText = hasDuration ? `${Number(step.durationMin)}分钟` : (step.durationRaw || '')
+      const leftMeta = [step.heatLevel, durationShortText].filter(Boolean).join(' · ')
+      return {
+        ...step,
+        numberText: String(index + 1).padStart(2, '0'),
+        durationShortText,
+        metaText: step.note ? (leftMeta ? `${leftMeta} | ${step.note}` : step.note) : leftMeta,
+        durationText: step.durationRaw || (Number.isFinite(Number(step.durationMin)) && step.durationMin !== null ? `约 ${step.durationMin} 分钟` : ''),
+        completed: Boolean(completed[index])
+      }
+    })
   },
   retry() {
     if (this.data.kind === 'public') return this.loadPublicRecipe()
@@ -135,6 +152,30 @@ Page({
     } catch (error) {
       fail()
     }
+  },
+  startCooking() {
+    const steps = this.data.cookSteps || []
+    if (!steps.length) {
+      wx.showToast({ title: '暂无烹饪步骤', icon: 'none' })
+      return false
+    }
+    const allDone = steps.every(item => item.completed)
+    let targetIndex = 0
+    let title = '开始烹饪，第 1 步'
+    if (allDone) {
+      const completedSteps = {}
+      this.setData({ completedSteps, cookSteps: this.stepViews(this.recipe.cookSteps, completedSteps) })
+      title = '重新开始，第 1 步'
+    } else {
+      targetIndex = steps.findIndex(item => !item.completed)
+      title = targetIndex === 0 ? '开始烹饪，第 1 步' : `继续烹饪，第 ${targetIndex + 1} 步`
+    }
+    const scrollIntoView = `cook-step-${targetIndex + 1}`
+    this.setData({ scrollIntoView: '' }, () => this.setData({ scrollIntoView }))
+    this.setData({ keepScreenOn: true })
+    this.setScreenOn(true, true)
+    wx.showToast({ title, icon: 'none' })
+    return true
   },
   toggleKeepScreen() {
     const keepScreenOn = !this.data.keepScreenOn
