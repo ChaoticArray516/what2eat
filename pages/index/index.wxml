@@ -37,7 +37,7 @@
         <view class="hero-top">
           <text class="hero-badge">来源：{{slots[0].candidate.sourceType === 'public' ? '公共菜谱' : slots[0].candidate.sourceType === 'personal' ? '我的私房菜' : '推荐菜谱'}}</text>
           <view class="hero-tools">
-            <button class="fav-btn {{slots[0].candidate.favorited ? 'on' : ''}}" data-slot-id="{{slots[0].slotId}}" aria-label="{{slots[0].candidate.favorited ? '取消收藏 ' + slots[0].candidate.name : '收藏 ' + slots[0].candidate.name}}" aria-pressed="{{slots[0].candidate.favorited}}" catchtap="toggleSlotFavorite">{{slots[0].candidate.favorited ? '★ 已收藏' : '★ 收藏'}}</button>
+            <button class="fav-btn {{slots[0].candidate.favorited ? 'on' : ''}}" data-slot-id="{{slots[0].slotId}}" aria-label="{{slots[0].candidate.favorited ? '取消收藏 ' + slots[0].candidate.name : '收藏 ' + slots[0].candidate.name}}" aria-pressed="{{slots[0].candidate.favorited}}" catchtap="toggleSlotFavorite">{{slots[0].candidate.favorited ? '★ 已收藏' : '☆ 收藏'}}</button>
             <button class="lock-btn {{slots[0].locked ? 'locked' : ''}}" data-slot-id="{{slots[0].slotId}}" aria-label="{{slots[0].locked ? '解锁' : '锁定'}}{{slots[0].candidate.name || '当前主菜'}}" bindtap="toggleSlotLock"><image class="btn-lock-icon" src="/images/icons/lock.svg" /><text>{{slots[0].locked ? '已锁' : '锁定'}}</text></button>
           </view>
         </view>
@@ -73,7 +73,7 @@
                 <view class="slot-meta">{{item.candidate.category}} · {{item.candidate.cookTimeMin ? item.candidate.cookTimeMin + ' 分钟' : '耗时待定'}} · {{item.candidate.scoreText === '暂无评分' ? '暂无评分' : '★ ' + item.candidate.scoreText}}</view>
               </view>
               <view class="slot-actions">
-                <button class="fav-btn icon-btn slot-fav {{item.candidate.favorited ? 'on' : ''}}" data-slot-id="{{item.slotId}}" aria-label="{{item.candidate.favorited ? '取消收藏 ' + item.candidate.name : '收藏 ' + item.candidate.name}}" aria-pressed="{{item.candidate.favorited}}" catchtap="toggleSlotFavorite">★</button>
+                <button class="fav-btn icon-btn slot-fav {{item.candidate.favorited ? 'on' : ''}}" data-slot-id="{{item.slotId}}" aria-label="{{item.candidate.favorited ? '取消收藏 ' + item.candidate.name : '收藏 ' + item.candidate.name}}" aria-pressed="{{item.candidate.favorited}}" catchtap="toggleSlotFavorite">{{item.candidate.favorited ? '★' : '☆'}}</button>
                 <button class="lock-icon-btn icon-btn {{item.locked ? 'locked' : ''}}" data-slot-id="{{item.slotId}}" aria-label="{{item.locked ? '解锁' : '锁定'}}{{item.candidate.name || '当前槽位'}}" aria-pressed="{{item.locked}}" catchtap="toggleSlotLock"><image class="sub-lock-icon" src="/images/icons/lock.svg" /></button>
               </view>
             </block>
